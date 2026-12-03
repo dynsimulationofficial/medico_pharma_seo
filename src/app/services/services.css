@@ -1,0 +1,882 @@
+/* ============================================================
+   SERVICE PAGES — visual layer
+   Scoped under .svc-page so it touches nothing else on the site,
+   and loaded only on /services/* so it does not add to the
+   408 KB globals.css that every other route already carries.
+
+   Direction: clinical daylight. The brand green stays as the
+   structural accent; the base goes light so the blue cleanroom
+   photography sits naturally instead of fighting a dark field.
+   ============================================================ */
+
+.svc-page {
+  --svc-ink: #06331a;
+  --svc-ink-soft: #4a6b55;
+  --svc-brand: #178b17;
+  --svc-brand-deep: #0a681d;
+  --svc-teal: #0e7a6b;
+  --svc-paper: #ffffff;
+  --svc-wash: #f4f9f3;
+  --svc-wash-2: #eef6ef;
+  --svc-line: #dcebdd;
+  --svc-line-soft: #eaf3ea;
+  --svc-shadow: 0 24px 60px -34px rgba(6, 51, 26, 0.38);
+  --svc-shadow-lg: 0 50px 110px -50px rgba(6, 51, 26, 0.45);
+  --svc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--svc-paper);
+  color: var(--svc-ink);
+}
+
+/* ---------- shared texture: hex lattice, drawn once as a data URI ---------- */
+.svc-page .svc-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cpath d='M28 0l24 14v28L28 56 4 42V14z' fill='none' stroke='%23178b17' stroke-opacity='.16' stroke-width='1'/%3E%3Cpath d='M28 56l24 14v28L28 112 4 98V70z' fill='none' stroke='%23178b17' stroke-opacity='.16' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 96px;
+  mask-image: radial-gradient(130% 90% at 70% 0%, #000 0%, transparent 72%);
+}
+
+/* ======================  HERO  ====================== */
+
+.svc-page .pmx-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 5rem) 0 0;
+  /* same treatment as the home hero: brand gradient + blister dot field */
+  background:
+    radial-gradient(1100px 520px at 78% -10%, rgba(70, 173, 18, 0.35), transparent 62%),
+    linear-gradient(165deg, #075b22 0%, var(--ink-900, #06451f) 48%, #033817 100%);
+  color: #fff;
+}
+.svc-page .pmx-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--blister);
+  background-size: 26px 26px;
+  opacity: 0.6;
+}
+
+.svc-page .pmx-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+.svc-page .pmx-hero-orb-a {
+  width: 460px;
+  height: 460px;
+  top: -160px;
+  right: -120px;
+  background: rgba(128, 207, 23, 0.4);
+}
+.svc-page .pmx-hero-orb-b {
+  width: 380px;
+  height: 380px;
+  bottom: -180px;
+  left: -110px;
+  background: rgba(23, 139, 23, 0.55);
+}
+
+.svc-page .pmx-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.svc-page .pmx-hero-copy > .svc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  font: 600 0.72rem/1 var(--font-body, system-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8f7d8;
+}
+.svc-page .svc-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a9e34b;
+  box-shadow: 0 0 0 4px rgba(169, 227, 75, 0.22);
+}
+
+.svc-page .pmx-hero-copy h1 {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display, system-ui);
+  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  font-weight: 700;
+  color: #ffffff;
+  text-wrap: balance;
+}
+.svc-page .pmx-hero-copy h1 em {
+  font-style: normal;
+  background: linear-gradient(100deg, #a9e34b 0%, #6fd3a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.svc-page .pmx-hero-copy > p {
+  max-width: 34rem;
+  margin: 0 0 1.9rem;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.65;
+  color: rgba(233, 246, 229, 0.86);
+}
+
+.svc-page .pmx-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.svc-page .pmx-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  font: 600 0.95rem/1 var(--font-body, system-ui);
+  text-decoration: none;
+  transition: transform 0.25s var(--svc-ease), box-shadow 0.25s var(--svc-ease),
+    background 0.25s var(--svc-ease);
+}
+.svc-page .pmx-button span {
+  transition: transform 0.25s var(--svc-ease);
+}
+.svc-page .pmx-button:hover span {
+  transform: translateX(3px);
+}
+.svc-page .pmx-button-solid {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(100deg, var(--svc-brand-deep), var(--svc-brand) 55%, var(--svc-teal));
+  box-shadow: 0 18px 38px -20px rgba(10, 104, 29, 0.75);
+}
+.svc-page .pmx-button-solid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.svc-page .pmx-button-solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 46px -20px rgba(10, 104, 29, 0.8);
+}
+.svc-page .pmx-button-solid {
+  background: linear-gradient(100deg, #178b17, #46ad12 55%, #6fd3a0);
+  color: #04301a;
+}
+.svc-page .pmx-button-quiet {
+  color: #eaf7e2;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+}
+.svc-page .pmx-button-quiet:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- hero image ---------- */
+.svc-page .svc-hero-media {
+  position: relative;
+  z-index: 2;
+}
+.svc-page .svc-hero-frame {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #eaf2ea;
+  box-shadow: var(--svc-shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  aspect-ratio: 5 / 4;
+}
+.svc-page .svc-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 0.9s var(--svc-ease);
+}
+.svc-page .svc-hero-media:hover .svc-hero-frame img {
+  transform: scale(1.06);
+}
+/* a tint that ties the blue photography back to the brand green */
+.svc-page .svc-hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(10, 104, 29, 0.14), transparent 45%),
+    linear-gradient(0deg, rgba(6, 51, 26, 0.22), transparent 42%);
+  pointer-events: none;
+}
+.svc-page .svc-hero-badge {
+  position: absolute;
+  left: -1.3rem;
+  bottom: 1.4rem;
+  z-index: 3;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--svc-line);
+  box-shadow: var(--svc-shadow);
+}
+.svc-page .svc-hero-badge b {
+  font-family: var(--font-display, system-ui);
+  font-size: 1rem;
+  color: var(--svc-ink);
+}
+.svc-page .svc-hero-badge span {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--svc-ink-soft);
+}
+
+/* ---------- trust strip (the four facts under the hero) ---------- */
+.svc-page .svc-trust {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: clamp(1rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  background: var(--svc-line);
+  box-shadow: 0 -10px 60px -20px rgba(0, 0, 0, 0.35);
+}
+.svc-page .svc-trust .pmx-service-ledger-row {
+  display: grid;
+  /* globals.css puts an explicit three-column track on this row for its
+     label — value — rule layout. It has to be reset, not just overridden
+     with a gap, or the value wraps into a narrow column. */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 1.4rem 1.3rem 1.45rem;
+  background: #fff;
+  border: none;
+  position: relative;
+}
+/* the separator rule that sat between label and value in the old layout */
+.svc-page .svc-trust .pmx-service-ledger-row > *:not(.pmx-kicker):not(strong) {
+  display: none;
+}
+.svc-page .svc-trust .pmx-kicker::after,
+.svc-page .svc-trust .pmx-kicker::before {
+  display: none;
+}
+.svc-page .svc-trust .pmx-service-ledger-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--svc-brand), var(--svc-teal));
+  opacity: 0;
+  transition: opacity 0.25s var(--svc-ease);
+}
+.svc-page .svc-trust .pmx-service-ledger-row:hover::before {
+  opacity: 1;
+}
+.svc-page .svc-trust .pmx-kicker {
+  display: block;
+  font: 600 0.68rem/1 var(--font-body, system-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--svc-ink-soft);
+}
+/* the bug on the live build: this text rendered white on white */
+.svc-page .svc-trust .pmx-service-ledger-row strong {
+  font-family: var(--font-display, system-ui);
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--svc-ink);
+}
+
+/* ======================  SECTIONS  ====================== */
+
+.svc-page .pmx-section {
+  position: relative;
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+}
+.svc-page .pmx-section:nth-of-type(even) {
+  background: var(--svc-wash);
+}
+.svc-page .pmx-section:nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(10, 104, 29, 0.09) 1px, transparent 0);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, #000, transparent 55%);
+}
+.svc-page .pmx-container {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.svc-page .pmx-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+.svc-page .pmx-section-code {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  font: 700 0.85rem/1 var(--font-code, ui-monospace);
+  color: #fff;
+  background: linear-gradient(140deg, var(--svc-brand-deep), var(--svc-teal));
+  box-shadow: 0 12px 26px -14px rgba(10, 104, 29, 0.9);
+}
+.svc-page .pmx-heading-row h2 {
+  margin: 0;
+  font-family: var(--font-display, system-ui);
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--svc-ink);
+  text-wrap: balance;
+}
+.svc-page .pmx-heading-copy {
+  max-width: 62ch;
+  margin: 0 0 1.8rem;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--svc-ink-soft);
+}
+
+.svc-page .pmx-section p {
+  line-height: 1.72;
+  color: var(--svc-ink-soft);
+  max-width: 72ch;
+}
+.svc-page .pmx-section h3 {
+  margin: 2rem 0 0.6rem;
+  font-family: var(--font-display, system-ui);
+  font-size: 1.12rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--svc-ink);
+}
+.svc-page .pmx-section a:not(.pmx-button) {
+  color: var(--svc-brand-deep);
+  text-decoration-color: rgba(23, 139, 23, 0.35);
+  text-underline-offset: 3px;
+}
+.svc-page .pmx-section a:not(.pmx-button):hover {
+  color: var(--svc-teal);
+}
+.svc-page .pmx-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(23, 139, 23, 0.3);
+  padding-bottom: 1px;
+  transition: gap 0.2s var(--svc-ease), border-color 0.2s var(--svc-ease);
+}
+.svc-page .pmx-text-link:hover {
+  gap: 0.6rem;
+  border-color: var(--svc-brand);
+}
+
+/* ---------- jump navigation ---------- */
+.svc-page .pmx-intro nav.pmx-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0.85rem;
+  border: 1px solid var(--svc-line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff, var(--svc-wash));
+  box-shadow: var(--svc-shadow);
+}
+.svc-page .pmx-intro nav.pmx-related-list a {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--svc-wash-2);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.svc-page .pmx-intro nav.pmx-related-list a:hover {
+  background: #fff;
+  border-color: var(--svc-brand);
+  transform: translateY(-1px);
+}
+
+/* ---------- tables ---------- */
+.svc-page .pmx-table-wrap {
+  margin: 1.6rem 0;
+  border: 1px solid var(--svc-line);
+  border-radius: 18px;
+  overflow: auto hidden;
+  background: #fff;
+  box-shadow: var(--svc-shadow);
+}
+.svc-page .pmx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.svc-page .pmx-table thead th {
+  position: relative;
+  padding: 0.95rem 1.1rem;
+  text-align: left;
+  font: 600 0.72rem/1.3 var(--font-body, system-ui);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(100deg, var(--svc-brand-deep), var(--svc-teal));
+  white-space: nowrap;
+}
+.svc-page .pmx-table td {
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--svc-line-soft);
+  vertical-align: top;
+  color: var(--svc-ink-soft);
+  line-height: 1.6;
+}
+.svc-page .pmx-table tbody tr:nth-child(even) td {
+  background: #fafdf9;
+}
+.svc-page .pmx-table tbody tr:hover td {
+  background: #f1f9f0;
+}
+.svc-page .pmx-table td:first-child {
+  font-weight: 600;
+  color: var(--svc-ink);
+}
+
+/* ---------- numbered steps / ledger rows ---------- */
+.svc-page .svc-steps {
+  position: relative;
+  display: grid;
+  /* same reset as the trust strip: globals.css lays these rows out in
+     multiple columns, which breaks the timeline into a broken grid */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+.svc-page .svc-steps::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--svc-brand), rgba(14, 122, 107, 0.15));
+}
+.svc-page .svc-steps .pmx-service-ledger-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  margin: 0;
+  padding: 1.15rem 1.3rem 1.25rem 0;
+  /* transparent so the connecting line reads as one continuous rail
+     instead of being hidden behind each card */
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.svc-page .svc-steps .pmx-kicker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font: 700 0.82rem/1 var(--font-code, ui-monospace);
+  color: var(--svc-brand-deep);
+  background: #fff;
+  border: 2px solid var(--svc-line);
+  box-shadow: none;
+  transition: border-color 0.25s var(--svc-ease), color 0.25s var(--svc-ease),
+    transform 0.25s var(--svc-ease);
+}
+.svc-page .svc-steps .pmx-kicker::after,
+.svc-page .svc-steps .pmx-kicker::before {
+  display: none;
+}
+.svc-page .svc-steps .pmx-service-ledger-row:hover .pmx-kicker {
+  transform: scale(1.08);
+}
+.svc-page .svc-steps .pmx-service-ledger-row:hover .pmx-kicker {
+  border-color: var(--svc-brand);
+  color: var(--svc-teal);
+}
+.svc-page .svc-steps .pmx-service-ledger-row h3 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+.svc-page .svc-steps .pmx-service-ledger-row p {
+  margin: 0 0 0.45rem;
+}
+.svc-page .svc-steps .pmx-service-ledger-row p strong {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: var(--svc-wash-2);
+  border: 1px solid var(--svc-line);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--svc-brand-deep);
+}
+
+/* ---------- bullet / definition lists ---------- */
+.svc-page .pmx-quality-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.8rem;
+  margin: 1.4rem 0;
+}
+.svc-page .pmx-quality-list > div {
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--svc-line);
+  border-radius: 14px;
+  background: #fff;
+  transition: transform 0.25s var(--svc-ease), box-shadow 0.25s var(--svc-ease),
+    border-color 0.25s var(--svc-ease);
+}
+.svc-page .pmx-quality-list > div:hover {
+  transform: translateY(-3px);
+  border-color: var(--svc-brand);
+  box-shadow: var(--svc-shadow);
+}
+.svc-page .pmx-quality-list strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-display, system-ui);
+  color: var(--svc-ink);
+}
+.svc-page .pmx-quality-list p {
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+/* ---------- FAQ ---------- */
+.svc-page .pmx-quality-copy {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+.svc-page .pmx-quality-copy > div {
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--svc-line);
+  border-left: 3px solid var(--svc-brand);
+  border-radius: 0 14px 14px 0;
+  background: #fff;
+  transition: border-left-color 0.25s var(--svc-ease), box-shadow 0.25s var(--svc-ease);
+}
+.svc-page .pmx-quality-copy > div:hover {
+  border-left-color: var(--svc-teal);
+  box-shadow: var(--svc-shadow);
+}
+.svc-page .pmx-quality-copy h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.04rem;
+  color: var(--svc-ink);
+}
+.svc-page .pmx-quality-copy p {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+/* ---------- model / related cards ---------- */
+.svc-page .pmx-glance-section .pmx-related-list,
+.svc-page .pmx-related-section .pmx-related-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 1rem;
+  margin: 1.8rem 0 0;
+  /* globals.css lays each card out in two columns, which squeezed the
+     description into a one-word-per-line strip. Reset the track here. */
+  border: none;
+  background: none;
+  padding: 0;
+}
+.svc-page .pmx-glance-section .pmx-related-list > article,
+.svc-page .pmx-related-section .pmx-related-list > article {
+  display: flex;
+  grid-template-columns: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--svc-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 30px -22px rgba(6, 51, 26, 0.4);
+  transition: transform 0.28s var(--svc-ease), box-shadow 0.28s var(--svc-ease),
+    border-color 0.28s var(--svc-ease);
+}
+.svc-page .pmx-related-list > article:hover {
+  transform: translateY(-5px);
+  border-color: rgba(23, 139, 23, 0.5);
+  box-shadow: var(--svc-shadow);
+}
+
+/* thumbnail */
+.svc-page .svc-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #e8f1e8;
+}
+.svc-page .svc-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--svc-ease);
+}
+.svc-page .pmx-related-list > article:hover .svc-card-media img {
+  transform: scale(1.07);
+}
+.svc-page .svc-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 55, 26, 0.05) 0%, rgba(6, 55, 26, 0.45) 100%);
+}
+
+.svc-page .svc-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.55rem;
+  padding: 1.15rem 1.25rem 1.3rem;
+}
+.svc-page .pmx-related-list > article h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+}
+.svc-page .pmx-related-list > article h3 a {
+  text-decoration: none;
+  color: var(--svc-ink);
+}
+.svc-page .pmx-related-list > article h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.svc-page .pmx-related-list > article:hover h3 a {
+  color: var(--svc-brand-deep);
+}
+.svc-page .pmx-related-list > article p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: none;
+}
+.svc-page .svc-card-go {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 600 0.84rem/1 var(--font-body, system-ui);
+  color: var(--svc-brand-deep);
+}
+.svc-page .svc-card-go span {
+  transition: transform 0.25s var(--svc-ease);
+}
+.svc-page .pmx-related-list > article:hover .svc-card-go span {
+  transform: translateX(4px);
+}
+/* the four engagement-model cards carry their own inline link, no thumbnail */
+.svc-page .pmx-glance-section .pmx-related-list > article {
+  padding: 1.4rem 1.35rem 1.5rem;
+}
+.svc-page .pmx-glance-section .pmx-related-list > article h3 {
+  margin-bottom: 0.45rem;
+}
+.svc-page .pmx-glance-section .pmx-related-list > article p {
+  margin-bottom: 0.9rem;
+}
+.svc-page .pmx-glance-section .pmx-related-list > article .pmx-text-link {
+  margin-top: auto;
+  font-size: 0.86rem;
+}
+
+/* ---------- enquiry band ---------- */
+.svc-page .pmx-enquiry-section {
+  background:
+    radial-gradient(70% 90% at 92% 0%, #e7f6e4 0%, transparent 62%),
+    linear-gradient(180deg, var(--svc-wash), #fff);
+  border-block: 1px solid var(--svc-line-soft);
+}
+.svc-page .pmx-enquiry-section::before {
+  display: none;
+}
+
+/* ======================  MOTION  ======================
+   Content is visible by default. Animation only enhances, so a
+   crawler or a browser without scroll-timeline support still sees
+   every word. Nothing is hidden behind a transition. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .svc-page .pmx-hero-orb {
+    animation: glowShift 16s ease-in-out infinite;
+  }
+  .svc-page .pmx-hero-orb-b {
+    animation-duration: 21s;
+    animation-direction: reverse;
+  }
+  .svc-page .svc-hero-media {
+    animation: svc-float 9s ease-in-out infinite alternate;
+  }
+  .svc-page .pmx-button-solid:hover::after {
+    animation: svc-sheen 0.8s var(--svc-ease);
+  }
+
+  @supports (animation-timeline: view()) {
+    .svc-page .pmx-heading-row,
+    .svc-page .pmx-table-wrap,
+    .svc-page .svc-steps .pmx-service-ledger-row,
+    .svc-page .pmx-quality-list > div,
+    .svc-page .pmx-quality-copy > div,
+    .svc-page .pmx-related-list > article {
+      animation: svc-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+  }
+}
+
+@keyframes svc-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-3vw, 3vw, 0) scale(1.1);
+  }
+}
+@keyframes svc-float {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+@keyframes svc-sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
+@keyframes svc-rise {
+  from {
+    opacity: 0.001;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ======================  RESPONSIVE  ====================== */
+
+@media (max-width: 980px) {
+  .svc-page .pmx-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc-page .svc-hero-media {
+    order: -1;
+    animation: none;
+  }
+  .svc-page .svc-hero-frame {
+    aspect-ratio: 16 / 10;
+  }
+  .svc-page .svc-trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .svc-page .svc-trust {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc-page .pmx-heading-row {
+    gap: 0.75rem;
+  }
+  .svc-page .pmx-section-code {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+  }
+  .svc-page .svc-steps::before {
+    left: 17px;
+  }
+  .svc-page .svc-steps .pmx-service-ledger-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+  .svc-page .svc-steps .pmx-kicker {
+    width: 36px;
+    height: 36px;
+  }
+}

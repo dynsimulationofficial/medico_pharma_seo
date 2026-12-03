@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -280,7 +281,7 @@ export default function ExportServicesPage() {
   };
 
   return (
-    <main className="pmx-page">
+    <main className="pmx-page svc-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
@@ -291,6 +292,7 @@ export default function ExportServicesPage() {
 
         <div className="pmx-container pmx-hero-grid">
           <div className="pmx-hero-copy">
+            <span className="svc-eyebrow">Export services</span>
             <h1 className="hero-anim" style={{ animationDelay: "180ms" }}>
               Pharmaceutical Export Services <em>from India</em>
             </h1>
@@ -309,10 +311,27 @@ export default function ExportServicesPage() {
               </a>
             </div>
           </div>
+
+          <div className="svc-hero-media">
+            <div className="svc-hero-frame">
+              <Image
+                src="/images/services/export-services.webp"
+                alt="Air, sea and road freight moving containerised pharmaceutical consignments"
+                width={1000}
+                height={800}
+                priority
+                sizes="(max-width: 980px) 100vw, 46vw"
+              />
+            </div>
+            <div className="svc-hero-badge">
+              <b>Market tier first</b>
+              <span>Then the quotation</span>
+            </div>
+          </div>
         </div>
 
         <div className="pmx-container">
-          <div className="pmx-service-ledger pmx-reveal">
+          <div className="pmx-service-ledger svc-trust pmx-reveal">
             {trustStrip.map(([label, value]) => (
               <div className="pmx-service-ledger-row" key={label}>
                 <span className="pmx-kicker">{label}</span>
@@ -667,7 +686,7 @@ export default function ExportServicesPage() {
             approval lands.
           </p>
 
-          <div className="pmx-service-ledger pmx-reveal">
+          <div className="pmx-service-ledger svc-steps pmx-reveal">
             {processStages.map(([code, title, body]) => (
               <div className="pmx-service-ledger-row" key={code}>
                 <span className="pmx-kicker">{code}</span>
@@ -772,10 +791,25 @@ export default function ExportServicesPage() {
           <div className="pmx-related-list">
             {relatedServices.map(([title, body, href]) => (
               <article className="pmx-related-row pmx-reveal" key={href}>
-                <h3>
-                  <Link href={href}>{title}</Link>
-                </h3>
-                <p>{body}</p>
+                <div className="svc-card-media">
+                  <Image
+                    src={`/images/services/${href.split("/").pop()}.webp`}
+                    alt=""
+                    width={420}
+                    height={236}
+                    loading="lazy"
+                    sizes="(max-width: 760px) 100vw, 300px"
+                  />
+                </div>
+                <div className="svc-card-body">
+                  <h3>
+                    <Link href={href}>{title}</Link>
+                  </h3>
+                  <p>{body}</p>
+                  <span className="svc-card-go">
+                    Read the page <span aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
               </article>
             ))}
           </div>
