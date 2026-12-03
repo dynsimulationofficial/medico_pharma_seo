@@ -7,7 +7,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Pharmaceutical Export Services from India",
   description:
-    "Pharmaceutical export services from India for importers and distributors: how market tier decides your route, which certificates a registration needs, and which documents travel with the goods.",
+    "Pharmaceutical export from India for importers: how market tier sets your registration route, which certificates you need, and which documents travel.",
   alternates: { canonical: "/services/export-services" },
 };
 

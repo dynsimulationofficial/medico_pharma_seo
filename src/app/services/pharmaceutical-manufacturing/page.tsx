@@ -7,7 +7,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Pharmaceutical Manufacturing in India",
   description:
-    "Tablets, capsules, syrups, injectables and ointments produced through our manufacturing partner facilities in India, documented batch by batch and packed under your own brand.",
+    "Tablets, capsules, syrups, injectables and ointments made through partner facilities in India, documented batch by batch and packed under your own brand.",
   alternates: { canonical: "/services/pharmaceutical-manufacturing" },
 };
 

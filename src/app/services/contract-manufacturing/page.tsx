@@ -7,7 +7,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Pharmaceutical Contract Manufacturing",
   description:
-    "How contract manufacturing minimums and costs are actually set, what a quotation should contain, and what the agreement needs to say about your formulation and brand. Request a quote.",
+    "How contract manufacturing minimums and costs are set, what a quotation should contain, and what the agreement must say about your formulation and brand.",
   alternates: { canonical: "/services/contract-manufacturing" },
 };
 

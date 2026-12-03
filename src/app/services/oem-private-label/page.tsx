@@ -7,7 +7,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Private Label & OEM Pharma Manufacturing",
   description:
-    "White label, private label or OEM: the one question that decides all of it is whose formula it is. Artwork, pack components and what you own at the end, set out in full.",
+    "White label, private label or OEM — the question that decides all of it is whose formula it is. Artwork, pack components and what you own at the end.",
   alternates: { canonical: "/services/oem-private-label" },
 };
 

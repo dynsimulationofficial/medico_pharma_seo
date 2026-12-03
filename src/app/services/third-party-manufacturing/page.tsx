@@ -7,7 +7,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Third-Party Pharmaceutical Manufacturing",
   description:
-    "Sell medicines under your own brand without a factory. The four documents you need, the loan licence route, and exactly what the law requires on the pack. Request a quote.",
+    "Sell medicines under your own brand without a factory. The four documents you need, the loan licence route, and what the law requires on the pack.",
   alternates: { canonical: "/services/third-party-manufacturing" },
 };
 
