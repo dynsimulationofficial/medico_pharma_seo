@@ -4,7 +4,7 @@ import Script from "next/script";
 import type { CSSProperties } from "react";
 
 export const metadata: Metadata = {
-  title: "OEM & Private Label Pharmaceutical Manufacturing in India | Medico Pharma",
+  title: "Private Label & OEM Pharma Manufacturing",
   description: "Medico Pharma provides OEM and private label pharmaceutical manufacturing in India with custom products, packaging, labelling and scalable production support for brands.",
   alternates: { canonical: "/services/oem-private-label" },
 };

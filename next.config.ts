@@ -71,6 +71,21 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // --- Canonical host -----------------------------------------------
+      // The apex domain is indexed separately from www and ranks far worse
+      // (www averages position 6.3, apex 45). Collapse apex -> www in a
+      // single hop. Next matches a `has` value anchored (^...$), so
+      // "www.medicos-pharma.com" cannot match this rule and cannot loop.
+      // http -> https is left to the Amplify edge, which already enforces it;
+      // adding an x-forwarded-proto rule here would risk an infinite loop if
+      // the platform ever forwards "http" for a TLS-terminated request.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "medicos-pharma\\.com" }],
+        destination: "https://www.medicos-pharma.com/:path*",
+        permanent: true,
+      },
+
       { source: "/product-01", destination: "/products", permanent: true },
       { source: "/product-02", destination: "/products", permanent: true },
       { source: "/product-03", destination: "/products", permanent: true },
@@ -109,6 +124,59 @@ const nextConfig: NextConfig = {
       {
         source: "/products/variable-auto-transformer",
         destination: "/products/other-products",
+        permanent: true,
+      },
+
+      // --- Category pages renamed in the relaunch -----------------------
+      // These slugs 404 but still hold rankings, so redirecting recovers
+      // real traffic. Each source was verified absent from
+      // src/data/categories.json and each destination verified present.
+      {
+        source: "/products/herbal-products",
+        destination: "/products/herbal-capsules",
+        permanent: true,
+      },
+      {
+        source: "/products/sports-nutrition",
+        destination: "/products/protein-powders",
+        permanent: true,
+      },
+      // NOTE: the two below have no direct replacement. protein-powders is
+      // the closest live nutrition category. Change these destinations if a
+      // better-matching category is added later.
+      {
+        source: "/products/nutraceuticals",
+        destination: "/products/protein-powders",
+        permanent: true,
+      },
+      {
+        source: "/products/vitamins-minerals",
+        destination: "/products/protein-powders",
+        permanent: true,
+      },
+
+      // --- /resources never shipped -------------------------------------
+      // Both URLs are crawled and 404. No internal link points at them --
+      // the homepage only has an on-page section with id="resources" -- so
+      // these rules absorb external and historical links only.
+      {
+        source: "/resources/product-catalog",
+        destination: "/products",
+        permanent: true,
+      },
+      { source: "/resources", destination: "/products", permanent: true },
+
+      // --- Removed product detail pages ---------------------------------
+      // Every /products/<category>/<product> URL 404s: the detail pages were
+      // dropped in the relaunch without redirects and are the bulk of the
+      // wasted crawl budget. One wildcard covers all of them, including URLs
+      // Google still remembers that appear in no export. Only
+      // app/products/[slug] exists, so no real route is shadowed, and a
+      // redirect does not append the unused :product param to the query.
+      // REMOVE THIS RULE before deploying rebuilt product detail pages.
+      {
+        source: "/products/:category/:product",
+        destination: "/products/:category",
         permanent: true,
       },
     ];

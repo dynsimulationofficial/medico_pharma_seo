@@ -4,7 +4,7 @@ import Script from "next/script";
 import type { CSSProperties } from "react";
 
 export const metadata: Metadata = {
-  title: "Pharmaceutical Contract Manufacturing Services in India | Medico Pharma",
+  title: "Pharmaceutical Contract Manufacturing",
   description: "Medico Pharma provides pharmaceutical contract manufacturing services in India for tablets, capsules, syrups and formulations with flexible packaging and production support.",
   alternates: { canonical: "/services/contract-manufacturing" },
 };

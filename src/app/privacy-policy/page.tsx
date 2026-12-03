@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Medico Pharma",
+  title: "Privacy Policy",
   description:
     "Privacy policy explaining how Medico Pharma may collect, use, store and share personal information when you visit the website or contact us.",
 };

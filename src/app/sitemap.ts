@@ -3,7 +3,13 @@ import { categories } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.medicos-pharma.com";
-  const lastModified = new Date("2026-10-05");
+  // No `lastModified` is emitted. Every URL previously carried the same
+  // hardcoded date, which tells Google nothing and trains it to distrust the
+  // field. There is no real per-page date available: the content carries no
+  // date metadata, and the Amplify build clones the repo fresh on every run
+  // so file mtimes are all identical too. Omitting the field is neutral,
+  // whereas a uniform date is actively misleading. Add a real per-route date
+  // here once the pages carry one.
 
   const staticRoutes = [
     { path: "/", changeFrequency: "weekly" as const, priority: 1 },
@@ -60,7 +66,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         .split("/")
         .map((segment) => encodeURIComponent(segment))
         .join("/")}`,
-      lastModified,
       changeFrequency,
       priority,
     })

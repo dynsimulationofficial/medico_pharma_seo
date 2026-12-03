@@ -4,7 +4,7 @@ import Script from "next/script";
 import type { CSSProperties } from "react";
 
 export const metadata: Metadata = {
-  title: "Pharmaceutical Export Services from India | Medico Pharma",
+  title: "Pharmaceutical Export Services from India",
   description:
     "Medico Pharma provides pharmaceutical export services from India for medicines, formulations and healthcare products with packaging, documentation and global supply support.",
   alternates: { canonical: "/services/export-services" },

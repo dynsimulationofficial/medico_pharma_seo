@@ -9,7 +9,7 @@ import Script from "next/script";
 import type { CSSProperties } from "react";
 
 export const metadata: Metadata = {
-  title: "Pharmaceutical Services in India | Medico Pharma",
+  title: "Pharmaceutical Services in India",
   description:
     "Pharmaceutical manufacturing, contract manufacturing, OEM & private label, third-party manufacturing and export services for pharma companies, brands, distributors and international buyers.",
   alternates: { canonical: "/services" },

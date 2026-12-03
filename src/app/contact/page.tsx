@@ -5,7 +5,7 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Medico Pharma | Medico Pharma Healthcare",
+  title: "Contact Us",
   description:
     "Contact Medico Pharma for pharmaceutical product enquiries, contract manufacturing, private label, third-party manufacturing, export services and business partnerships.",
 alternates: { canonical: "/contact" },

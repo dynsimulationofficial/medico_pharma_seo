@@ -30,7 +30,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${category.name} | Medico Pharma`,
+    title: category.name,
     description:
       category.description ||
       `B2B information about ${category.name} from Medico Pharma. Availability is subject to regulatory requirements, market approvals and commercial verification.`,

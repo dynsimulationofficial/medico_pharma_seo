@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Medico Pharma | Medico Pharma Healthcare",
+  title: "About Us",
   description:
     "Learn about Medico Pharma, a pharmaceutical company providing quality products, contract manufacturing, private label, third-party manufacturing, export services and business partnerships.",
 alternates: { canonical: "/about" },

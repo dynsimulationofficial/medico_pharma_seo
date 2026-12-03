@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Medico Pharma",
+  title: "Terms & Conditions",
   description:
     "Terms and conditions governing use of the Medico Pharma website, product information, enquiries, manufacturing, private-label and export discussions.",
 };
