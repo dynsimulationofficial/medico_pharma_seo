@@ -1,1036 +1,237 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Script from "next/script";
 import type { CSSProperties } from "react";
+import Link from "next/link";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Private Label & OEM Pharma Manufacturing",
-  description: "Medico Pharma provides OEM and private label pharmaceutical manufacturing in India with custom products, packaging, labelling and scalable production support for brands.",
+  description:
+    "White label, private label or OEM: the one question that decides all of it is whose formula it is. Artwork, pack components and what you own at the end, set out in full.",
   alternates: { canonical: "/services/oem-private-label" },
 };
 
-type IconName =
-  | "tablet"
-  | "capsule"
-  | "bottle"
-  | "injectable"
-  | "topical"
-  | "antibiotic"
-  | "shield"
-  | "package"
-  | "network"
-  | "layers"
-  | "route"
-  | "globe"
-  | "factory"
-  | "check";
+const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
-const revealScript = `
-(function () {
-  var root = document.documentElement;
-  function init() {
-    var nodes = document.querySelectorAll('.pmx-reveal:not(.is-visible)');
-    if (!nodes.length) return;
-    root.classList.add('pmx-js');
-    if (!('IntersectionObserver' in window)) {
-      Array.prototype.forEach.call(nodes, function (n) { n.classList.add('is-visible'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-    Array.prototype.forEach.call(nodes, function (n) { io.observe(n); });
-  }
-  init();
-  window.addEventListener('load', init);
-})();
-`;
+/* ------------------------------------------------------------------ *
+ * CONTENT NOTE — see the pillar page for the full rule.
+ * This page owns: white label vs private label vs OEM, formula
+ * ownership, artwork and pack design, and packaging components.
+ * No certification, design-capability, MOQ, timeline or exclusivity
+ * claim is stated, because none has been evidenced.
+ * ------------------------------------------------------------------ */
 
-const heroIndex = [
+const trustStrip = [
+  ["You own", "Brand, trademark, artwork files and the market"],
+  ["The fork", "Whose formula it is"],
+  ["Pack", "Your identity, with the manufacturer named where the Rules require"],
+  ["Based in", "Mumbai, Maharashtra"],
+] as const;
+
+const jumpLinks = [
+  ["Compare the three models", "#models"],
+  ["Choosing your products", "#products"],
+  ["Artwork and pack design", "#artwork"],
+  ["Packaging components", "#components"],
+  ["Minimums and timeline", "#moq"],
+  ["Building a range", "#range"],
+  ["FAQs", "#faqs"],
+  ["Start your project", "#enquiry"],
+] as const;
+
+const modelMatrix = [
+  ["Whose formula", "The manufacturer's, unchanged", "The manufacturer's, adjusted for you", "Developed for you"],
+  ["Exclusive to you", "No — sold under other brands too", "Partly", "Yes"],
+  ["What you can change", "Brand and pack only", "Specification within limits: strength, flavour, pack size", "Formula and specification"],
+  ["Minimum order", "Lowest", "Higher", "Highest"],
+  ["Lead time", "Fastest", "Weeks", "Months"],
+  ["Per-unit cost", "Lowest", "Higher", "Highest"],
+  ["Can you move production elsewhere", "No", "No", "Yes"],
+  ["Best for", "Testing a market fast", "A controlled, documented brand product", "Product as the differentiator"],
+] as const;
+
+const productRoutes = [
+  [
+    "Existing range, unchanged",
+    "Brand and pack",
+    "None — the formulation and its stability data already exist",
+    "Lowest of the three",
+    "No",
+  ],
+  [
+    "Existing formulation, adjusted",
+    "Strength, flavour, pack, coating",
+    "A trial batch, approved before bulk",
+    "Steps up — the batch is yours alone",
+    "Partly",
+  ],
+  [
+    "Developed for your brand",
+    "Formula and specification",
+    "Development and trial batches before the first commercial run",
+    "Highest of the three",
+    "Yes",
+  ],
+] as const;
+
+const components = [
+  ["Bottles and jars", "Yes", "Yes", "Your own sourcing ties the batch to their pack size", "Lower if you buy at volume"],
+  ["Blister film and foil", "Yes", "Rarely", "Printed foil minimums often set the batch floor", "Printed foil costs more than plain"],
+  ["Closures, caps and seals", "Yes", "Yes", "Minor", "Minor"],
+  ["Desiccants and inserts", "Yes", "—", "None", "Small addition"],
+  ["Printed labels", "Yes", "Yes", "Label print minimum can exceed your batch", "Plate cost is one-off"],
+  ["Mono cartons", "Yes", "Yes", "Often the real constraint on a first order", "Plate cost is one-off"],
+  ["Leaflets and package inserts", "Yes", "Yes", "Print minimum applies", "Small"],
+  ["Shippers and outer cartons", "Yes", "Yes", "None", "Small"],
+] as const;
+
+const packFormats = [
+  ["Tablets and capsules", "Blister, alu-alu, strip, HDPE bottle"],
+  ["Syrups and oral liquids", "PET bottle, amber glass, dropper pack, sachet"],
+  ["Injectables", "Vial, ampoule, blister tray"],
+  ["Creams, ointments and gels", "Lami tube, jar, pump pack"],
+  ["Powders and granules", "Sachet, jar, bulk pack"],
+] as const;
+
+const launchStages = [
   [
     "01",
-    "Product formats",
-    "Tablets · Capsules · Syrups · Topicals"
+    "Product selection",
+    "You send the products, molecules or category you want and your approximate quantities; we confirm what is on the ready range and what would need adjusting or developing.",
   ],
   [
     "02",
-    "Manufacturing models",
-    "OEM · Private label · Own brand"
+    "Model and specification agreed",
+    "White label, private label or OEM, and the specification that goes with it — strength, flavour, pack size, pack format. This is the stage that sets every number after it.",
   ],
   [
     "03",
-    "Brand support",
-    "Packaging · Labelling · Brand integration"
+    "Documents and agreement",
+    "Your drug licence, GST, trademark filing and company papers, then the manufacturing agreement: products, minimum order, pricing basis, lead time, exclusivity and what happens on exit.",
   ],
   [
     "04",
-    "Commercial supply",
-    "Domestic · International supply support"
-  ]
-] as const;
-const introServices = [
-  "Pharmaceutical product selection",
-  "Custom pharmaceutical formulation manufacturing",
-  "Pharmaceutical formulation planning",
-  "OEM pharmaceutical manufacturing",
-  "Private label pharma manufacturing",
-  "Product-specific manufacturing coordination",
-  "Custom packaging selection",
-  "Pharmaceutical branding and packaging",
-  "OEM labeling and private label design requirements",
-  "Product labelling",
-  "Commercial pack configuration",
-  "Scalable manufacturing support",
-  "Documentation coordination",
-  "Domestic and international supply support"
-] as const;
-const oemCapabilities = [
-  [
-    "01",
-    "Private Label Pharmaceutical Products",
-    "Choose suitable pharmaceutical products that can be manufactured and prepared under your own commercial brand. Our Private Label Pharma Manufacturing support can cover multiple dosage forms and product categories based on manufacturing feasibility.",
-    []
-  ],
-  [
-    "02",
-    "OEM Pharmaceutical Manufacturing",
-    "Our OEM Pharmaceutical Manufacturing model supports businesses that require pharmaceutical products manufactured according to defined specifications, product requirements and commercial branding. Product specifications can include formulation, dosage strength, pack configuration, labelling and packaging requirements.",
-    []
-  ],
-  [
-    "03",
-    "Custom Product Selection",
-    "Businesses can discuss suitable products according to their intended pharmaceutical portfolio. Product selection may include: This enables companies to build a more focused private label pharmaceutical range.",
-    [
-      "Tablets",
-      "Capsules",
-      "Syrups and oral liquids",
-      "Selected injectable formulations",
-      "Ointments",
-      "Creams",
-      "Gels",
-      "Topical formulations",
-      "Antibiotic products",
-      "Generic pharmaceutical formulations"
-    ]
-  ],
-  [
-    "04",
-    "Custom Packaging & Labelling",
-    "Packaging is one of the most important elements of Private Label Pharmaceutical Manufacturing. Our support can include suitable primary packaging, secondary packaging, product labels, commercial pack configurations and Pharmaceutical Branding and Packaging requirements.",
-    []
+    "Artwork brief",
+    "You supply artwork or it is designed to your brief. Pack format is already fixed at this point, which is why it sits at stage two.",
   ],
   [
     "05",
-    "Brand-Ready Pharmaceutical Solutions",
-    "Our private label model combines manufacturing, packaging and brand presentation to help prepare pharmaceutical products for commercial use. This creates a structured solution for companies requiring Pharmaceutical Products Under Own Brand.",
-    []
+    "Artwork approval and freeze",
+    "Digital proof, then your written approval. After the freeze, changes mean a new plate and a new cost.",
   ],
   [
     "06",
-    "Bulk & Scalable Production Support",
-    "Manufacturing requirements can be discussed according to product category, dosage form, formulation and expected production volume. Production quantities remain subject to manufacturing feasibility, formulation requirements and the selected product.",
-    []
-  ]
+    "Trial or sample batch",
+    "You approve it against its analytical results before bulk. Skipped on an unchanged white label product; unavoidable on anything adjusted or developed.",
+  ],
+  [
+    "07",
+    "Production, quality control and packing",
+    "The batch runs under the approved record with in-process checks, finished-product testing against specification, release, then packing to the frozen artwork.",
+  ],
+  [
+    "08",
+    "Despatch",
+    "Documents compiled and the consignment despatched to your nominated location, with the full batch document set.",
+  ],
 ] as const;
-const productCards = [
-  {
-    "number": "01",
-    "title": "Private Label Tablet Manufacturing",
-    "label": "Oral solid dosage",
-    "icon": "tablet",
-    "intro": "Private label tablets can help pharmaceutical brands expand their product range across different therapeutic and commercial categories. Medico Pharma supports tablet-based Private Label Pharmaceutical Manufacturing according to defined formulation, strength, packaging and branding requirements.",
-    "rows": [
-      [
-        "Dosage Form",
-        "Pharmaceutical tablets"
-      ],
-      [
-        "Product Type",
-        "Generic or selected pharmaceutical formulation"
-      ],
-      [
-        "Formulation",
-        "Approved or agreed product formulation"
-      ],
-      [
-        "Strength",
-        "According to product specification"
-      ],
-      [
-        "Excipients",
-        "According to formulation requirement"
-      ],
-      [
-        "Tablet Format",
-        "Product dependent"
-      ],
-      [
-        "Coating",
-        "According to formulation requirement"
-      ],
-      [
-        "Primary Packaging",
-        "Blister, strip, bottle or suitable format"
-      ],
-      [
-        "Secondary Packaging",
-        "Carton or agreed commercial presentation"
-      ],
-      [
-        "Brand Label",
-        "Custom brand-specific label"
-      ],
-      [
-        "Pack Size",
-        "According to commercial requirement"
-      ],
-      [
-        "Manufacturing Model",
-        "OEM / private label pharmaceutical manufacturing"
-      ],
-      [
-        "Production Quantity",
-        "Subject to product and manufacturing feasibility"
-      ]
-    ],
-    "outro": "Tablet manufacturing can be incorporated into a broader Own Brand Pharmaceutical Manufacturing programme containing multiple dosage forms."
-  },
-  {
-    "number": "02",
-    "title": "Private Label Capsule Manufacturing",
-    "label": "Capsule formulation",
-    "icon": "capsule",
-    "intro": "Our private label capsule manufacturing support allows pharmaceutical companies to introduce capsule formulations under their own brand identity. Capsule specifications can be planned according to formulation, strength, fill composition, packaging and commercial presentation.",
-    "rows": [
-      [
-        "Dosage Form",
-        "Pharmaceutical capsules"
-      ],
-      [
-        "Formulation",
-        "According to agreed product formulation"
-      ],
-      [
-        "Capsule Format",
-        "Product-specific"
-      ],
-      [
-        "Fill Composition",
-        "Formulation dependent"
-      ],
-      [
-        "Strength",
-        "According to product specification"
-      ],
-      [
-        "Excipients",
-        "Selected according to formulation"
-      ],
-      [
-        "Primary Packaging",
-        "Blister, strip or bottle"
-      ],
-      [
-        "Secondary Packaging",
-        "Custom carton configuration"
-      ],
-      [
-        "Product Label",
-        "Own-brand pharmaceutical labelling"
-      ],
-      [
-        "Pack Configuration",
-        "According to commercial requirement"
-      ],
-      [
-        "Manufacturing",
-        "Private label / OEM pharma manufacturing"
-      ],
-      [
-        "Production",
-        "Flexible according to manufacturing feasibility"
-      ]
-    ],
-    "outro": "Our capsule capabilities can form part of an integrated Pharmaceutical Manufacturing for Brands solution."
-  },
-  {
-    "number": "03",
-    "title": "Private Label Syrup & Oral Liquid Manufacturing",
-    "label": "Syrup & oral liquid",
-    "icon": "bottle",
-    "intro": "Medico Pharma can support selected syrup and oral liquid formulations for businesses developing private label pharmaceutical portfolios.",
-    "rows": [
-      [
-        "Dosage Form",
-        "Syrup / oral liquid"
-      ],
-      [
-        "Formulation",
-        "Product-specific pharmaceutical formulation"
-      ],
-      [
-        "Strength",
-        "According to agreed specification"
-      ],
-      [
-        "Base",
-        "Formulation dependent"
-      ],
-      [
-        "Flavour Requirement",
-        "Product dependent"
-      ],
-      [
-        "Bottle Format",
-        "Suitable pharmaceutical bottle"
-      ],
-      [
-        "Bottle Size",
-        "According to pack requirement"
-      ],
-      [
-        "Closure",
-        "Product-specific"
-      ],
-      [
-        "Measuring Component",
-        "Where applicable"
-      ],
-      [
-        "Product Label",
-        "Custom pharmaceutical label"
-      ],
-      [
-        "Secondary Packaging",
-        "Custom carton"
-      ],
-      [
-        "Manufacturing Model",
-        "OEM / private label production"
-      ]
-    ],
-    "outro": "Syrup manufacturing can be combined with tablets, capsules and other dosage forms to create a broader own-brand pharmaceutical product portfolio."
-  },
-  {
-    "number": "04",
-    "title": "Private Label Injectable Pharmaceutical Products",
-    "label": "Controlled injectable support",
-    "icon": "injectable",
-    "intro": "Selected injectable formulations may be considered for private label manufacturing depending on product specifications, facility capabilities and applicable manufacturing requirements. Injectable products require controlled manufacturing, packaging and documentation processes.",
-    "rows": [
-      [
-        "Dosage Form",
-        "Selected injectable formulations"
-      ],
-      [
-        "Formulation",
-        "Product-specific approved formulation"
-      ],
-      [
-        "Strength",
-        "According to product specification"
-      ],
-      [
-        "Container Format",
-        "Based on product requirements"
-      ],
-      [
-        "Primary Packaging",
-        "Injectable-specific packaging"
-      ],
-      [
-        "Secondary Packaging",
-        "Appropriate commercial packaging"
-      ],
-      [
-        "Labelling",
-        "Brand-specific pharmaceutical labelling"
-      ],
-      [
-        "Manufacturing Model",
-        "Private label / OEM pharmaceutical manufacturing"
-      ],
-      [
-        "Documentation",
-        "Product-specific requirements"
-      ],
-      [
-        "Production",
-        "Subject to manufacturing feasibility"
-      ]
-    ],
-    "outro": "Injectable private label projects are assessed individually before manufacturing specifications are confirmed."
-  },
-  {
-    "number": "05",
-    "title": "Private Label Ointment & Topical Manufacturing",
-    "label": "Ointment · Cream · Gel",
-    "icon": "topical",
-    "intro": "Build your own-brand topical pharmaceutical portfolio with selected ointments, creams, gels and other suitable topical formulations. Our Custom Pharmaceutical Manufacturing support can incorporate formulation production, packaging, private label design requirements and final product presentation.",
-    "rows": [
-      [
-        "Dosage Form",
-        "Ointment, cream, gel or topical formulation"
-      ],
-      [
-        "Formulation",
-        "Product-specific"
-      ],
-      [
-        "Base / Excipients",
-        "According to formulation"
-      ],
-      [
-        "Strength",
-        "Product dependent"
-      ],
-      [
-        "Texture",
-        "According to formulation"
-      ],
-      [
-        "Primary Packaging",
-        "Tube, container or suitable format"
-      ],
-      [
-        "Pack Size",
-        "According to commercial requirement"
-      ],
-      [
-        "Label",
-        "Custom private label"
-      ],
-      [
-        "Secondary Packaging",
-        "Brand-specific carton"
-      ],
-      [
-        "Manufacturing",
-        "OEM / private label pharmaceutical manufacturing"
-      ],
-      [
-        "Production Quantity",
-        "Subject to manufacturing requirements"
-      ]
-    ],
-    "outro": ""
-  },
-  {
-    "number": "06",
-    "title": "Private Label Antibiotic Pharmaceutical Products",
-    "label": "Selected antibiotic products",
-    "icon": "antibiotic",
-    "intro": "Selected antibiotic formulations can be evaluated for private label production according to dosage form, formulation requirements and available manufacturing capability.",
-    "rows": [
-      [
-        "Product Category",
-        "Selected antibiotic formulations"
-      ],
-      [
-        "Dosage Form",
-        "Product dependent"
-      ],
-      [
-        "Formulation",
-        "According to approved specification"
-      ],
-      [
-        "Strength",
-        "Product-specific"
-      ],
-      [
-        "Pharmaceutical Excipients",
-        "According to formulation"
-      ],
-      [
-        "Packaging",
-        "Suitable pharmaceutical packaging"
-      ],
-      [
-        "Pack Configuration",
-        "According to commercial requirement"
-      ],
-      [
-        "Product Label",
-        "Own-brand labelling"
-      ],
-      [
-        "Manufacturing Model",
-        "OEM / private label manufacturing"
-      ],
-      [
-        "Documentation",
-        "Applicable product documentation"
-      ],
-      [
-        "Production",
-        "Subject to manufacturing feasibility"
-      ]
-    ],
-    "outro": ""
-  },
-  {
-    "number": "07",
-    "title": "Private Label Generic Medicine Manufacturing",
-    "label": "Generic medicines",
-    "icon": "layers",
-    "intro": "Generic pharmaceutical products can provide businesses with opportunities to develop broader branded portfolios across suitable pharmaceutical categories. Our Private Label Medicine Manufacturer support can cover selected generic tablets, capsules, syrups and other compatible dosage forms.",
-    "rows": [
-      [
-        "Product Category",
-        "Generic medicines"
-      ],
-      [
-        "Dosage Form",
-        "Product dependent"
-      ],
-      [
-        "Formulation",
-        "Approved or agreed formulation"
-      ],
-      [
-        "Strength",
-        "According to specification"
-      ],
-      [
-        "Excipients",
-        "Formulation dependent"
-      ],
-      [
-        "Packaging",
-        "Product-specific packaging"
-      ],
-      [
-        "Product Label",
-        "Custom brand identity"
-      ],
-      [
-        "Pack Size",
-        "According to commercial requirement"
-      ],
-      [
-        "Manufacturing Model",
-        "Private label / OEM pharmaceutical manufacturing"
-      ],
-      [
-        "Production",
-        "Scalable according to feasibility"
-      ],
-      [
-        "Supply",
-        "Domestic and suitable international requirements"
-      ]
-    ],
-    "outro": "This provides a flexible route for companies seeking Medicine Manufacturing Under Own Brand without establishing a separate manufacturing facility for every pharmaceutical formulation."
-  }
+
+const buyers = [
+  ["First product", "One or two SKUs", "White label", "The drug licence, and choosing products"],
+  ["First full range", "Three to six SKUs", "Private label", "Artwork system and pack formats"],
+  ["Adding a therapeutic line", "Two to four SKUs in one range", "Private label", "How the minimum applies per SKU"],
+  ["Replacing a supplier", "Existing range", "Private label or OEM", "Matching an existing specification"],
+  ["Pharmacy chain or distributor", "Three to eight SKUs, general range", "White label or private label", "Trademark and the product list"],
 ] as const;
-const audiences = [
-  [
-    "01",
-    "Pharmaceutical Startups",
-    "New pharmaceutical businesses can use Private Label Pharmaceutical Manufacturing in India to build an initial product portfolio without investing immediately in complete manufacturing infrastructure."
-  ],
-  [
-    "02",
-    "Established Pharma Brands",
-    "Existing pharmaceutical brands can expand into additional product categories through flexible OEM and private label manufacturing arrangements."
-  ],
-  [
-    "03",
-    "Distributors & Wholesalers",
-    "Pharmaceutical distributors and wholesalers can explore own-brand product development through Third Party Private Label Pharmaceutical Manufacturing and private-label production support."
-  ],
-  [
-    "04",
-    "Healthcare Companies",
-    "Healthcare companies seeking to introduce pharmaceutical products can use our production, packaging and branding support to develop suitable market-ready products."
-  ],
-  [
-    "05",
-    "Pharmaceutical Marketing Companies",
-    "Companies focused on pharmaceutical marketing and distribution can outsource suitable manufacturing activities while concentrating internal resources on commercial growth."
-  ],
-  [
-    "06",
-    "International Pharmaceutical Companies",
-    "International pharmaceutical organisations exploring OEM Pharmaceutical Manufacturing in India can discuss suitable products, formulations, packaging and production requirements with Medico Pharma."
-  ]
-] as const;
-const processSteps = [
-  [
-    "01",
-    "Understand Your Product Requirements",
-    "The process begins by understanding what you want to develop under your pharmaceutical brand. Initial requirements may include:",
-    [
-      "Product category",
-      "Dosage form",
-      "Formulation",
-      "Strength",
-      "Product range",
-      "Expected production requirement",
-      "Packaging format",
-      "Pack size",
-      "Brand presentation",
-      "Supply requirements"
-    ]
-  ],
-  [
-    "02",
-    "Select Products & Formulations",
-    "Suitable pharmaceutical formulations are identified according to your intended product portfolio and manufacturing feasibility. This stage can include existing product options or suitable Custom Pharmaceutical Formulation Manufacturing requirements.",
-    []
-  ],
-  [
-    "03",
-    "Finalize Packaging & Branding Requirements",
-    "Once the product requirements are defined, packaging and private label requirements can be planned. This can include: This stage is particularly important for OEM ODM Private Label and own-brand manufacturing models where product presentation forms a major part of the commercial identity.",
-    [
-      "Packaging format",
-      "Pack configuration",
-      "Product label",
-      "Brand name placement",
-      "Product information layout",
-      "Secondary packaging",
-      "Carton requirements",
-      "Commercial presentation"
-    ]
-  ],
-  [
-    "04",
-    "Manufacturing & Quality Checks",
-    "Products are manufactured according to agreed formulation and production specifications. Applicable quality checks depend on the pharmaceutical product, dosage form and manufacturing requirements.",
-    []
-  ],
-  [
-    "05",
-    "Labelling & Packaging",
-    "After manufacturing, products move through the agreed Private Label Pharmaceutical Packaging process. Brand-specific labels and secondary packaging can then be applied according to agreed requirements.",
-    []
-  ],
-  [
-    "06",
-    "Documentation & Final Dispatch",
-    "Following manufacturing, relevant checks, packaging and documentation, products are prepared according to the agreed commercial supply requirements. This creates an integrated route from product selection to finished private label OEM products.",
-    []
-  ]
-] as const;
-const brandingItems = [
-  [
-    "01",
-    "Custom Product Labels",
-    "Product labels can be developed according to the agreed pharmaceutical product, packaging format and commercial brand requirements. Your brand presentation can be incorporated into suitable product-label layouts while required pharmaceutical product information is handled according to applicable requirements.",
-    []
-  ],
-  [
-    "02",
-    "Packaging Format Selection",
-    "Depending on the dosage form, packaging options can include: The final packaging format depends on product compatibility and manufacturing requirements.",
-    []
-  ],
-  [
-    "03",
-    "Brand Identity Integration",
-    "Private label manufacturing allows your pharmaceutical products to carry your approved commercial brand identity. Brand integration can involve: This creates a more unified pharmaceutical product portfolio.",
-    [
-      "Brand name placement",
-      "Logo placement",
-      "Product naming",
-      "Label layout",
-      "Pack configuration",
-      "Carton presentation",
-      "Consistent visual presentation across a product range"
-    ]
-  ],
-  [
-    "04",
-    "Market-Ready Product Packaging",
-    "Our private label approach brings together manufacturing, OEM labeling, pharmaceutical packaging and commercial presentation so finished products can be prepared for the next stage of your supply process.",
-    []
-  ]
-] as const;
-const packagingRows = [
-  [
-    "Tablets",
-    "Blister, strip or bottle"
-  ],
-  [
-    "Capsules",
-    "Blister, strip or bottle"
-  ],
-  [
-    "Syrups",
-    "Pharmaceutical bottles"
-  ],
-  [
-    "Ointments",
-    "Tubes or suitable containers"
-  ],
-  [
-    "Creams & Gels",
-    "Tubes, containers or suitable formats"
-  ],
-  [
-    "Selected Injectables",
-    "Product-specific primary packaging"
-  ],
-  [
-    "Generic Medicines",
-    "Dosage-form appropriate packaging"
-  ]
-] as const;
-const flexibleSupport = [
-  [
-    "01",
-    "Flexible Product Selection",
-    "Choose suitable pharmaceutical products according to the portfolio you want to develop rather than being limited to a single dosage category.",
-    []
-  ],
-  [
-    "02",
-    "Multiple Dosage Forms",
-    "Our OEM and private label capabilities can include selected:",
-    [
-      "Tablets",
-      "Capsules",
-      "Syrups",
-      "Oral liquids",
-      "Injectable formulations",
-      "Ointments",
-      "Creams",
-      "Gels",
-      "Topical products",
-      "Antibiotic formulations",
-      "Generic medicines"
-    ]
-  ],
-  [
-    "03",
-    "Scalable Manufacturing Quantities",
-    "Production quantities can be planned according to the specific product, formulation and manufacturing feasibility. For companies looking for flexible or low MOQ private label pharmaceutical manufacturing, minimum production requirements must be evaluated individually because they differ by formulation, packaging and production process.",
-    []
-  ],
-  [
-    "04",
-    "Custom Packaging Requirements",
-    "Packaging can be selected according to product format and commercial requirements rather than using the same presentation across every product.",
-    []
-  ],
-  [
-    "05",
-    "Domestic & International Supply Support",
-    "Medico Pharma can support suitable private label pharmaceutical requirements intended for Indian markets as well as selected international pharmaceutical programmes, subject to applicable product and supply requirements.",
-    []
-  ]
-] as const;
-const benefits = [
-  [
-    "01",
-    "Launch Products Under Your Own Brand",
-    "Private label manufacturing enables suitable pharmaceutical formulations to be manufactured and prepared under your commercial brand identity."
-  ],
-  [
-    "02",
-    "Expand Your Product Portfolio Faster",
-    "Access to multiple pharmaceutical dosage forms can make it easier to introduce additional products without establishing dedicated manufacturing lines for each category."
-  ],
-  [
-    "03",
-    "Reduce Manufacturing Infrastructure Costs",
-    "Building pharmaceutical manufacturing infrastructure requires investment in facilities, equipment, personnel, systems, maintenance and production processes. Private label manufacturing allows eligible production requirements to be outsourced."
-  ],
-  [
-    "04",
-    "Focus on Sales & Brand Growth",
-    "With suitable manufacturing activities outsourced, businesses can dedicate more internal resources to pharmaceutical marketing, distribution, product positioning and brand development."
-  ],
-  [
-    "05",
-    "Access Established Manufacturing Support",
-    "Working with an OEM or Private Label Pharma Manufacturer gives businesses access to existing pharmaceutical production capabilities instead of establishing every manufacturing process independently."
-  ],
-  [
-    "06",
-    "Scale Your Pharmaceutical Business",
-    "As your pharmaceutical portfolio develops, additional formulations, packaging configurations and production requirements can be evaluated. This makes private label manufacturing suitable for long-term pharmaceutical brand development."
-  ]
-] as const;
-const manufacturingModels = [
-  [
-    "01",
-    "What Is OEM Pharmaceutical Manufacturing?",
-    "OEM Pharmaceutical Manufacturing generally involves manufacturing pharmaceutical products according to defined specifications for another company. The requirements can include: OEM manufacturing can provide greater control over how a pharmaceutical product is prepared for a specific brand.",
-    [
-      "Product formulation",
-      "Dosage form",
-      "Strength",
-      "Packaging",
-      "Product specifications",
-      "Branding",
-      "Labelling"
-    ]
-  ],
-  [
-    "02",
-    "What Is Private Label Pharmaceutical Manufacturing?",
-    "Private Label Pharmaceutical Manufacturing allows a business to select suitable pharmaceutical products and market them under its own commercial brand, subject to applicable requirements. The manufacturing partner manages eligible production requirements while the finished commercial product carries the intended brand presentation.",
-    []
-  ],
-  [
-    "03",
-    "What Is White Label Pharmaceutical Manufacturing?",
-    "White Label Pharmaceutical Manufacturing generally refers to products based on an existing or standardised product format that can be commercially presented under another brand, depending on the manufacturing arrangement. This can provide a streamlined option where extensive product-level customisation is not required.",
-    []
-  ]
-] as const;
-const comparisonRows = [
-  [
-    "Own Brand",
-    "Yes",
-    "Yes"
-  ],
-  [
-    "Product Selection",
-    "Yes",
-    "Yes"
-  ],
-  [
-    "Custom Requirements",
-    "Greater potential for specification-based requirements",
-    "Typically based on suitable available product options"
-  ],
-  [
-    "Packaging Customisation",
-    "Available according to requirements",
-    "Available according to requirements"
-  ],
-  [
-    "Custom Labelling",
-    "Yes",
-    "Yes"
-  ],
-  [
-    "Multiple Dosage Forms",
-    "Product dependent",
-    "Product dependent"
-  ],
-  [
-    "Manufacturing Outsourcing",
-    "Yes",
-    "Yes"
-  ],
-  [
-    "Suitable for Brand Expansion",
-    "Yes",
-    "Yes"
-  ]
-] as const;
-const qualityChecklist = [
-  "Product specifications",
-  "Pharmaceutical formulation requirements",
-  "Raw material specifications",
-  "Manufacturing processes",
-  "Production consistency",
-  "Packaging compatibility",
-  "Labelling requirements",
-  "Applicable quality checks",
-  "Product documentation",
-  "Traceability requirements"
-] as const;
-const whyChoose = [
-  [
-    "01",
-    "Diverse Pharmaceutical Product Portfolio",
-    "Explore suitable products across multiple pharmaceutical dosage forms to create a broader branded product portfolio."
-  ],
-  [
-    "02",
-    "Flexible Private Label Solutions",
-    "Select suitable products, packaging formats and manufacturing requirements according to your pharmaceutical business strategy."
-  ],
-  [
-    "03",
-    "Custom Packaging Support",
-    "Combine pharmaceutical manufacturing with custom private label packaging and brand-specific product presentation."
-  ],
-  [
-    "04",
-    "Quality-Focused Manufacturing",
-    "Product specifications and manufacturing requirements are coordinated with attention to applicable quality and production processes."
-  ],
-  [
-    "05",
-    "Documentation Support",
-    "Relevant manufacturing and product documentation requirements can be coordinated according to the pharmaceutical project."
-  ],
-  [
-    "06",
-    "Domestic & International Supply Capabilities",
-    "Suitable manufacturing projects can be prepared for domestic or international supply requirements based on the applicable product, manufacturing and commercial conditions."
-  ]
-] as const;
-const launchSteps = [
-  [
-    "01",
-    "Choose Your Products",
-    "Select suitable pharmaceutical products and dosage forms according to the portfolio you want to build."
-  ],
-  [
-    "02",
-    "Define Your Brand Requirements",
-    "Determine how your commercial brand should be presented across product labels and packaging."
-  ],
-  [
-    "03",
-    "Finalize Packaging",
-    "Choose suitable pharmaceutical packaging and pack configurations according to the product."
-  ],
-  [
-    "04",
-    "Begin Manufacturing",
-    "Once product specifications and applicable requirements are agreed, manufacturing can proceed according to the defined production plan."
-  ],
-  [
-    "05",
-    "Receive Brand-Ready Products",
-    "Following manufacturing, quality requirements, packaging, labelling and applicable documentation, the products can be prepared in their agreed commercial format. From a single selected product to a broader pharmaceutical range, this End-to-End Private Label Pharmaceutical Manufacturing approach provides a structured pathway for creating Pharmaceutical Products Under Own Brand."
-  ]
-] as const;
-const relatedServices = [
-  [
-    "01",
-    "Pharmaceutical Manufacturing",
-    "Explore pharmaceutical manufacturing capabilities across multiple dosage forms and pharmaceutical formulations.",
-    "Explore Pharmaceutical Manufacturing",
-    "/services/pharmaceutical-manufacturing"
-  ],
-  [
-    "02",
-    "Contract Manufacturing",
-    "Outsource selected pharmaceutical production through flexible pharmaceutical contract manufacturing solutions.",
-    "Explore Contract Manufacturing",
-    "/services/contract-manufacturing"
-  ],
-  [
-    "03",
-    "Third-Party Manufacturing",
-    "Expand your pharmaceutical portfolio using structured third-party pharmaceutical manufacturing support.",
-    "Explore Third-Party Manufacturing",
-    "/services/third-party-manufacturing"
-  ],
-  [
-    "04",
-    "Pharmaceutical Export Services",
-    "Connect suitable pharmaceutical production requirements with international supply and export-support services.",
-    "Explore Pharmaceutical Export Services",
-    "/services/export-services"
-  ]
-] as const;
+
 const faqs = [
   [
+    "What is the difference between private label and white label?",
+    "How much you can change. White label is an existing product unchanged, sold under your brand and under others' too; private label is that formulation adjusted to your specification — strength, flavour, pack size — and sold only under yours. White label is lower on both minimum order and cost.",
+  ],
+  [
+    "What is the difference between OEM and private label?",
+    "Who owns the formula. This is the real fork: on the adjusted route the formulation stays with the manufacturer, so you cannot take it elsewhere. On the developed route it is yours, and you can move production. It costs more per unit, carries a higher minimum and takes months rather than weeks.",
+  ],
+  [
     "What is private label pharmaceutical manufacturing?",
-    "Private label pharmaceutical manufacturing is an arrangement in which suitable pharmaceutical products are manufactured and commercially prepared under another company’s own brand identity. Depending on the project, the service can include product selection, manufacturing, custom labelling, pharmaceutical packaging and final commercial presentation."
+    "A licensed manufacturer makes a product to your specification and you sell it under your own brand. In practice: an existing formulation, adjusted within agreed limits, packed in your artwork, with the manufacturing unit named as maker and you as the marketing company on the pack.",
   ],
   [
-    "What is OEM pharmaceutical manufacturing?",
-    "OEM pharmaceutical manufacturing involves producing pharmaceutical products according to defined specifications for another company. An OEM Pharmaceutical Manufacturer can support requirements such as formulation, dosage form, strength, production, packaging and labelling depending on the manufacturing arrangement."
+    "What is OEM in the pharmaceutical industry?",
+    "OEM stands for original equipment manufacturer, a term borrowed from other industries. In pharmaceutical practice it means a formulation developed exclusively for your brand and produced only for you. ODM, original design manufacturer, means the manufacturer designs the product and the brand owner adopts that design. Suppliers use both words loosely, which is why the definitions on this page are the ones written into the agreement.",
   ],
   [
-    "What is the difference between OEM and private label manufacturing?",
-    "OEM pharmaceutical manufacturing generally provides greater scope for specification-based product requirements, while private label manufacturing often focuses on suitable pharmaceutical products that can be manufactured and commercially presented under a company’s own brand. The exact model depends on the required formulation and level of customisation."
+    "Who owns the formulation?",
+    "On the first two routes the formulation stays with the manufacturer, including any adjustment made for you. On the third, where the product is developed for your brand, the formula is yours. Whichever model you pick, get the ownership position written into the agreement rather than implied by it — and ask for that clause before development starts, not after.",
   ],
   [
-    "Can I sell pharmaceutical products under my own brand name?",
-    "Private label and Own Brand Pharmaceutical Manufacturing are designed to support pharmaceutical products intended for commercial presentation under a company’s own brand. All branding, manufacturing, regulatory and market requirements applicable to the product must still be properly addressed."
+    "Can I move production to another manufacturer later?",
+    "On the developed route, yes — the formula is yours, so you can transfer it. On the other two, no: the formulation is not yours and it does not travel. This is the single largest commitment in the arrangement, which is why portability sits in the comparison table at the top of this page rather than in the small print.",
   ],
   [
-    "What pharmaceutical products are available for private label manufacturing?",
-    "Suitable private label manufacturing requirements can include selected tablets, capsules, syrups, oral liquids, injectables, ointments, creams, gels, topical products, antibiotic formulations and generic medicines. Availability depends on product and manufacturing feasibility."
+    "Is the product exclusive to my brand?",
+    "It depends on the model. Unchanged: no, the same product is sold under other brands. Adjusted: partly — your specific change and your pack are yours, the base formulation is not. Developed for you: yes, entirely. Territory or category exclusivity on the middle route is settled in the agreement rather than published, because it depends on the product and the volume.",
   ],
   [
-    "Do you provide custom pharmaceutical packaging and labelling?",
-    "Yes. Depending on the product, Medico Pharma can coordinate Private Label Pharmaceutical Packaging, OEM labeling, primary packaging, secondary packaging, custom labels and brand-specific commercial presentation."
+    "What is the minimum order quantity?",
+    "It depends on the model and the pack format. White label carries the lowest minimum because it shares a scheduled batch; an adjusted formulation needs its own batch; a developed one needs trial batches first. Printed components often set the real floor — the component table above explains why.",
   ],
   [
-    "Can I choose the products I want to sell under my brand?",
-    "Businesses can discuss suitable pharmaceutical products and dosage forms according to their intended portfolio. Product availability and private label feasibility depend on formulation, manufacturing requirements and applicable product considerations."
+    "Who designs the packaging and label artwork?",
+    "Either you supply print-ready files or artwork is designed to your brief — tell us which at enquiry, because it changes the brief rather than the answer. Either way every proof is checked against the mandatory declaration list before plates are made, which is the check that most often catches a missing storage line or Rx symbol on a first pack.",
   ],
   [
-    "Do you support bulk private label pharmaceutical manufacturing?",
-    "Yes, scalable manufacturing requirements can be evaluated based on the product category, dosage form, formulation, packaging and production volume. Final quantities depend on manufacturing feasibility and agreed production requirements."
+    "What artwork files should I supply?",
+    "Vector source files are the safe answer, with brand colours specified rather than approximated, and physical space left in the layout for batch coding from the start. If you have a logo and nothing else, say so at enquiry stage. Designers who have not worked on pharmaceutical packs before consistently miss the storage-condition line, the Rx symbol and the space batch coding needs.",
   ],
   [
-    "Can you manufacture private label pharmaceutical products for international markets?",
-    "Suitable international private label pharmaceutical manufacturing projects can be discussed according to product specifications, manufacturing capability, documentation requirements and applicable market requirements."
+    "Who supplies the bottles, cartons and foils?",
+    "Either side can — and it changes your price and your minimum order. Components can be bought on your behalf, or you can source bottles, closures, labels or cartons yourself. Printed components carry their own print minimums, which are often the real constraint on a first order rather than the batch size.",
   ],
   [
-    "Who can start a private label pharmaceutical business?",
-    "Private label manufacturing can support pharmaceutical startups, established pharmaceutical brands, healthcare businesses, distributors, wholesalers, pharmaceutical marketing companies and other eligible organisations seeking to develop their own branded pharmaceutical portfolio."
+    "Can I launch several products at once?",
+    "Yes, and most brands do — two or three SKUs rather than one, because a distributor stocking a single product has little reason to keep the line. Products added later join the existing agreement and inherit the established artwork system. Whether the minimum applies per SKU or across a multi-product order is confirmed with your quotation.",
   ],
   [
-    "What information is required to start a private label project?",
-    "Useful initial information includes the required product category, dosage form, formulation or product specifications, strength, expected quantities, packaging requirements, preferred pack size, branding requirements and intended supply requirements."
+    "Do I need a drug licence and a registered trademark?",
+    "Yes to the licence — a wholesale drug licence held by you, needed even though you are not manufacturing, because you will store and distribute. On the trademark, a filing receipt is enough to begin. What should not happen is an unprotected brand printed on a pack. The full document list is on the third-party manufacturing page.",
   ],
-  [
-    "How can I request an OEM or private label manufacturing quotation?",
-    "Share your required pharmaceutical products, dosage forms, expected quantities, packaging preferences and branding requirements with Medico Pharma. Once the project requirements and manufacturing feasibility are reviewed, the appropriate OEM or private label manufacturing arrangement can be discussed."
-  ]
 ] as const;
 
-function Icon({ name }: { name: IconName }) {
-  const common = {
-    width: 24,
-    height: 24,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.65,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
+const relatedServices = [
+  [
+    "Pharmaceutical manufacturing",
+    "Dosage forms, the order process, packaging and batch documentation in full.",
+    "/services/pharmaceutical-manufacturing",
+  ],
+  [
+    "Pharmaceutical contract manufacturing",
+    "Batch economics, cost structure, agreement terms, IP and exclusivity.",
+    "/services/contract-manufacturing",
+  ],
+  [
+    "Third-party pharmaceutical manufacturing",
+    "Drug licence, loan licence, documents and statutory label compliance.",
+    "/services/third-party-manufacturing",
+  ],
+  [
+    "Pharmaceutical export services",
+    "Incoterms, importer sourcing and destination registration.",
+    "/services/export-services",
+  ],
+] as const;
 
-  if (name === "tablet") return <svg {...common}><circle cx="12" cy="12" r="8" /><path d="m7.5 16.5 9-9" /></svg>;
-  if (name === "capsule") return <svg {...common}><rect x="3" y="8" width="18" height="8" rx="4" /><path d="M12 8v8" /></svg>;
-  if (name === "bottle") return <svg {...common}><path d="M9 3h6M10 3v4l-2 2v11h8V9l-2-2V3" /><path d="M8 12h8" /></svg>;
-  if (name === "injectable") return <svg {...common}><path d="m14 3 7 7M13 6l5 5M5 14l5 5M4 20l5-5 7-7M16 4l4-2 2 4-4 2" /></svg>;
-  if (name === "topical") return <svg {...common}><path d="M7 3h10l1 5-2 13H8L6 8l1-5Z" /><path d="M7 8h10M9 13h6" /></svg>;
-  if (name === "antibiotic") return <svg {...common}><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z" /></svg>;
-  if (name === "shield") return <svg {...common}><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3Z" /><path d="m8.5 12 2.1 2.1 4.6-4.7" /></svg>;
-  if (name === "package") return <svg {...common}><path d="m4 7 8-4 8 4v10l-8 4-8-4V7Z" /><path d="m4 7 8 4 8-4M12 11v10" /></svg>;
-  if (name === "network") return <svg {...common}><circle cx="6" cy="7" r="2.4" /><circle cx="18" cy="7" r="2.4" /><circle cx="12" cy="18" r="2.4" /><path d="m8 8.4 2.6 7M16 8.4l-2.6 7M8.5 7h7" /></svg>;
-  if (name === "layers") return <svg {...common}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg>;
-  if (name === "route") return <svg {...common}><circle cx="5" cy="5" r="2" /><circle cx="19" cy="19" r="2" /><path d="M7 5h5a4 4 0 0 1 4 4 4 4 0 0 1-4 4H9a4 4 0 0 0-4 4" /></svg>;
-  if (name === "globe") return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z" /></svg>;
-  if (name === "factory") return <svg {...common}><path d="M3 21V9l6 3V8l6 4V5h6v16H3Z" /><path d="M7 17h2M12 17h2M17 17h2" /></svg>;
-  return <svg {...common}><path d="m5 12 4 4L19 6" /></svg>;
-}
-
-const delay = (ms: number) => ({ "--pmx-delay": `${ms}ms` } as CSSProperties);
-
-export default function OEMPrivateLabelPage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map(([question, answer]) => ({
-      "@type": "Question",
-      name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer },
-    })),
-  };
-
+export default function OemPrivateLabelPage() {
+  /* FAQPage schema deliberately omitted — FAQ rich results deprecated 7 May 2026. */
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "OEM & Private Label Pharmaceutical Manufacturing",
-    provider: { "@type": "Organization", name: "Medico Pharma" },
+    name: "Private Label and OEM Pharmaceutical Manufacturing",
+    provider: { "@type": "Organization", name: "Medico Pharma Healthcare" },
     areaServed: { "@type": "Country", name: "India" },
-    serviceType: "OEM & Private Label Pharmaceutical Manufacturing",
-    description: "Medico Pharma provides OEM and private label pharmaceutical manufacturing in India with custom products, packaging, labelling and scalable production support for brands.",
+    serviceType: "Private Label and OEM Pharmaceutical Manufacturing",
+    description:
+      "White label, private label and OEM pharmaceutical manufacturing coordination, covering formula ownership, artwork and pack design, and packaging components.",
   };
 
   const breadcrumbSchema = {
@@ -1039,17 +240,16 @@ export default function OEMPrivateLabelPage() {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "/" },
       { "@type": "ListItem", position: 2, name: "Services", item: "/services" },
-      { "@type": "ListItem", position: 3, name: "OEM / Private Label" },
+      { "@type": "ListItem", position: 3, name: "Private Label & OEM" },
     ],
   };
 
   return (
     <main className="pmx-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      {/* HERO — the only image on this page */}
+      {/* ---------- HERO ---------- */}
       <section className="pmx-hero">
         <div className="pmx-hero-orb pmx-hero-orb-a" aria-hidden="true" />
         <div className="pmx-hero-orb pmx-hero-orb-b" aria-hidden="true" />
@@ -1057,909 +257,578 @@ export default function OEMPrivateLabelPage() {
         <div className="pmx-container pmx-hero-grid">
           <div className="pmx-hero-copy">
             <h1 className="hero-anim" style={{ animationDelay: "180ms" }}>
-              OEM &amp; Private Label Manufacturing in <em>India</em>
+              Private Label &amp; OEM Pharmaceutical <em>Manufacturing in India</em>
             </h1>
 
             <p className="pmx-anim" style={delay(260)}>
-              Medico Pharma provides OEM and private label pharmaceutical manufacturing in India for brands seeking
-              flexible product, packaging, labelling and scalable production support.
+              Your brand, your range, no plant. Pick from an existing formulation or develop one that belongs to
+              you alone — and know which of those you are buying before you commit.
             </p>
 
             <div className="pmx-hero-actions pmx-anim" style={delay(360)}>
-              <Link href="/contact" className="pmx-button pmx-button-solid">
-                Start Your Private Label Project <span aria-hidden="true">→</span>
-              </Link>
-              <a href="#products" className="pmx-button pmx-button-quiet">
-                Explore Private Label Products <span aria-hidden="true">↓</span>
+              <a href="#enquiry" className="pmx-button pmx-button-solid">
+                Start your private label project <span aria-hidden="true">→</span>
+              </a>
+              <a href="#models" className="pmx-button pmx-button-quiet">
+                Compare the three models <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
-
-          <div className="pmx-hero-visual pmx-anim" style={delay(300)}>
-            <div
-              className="pmx-image-slot pmx-image-slot-hero has-image"
-              style={{ backgroundImage: 'url("/OEM & Private Label Manufacturing.png")' }}
-              role="img"
-              aria-label="OEM and private label pharmaceutical manufacturing"
-            />
-
-            <article className="pmx-hero-float pmx-hero-float-a">
-              <span><i aria-hidden="true" /> Brand production signal</span>
-              <svg viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 21h48l7-14 8 28 7-22 6 8h20l7-6 7 12 6-6h84" />
-              </svg>
-              <strong>Brand-ready process</strong>
-            </article>
-
-            <article className="pmx-hero-float pmx-hero-float-b">
-              <span>Private label capability</span>
-              <strong>07 product routes</strong>
-              <div className="pmx-hero-bars" aria-hidden="true"><b /><b /><b /><b /></div>
-            </article>
-          </div>
         </div>
 
         <div className="pmx-container">
-          <div className="pmx-hero-index" aria-label="OEM and private label overview">
-            {heroIndex.map(([number, title, meta]) => (
-              <div key={number}>
-                <span>{number}</span>
-                <strong>{title}</strong>
-                <small>{meta}</small>
+          <div className="pmx-service-ledger pmx-reveal">
+            {trustStrip.map(([label, value]) => (
+              <div className="pmx-service-ledger-row" key={label}>
+                <span className="pmx-kicker">{label}</span>
+                <strong>{value}</strong>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 01 — OVERVIEW */}
+      {/* ---------- POSITIONING ---------- */}
       <section className="pmx-section pmx-intro">
-        <div className="pmx-container pmx-intro-grid pmx-reveal">
-          <div className="pmx-section-code"><span>01</span><b>Overview</b></div>
-          <div className="pmx-intro-copy">
-            <p><strong>Launch Pharmaceutical Products Under Your Own Brand with Flexible Manufacturing, Packaging & Private Label Support</strong></p>
-            <p>Build and expand your pharmaceutical product portfolio with Medico Pharma’s flexible OEM Private Label manufacturing solutions.</p><p>We provide Private Label Pharmaceutical Manufacturing and OEM Pharmaceutical Manufacturing support for pharmaceutical brands, healthcare companies, distributors and businesses that want to introduce pharmaceutical products under their own commercial brand.</p><p>Our services can support product selection, pharmaceutical formulation manufacturing, production coordination, OEM labeling, custom pharmaceutical packaging, brand integration and market-ready product preparation.</p><p>From tablets and capsules to syrups, selected injectables, ointments, topical formulations, antibiotic products and generic medicines, Medico Pharma provides an integrated approach to Own Brand Pharmaceutical Manufacturing.</p><p>Whether you are launching your first product range or expanding an established pharmaceutical portfolio, our goal is to provide flexible OEM Pharma Manufacturing and private label solutions built around your product, packaging and production requirements.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 02 — INTRODUCTION */}
-      <section className="pmx-section pmx-intro">
-        <div className="pmx-container pmx-intro-grid pmx-reveal">
-          <div className="pmx-section-code"><span>02</span><b>Introduction</b></div>
-          <div className="pmx-intro-copy">
-            <h2>Build Your Pharmaceutical Brand with OEM & Private Label Solutions</h2>
-            <p>Launching pharmaceutical products under your own brand does not always require establishing a complete manufacturing facility.</p><p>With Pharmaceutical Private Label Manufacturing, businesses can develop a branded pharmaceutical product portfolio while outsourcing suitable manufacturing, packaging and labelling requirements to an experienced production partner.</p><p>Medico Pharma provides Private Label Pharmaceutical Manufacturing Services designed to simplify this process.</p><p>Our OEM and private label support can include:</p>
-          </div>
-        </div>
-
         <div className="pmx-container">
-          <div className="pmx-service-ledger pmx-reveal" style={delay(80)}>
-            {introServices.map((item, index) => (
-              <div className="pmx-service-ledger-row" key={item}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{item}</p>
-                <i aria-hidden="true">↗</i>
-              </div>
-            ))}
-          </div>
+          <p>
+            Medico Pharma Healthcare arranges private label and OEM pharmaceutical manufacturing from Mumbai,
+            Maharashtra, for companies that want a range of their own without owning a plant. That covers
+            everything from choosing a product off an existing list to developing a formulation that exists only
+            for you, and the pack that goes out carries your name, your artwork and your trademark.
+          </p>
+          <p>
+            What you own at the end of it is the part worth being precise about. You own the brand, the trademark,
+            the artwork files and the market you build with them. What varies between the three models — white
+            label, private label and OEM — is whether you also own the formula.
+          </p>
+          <p>
+            That single question decides everything else. Exclusivity, minimum order, lead time, per-unit cost and
+            whether you can ever move production elsewhere all follow from it, which is why the comparison sits at
+            the top of this page rather than two-thirds of the way down.
+          </p>
 
-          <div className="pmx-ledger-note pmx-reveal" style={delay(120)}>
-            <p>Through a structured End-to-End Private Label Pharmaceutical Manufacturing approach, we help companies move from product requirements to finished, brand-ready pharmaceutical products.</p><p>For businesses searching for a Private Label Pharma Manufacturer in India or an OEM Pharma Manufacturer in India, Medico Pharma provides flexible pharmaceutical production solutions designed around individual business requirements.</p>
-          </div>
+          <nav className="pmx-related-list" aria-label="On this page">
+            {jumpLinks.map(([label, href]) => (
+              <a key={href} href={href} className="pmx-text-link">
+                {label}
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      {/* 03 — OEM & PRIVATE LABEL CAPABILITIES */}
-      <section className="pmx-section pmx-audience-section" id="capabilities">
+      {/* ---------- MODELS ---------- */}
+      <section className="pmx-section pmx-capabilities" id="models">
         <div className="pmx-container">
           <div className="pmx-heading-row pmx-reveal">
-            <div>
-              <span className="pmx-kicker"><b>03</b> OEM &amp; private label capabilities</span>
-              <h2>Our OEM & Private Label Pharmaceutical Capabilities</h2>
-            </div>
-            <div className="pmx-heading-copy">
-              <p>Our OEM Pharmaceutical Manufacturing Services are designed to give businesses flexibility in choosing products, formulations, packaging and brand presentation.</p><p>Rather than providing only manufacturing, we coordinate multiple stages required to prepare pharmaceutical products for commercial distribution.</p>
-            </div>
+            <span className="pmx-section-code">01</span>
+            <h2>Which of the three models you actually want</h2>
           </div>
 
-          <div className="pmx-audience-list">
-            {oemCapabilities.map(([number, title, text, items], index) => (
-              <article className="pmx-audience-row pmx-reveal" key={title} style={delay(index * 70)}>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <div>
-                  <p>{text}</p>
-                  {items.length > 0 && <p className="pmx-capability-outro">{items.join(" · ")}</p>}
-                </div>
-                <i aria-hidden="true">→</i>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+          <p className="pmx-heading-copy">
+            Most pages in this category compare the three models on axes where all three give the same answer —
+            your own brand, your choice of product, custom packaging, multiple dosage forms. All true, all
+            identical, and none of it a decision. The axis that decides everything is whose formula it is.
+          </p>
 
-      {/* 04 — PRIVATE LABEL PRODUCTS */}
-      <section className="pmx-section pmx-capabilities" id="products">
-        <div className="pmx-container">
-          <div className="pmx-heading-row pmx-reveal">
-            <div>
-              <span className="pmx-kicker"><b>04</b> Products available for private label</span>
-              <h2>Pharmaceutical Products for Your Private Label Brand</h2>
-            </div>
-            <div className="pmx-heading-copy">
-              <p>Medico Pharma supports Private Label Medicine Manufacturing across selected pharmaceutical dosage forms.</p>
-              <p>Each product category has different formulation, manufacturing, packaging and labelling requirements.</p>
-              <p>Final specifications depend on the agreed product formulation and manufacturing feasibility.</p>
-            </div>
-          </div>
-
-          <div className="pmx-capability-list">
-            {productCards.map((capability, index) => (
-              <article className="pmx-capability-row pmx-reveal" key={capability.title} style={delay(index * 60)}>
-                <div className="pmx-capability-id">
-                  <span>{capability.number}</span>
-                  <i aria-hidden="true"><Icon name={capability.icon as IconName} /></i>
-                  <small>{capability.label}</small>
-                </div>
-
-                <div className="pmx-capability-story">
-                  <h3>{capability.title}</h3>
-                  <p>{capability.intro}</p>
-                  {capability.outro && <p className="pmx-capability-outro">{capability.outro}</p>}
-                </div>
-
-                <div className="pmx-spec-panel">
-                  <div className="pmx-spec-head">
-                    <span>Specification</span>
-                    <span>Available options</span>
-                  </div>
-                  <dl className="pmx-spec-matrix">
-                    {capability.rows.map(([label, value]) => (
-                      <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-                    ))}
-                  </dl>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 05 — WHO WE HELP */}
-      <section className="pmx-section pmx-audience-section">
-        <div className="pmx-container">
-          <div className="pmx-heading-row pmx-reveal">
-            <div>
-              <span className="pmx-kicker"><b>05</b> Who we help</span>
-              <h2>Private Label Solutions for Pharmaceutical & Healthcare Businesses</h2>
-            </div>
-            <p className="pmx-heading-copy">Our OEM and private label pharmaceutical services can support different types of organisations looking to create or expand pharmaceutical product portfolios.</p>
-          </div>
-
-          <div className="pmx-audience-list">
-            {audiences.map(([number, title, text], index) => (
-              <article className="pmx-audience-row pmx-reveal" key={title} style={delay(index * 70)}>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <i aria-hidden="true">→</i>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 06 — PROCESS */}
-      <section className="pmx-process-section">
-        <div className="pmx-container">
-          <div className="pmx-process-heading pmx-reveal">
-            <div>
-              <span className="pmx-kicker pmx-kicker-light"><b>06</b> OEM &amp; private label process</span>
-              <h2>Our OEM & Private Label Manufacturing Process</h2>
-            </div>
-            <p>Our process is designed to connect product selection, manufacturing, packaging and brand requirements through a structured workflow.</p>
-          </div>
-
-          <div className="pmx-process-line">
-            {processSteps.map(([number, title, text, items], index) => (
-              <article className="pmx-process-step pmx-reveal" key={title} style={delay(index * 60)}>
-                <span className="pmx-process-number">{number}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  {items.length > 0 && <p className="pmx-capability-outro">{items.join(" · ")}</p>}
-                </div>
-                <i aria-hidden="true">↘</i>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 07 — CUSTOM BRANDING & PACKAGING */}
-      <section className="pmx-section pmx-models-section">
-        <div className="pmx-container">
-          <div className="pmx-heading-row pmx-reveal">
-            <div>
-              <span className="pmx-kicker"><b>07</b> Custom branding &amp; packaging</span>
-              <h2>Custom Packaging & Branding for Your Pharmaceutical Products</h2>
-            </div>
-            <div className="pmx-heading-copy">
-              <p>The key difference between standard pharmaceutical manufacturing and Private Label Pharmaceutical Manufacturing is not only what is produced, but how the finished product represents your brand.</p><p>Medico Pharma can coordinate Pharmaceutical Branding and Packaging requirements to help transform suitable pharmaceutical formulations into brand-ready commercial products.</p>
-            </div>
-          </div>
-
-          <div className="pmx-model-list">
-            {brandingItems.map(([number, title, text, items], index) => (
-              <article className="pmx-model-row pmx-reveal" key={title} style={delay(index * 80)}>
-                <span>{number}</span>
-                <i className="pmx-model-icon" aria-hidden="true"><Icon name={index === 0 ? "package" : index === 1 ? "layers" : index === 2 ? "network" : "check"} /></i>
-                <h3>{title}</h3>
-                <div>
-                  <p>{text}</p>
-                  {items.length > 0 && <p className="pmx-capability-outro">{items.join(" · ")}</p>}
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="pmx-table-wrap pmx-reveal" style={delay(100)}>
-            <table className="pmx-table">
-              <thead><tr><th>Product Format</th><th>Possible Packaging Formats</th></tr></thead>
-              <tbody>
-                {packagingRows.map(([format, packaging]) => (
-                  <tr key={format}><td>{format}</td><td>{packaging}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* 08 — FLEXIBLE PRIVATE LABEL MANUFACTURING */}
-      <section className="pmx-section pmx-models-section">
-        <div className="pmx-container">
-          <div className="pmx-heading-row pmx-reveal">
-            <div>
-              <span className="pmx-kicker"><b>08</b> Flexible private label manufacturing</span>
-              <h2>Flexible Private Label Solutions Designed Around Your Business</h2>
-            </div>
-            <div className="pmx-heading-copy">
-              <p>Different pharmaceutical businesses have different portfolio sizes, product categories and production requirements.</p><p>Our Private Label Pharmaceutical Manufacturing Services are designed to offer flexibility across product selection, dosage forms, packaging and production planning.</p>
-            </div>
-          </div>
-
-          <div className="pmx-model-list">
-            {flexibleSupport.map(([number, title, text, items], index) => (
-              <article className="pmx-model-row pmx-reveal" key={title} style={delay(index * 80)}>
-                <span>{number}</span>
-                <i className="pmx-model-icon" aria-hidden="true"><Icon name={index === 0 ? "layers" : index === 1 ? "factory" : index === 2 ? "route" : index === 3 ? "package" : "globe"} /></i>
-                <h3>{title}</h3>
-                <div>
-                  <p>{text}</p>
-                  {items.length > 0 && <p className="pmx-capability-outro">{items.join(" · ")}</p>}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 09 — BENEFITS */}
-      <section className="pmx-section pmx-audience-section">
-        <div className="pmx-container">
-          <div className="pmx-heading-row pmx-reveal">
-            <div>
-              <span className="pmx-kicker"><b>09</b> Benefits of private label manufacturing</span>
-              <h2>Benefits of Private Label Pharmaceutical Manufacturing</h2>
-            </div>
-            <p className="pmx-heading-copy">Working with a Private Label Pharmaceutical Manufacturer can provide a practical way to develop a pharmaceutical brand without establishing all production capabilities internally.</p>
-          </div>
-
-          <div className="pmx-audience-list">
-            {benefits.map(([number, title, text], index) => (
-              <article className="pmx-audience-row pmx-reveal" key={title} style={delay(index * 70)}>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <i aria-hidden="true">→</i>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10 — OEM VS PRIVATE LABEL */}
-      <section className="pmx-section pmx-glance-section">
-        <div className="pmx-container">
-          <div className="pmx-heading-row pmx-reveal">
-            <div>
-              <span className="pmx-kicker"><b>10</b> OEM vs private label manufacturing</span>
-              <h2>OEM vs Private Label Pharmaceutical Manufacturing</h2>
-            </div>
-            <p className="pmx-heading-copy">The terms OEM, private label and white label are sometimes used interchangeably, but the manufacturing arrangements can differ depending on how much product customisation is required.</p>
-          </div>
-
-          <div className="pmx-model-list">
-            {manufacturingModels.map(([number, title, text, items], index) => (
-              <article className="pmx-model-row pmx-reveal" key={title} style={delay(index * 80)}>
-                <span>{number}</span>
-                <i className="pmx-model-icon" aria-hidden="true"><Icon name={index === 0 ? "factory" : index === 1 ? "package" : "layers"} /></i>
-                <h3>{title}</h3>
-                <div>
-                  <p>{text}</p>
-                  {items.length > 0 && <p className="pmx-capability-outro">{items.join(" · ")}</p>}
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="pmx-table-wrap pmx-reveal" style={delay(100)}>
+          <div className="pmx-table-wrap pmx-reveal">
             <table className="pmx-table">
               <thead>
-                <tr><th>Requirement</th><th>OEM Manufacturing</th><th>Private Label Manufacturing</th></tr>
+                <tr>
+                  <th>Factor</th>
+                  <th>White label</th>
+                  <th>Private label</th>
+                  <th>OEM</th>
+                </tr>
               </thead>
               <tbody>
-                {comparisonRows.map(([requirement, oem, privateLabel]) => (
-                  <tr key={requirement}><td>{requirement}</td><td>{oem}</td><td>{privateLabel}</td></tr>
+                {modelMatrix.map(([factor, white, priv, oem]) => (
+                  <tr key={factor}>
+                    <td>{factor}</td>
+                    <td>{white}</td>
+                    <td>{priv}</td>
+                    <td>{oem}</td>
+                  </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <div className="pmx-ledger-note pmx-reveal" style={delay(120)}>
-            <p>The best model depends on how much formulation, manufacturing and packaging customisation your pharmaceutical project requires.</p>
-          </div>
-        </div>
-      </section>
+          <h3>White label</h3>
+          <p>
+            An existing product, unchanged, sold under your brand name — and under other brands too. The fastest
+            and cheapest way onto a shelf, because the formulation is already approved and the line is already
+            running: you are buying brand and pack, nothing more. Suits a distributor testing whether a molecule
+            moves in their territory before committing to anything exclusive.
+          </p>
 
-      {/* 11 — QUALITY */}
-      <section className="pmx-section pmx-quality-section">
-        <div className="pmx-container pmx-quality-grid pmx-quality-grid-balanced">
-          <div className="pmx-quality-copy pmx-reveal">
-            <span className="pmx-kicker"><b>11</b> Quality-focused private label manufacturing</span>
-            <h2>Quality-Focused OEM & Private Label Pharmaceutical Manufacturing</h2>
-            <p>Quality considerations remain important whether pharmaceutical products are manufactured for an established company or under a new private label brand.</p>
-            <p>Our approach focuses on clearly defined product requirements, manufacturing coordination, suitable packaging and relevant documentation.</p>
-          </div>
+          <h3>Private label</h3>
+          <p>
+            An existing formulation, adjusted to your specification, sold only under your brand within the limits
+            agreed. It sits between white label and full custom development — more customisation, covering
+            strength, flavour, pack size and pack format, but less than a bespoke formulation — and with that come
+            higher minimum order quantities, longer lead times and a higher per-unit cost. The normal choice for a
+            brand that intends to keep selling a product rather than test it.
+          </p>
 
-          <div className="pmx-quality-side pmx-reveal" style={delay(90)}>
-            <div className="pmx-quality-list pmx-quality-list-balanced">
-              {qualityChecklist.map((item) => (
-                <span key={item}><i aria-hidden="true"><Icon name="check" /></i>{item}</span>
-              ))}
+          <h3>OEM</h3>
+          <p>
+            A formulation developed for your brand and made for nobody else. The product is built to your
+            specification — actives, strengths, release profile, pack — and production runs only against your
+            orders. It carries the highest minimum order and a development phase measured in months rather than
+            weeks. In exchange you get the one thing the other two models cannot give you: the formula is yours, so
+            you can move production elsewhere later.
+          </p>
+
+          <h3>Which one fits your business</h3>
+          <div className="pmx-quality-list">
+            <div>
+              <strong>Testing a market, or price-led</strong>
+              <p>White label. Lowest cost, fastest, no exclusivity.</p>
             </div>
-
-            <div className="pmx-quality-cert-note">
-              <p>Specific certification requirements must always be verified for the manufacturing facility associated with the applicable product.</p>
-              <p>If your project specifically requires a WHO GMP Private Label Pharmaceutical Manufacturer or a GMP Certified Private Label Pharmaceutical Manufacturer, the relevant facility certification and product capability should be confirmed before finalising the manufacturing arrangement.</p>
-              <p>This avoids making certification claims that do not apply to a particular product or facility.</p>
+            <div>
+              <strong>Building a brand you intend to keep</strong>
+              <p>Private label. Your specification, your pack, controlled and documented.</p>
+            </div>
+            <div>
+              <strong>The product itself is your differentiator</strong>
+              <p>OEM. Your formula, exclusive, portable.</p>
+            </div>
+            <div>
+              <strong>Not sure</strong>
+              <p>Say so on the enquiry form. It is the most useful answer on it, and it tells us which conversation to have before we call you.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 12 — WHY CHOOSE */}
-      <section className="pmx-section pmx-why-section">
-        <div className="pmx-container pmx-why-grid">
-          <div className="pmx-why-intro pmx-reveal">
-            <span className="pmx-kicker"><b>12</b> Why choose Medico Pharma</span>
-            <h2>Why Choose Medico Pharma for OEM & Private Label Manufacturing?</h2>
-            <p>Choosing a Private Label Pharmaceutical Manufacturing Company requires more than simply selecting products from a catalogue.</p><p>Your manufacturing partner should be able to coordinate product requirements, manufacturing, packaging, labelling and commercial preparation through a structured process.</p><p>Medico Pharma provides flexible OEM Pharma Manufacturing and private label support designed around these requirements.</p>
-          </div>
-
-          <div className="pmx-proof-ledger pmx-reveal" style={delay(100)}>
-            {whyChoose.map(([number, title, text]) => (
-              <article className="pmx-proof-row" key={title}>
-                <span>{number}</span>
-                <div><h3>{title}</h3><p>{text}</p></div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 13 — LAUNCH YOUR OWN BRAND */}
-      <section className="pmx-section pmx-models-section">
+      {/* ---------- PRODUCTS ---------- */}
+      <section className="pmx-section pmx-models-section" id="products">
         <div className="pmx-container">
           <div className="pmx-heading-row pmx-reveal">
-            <div>
-              <span className="pmx-kicker"><b>13</b> Launch your own pharmaceutical brand</span>
-              <h2>From Product Selection to Market-Ready Pharmaceutical Products</h2>
-            </div>
-            <p className="pmx-heading-copy">Medico Pharma helps simplify the journey from choosing pharmaceutical products to developing a complete own-brand product range.</p>
+            <span className="pmx-section-code">02</span>
+            <h2>Choosing your products: ready range or custom development</h2>
           </div>
 
-          <div className="pmx-model-list">
-            {launchSteps.map(([number, title, text], index) => (
-              <article className="pmx-model-row pmx-reveal" key={title} style={delay(index * 80)}>
-                <span>{number}</span>
-                <i className="pmx-model-icon" aria-hidden="true"><Icon name={index === 0 ? "layers" : index === 1 ? "network" : index === 2 ? "package" : index === 3 ? "factory" : "check"} /></i>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
+          <p className="pmx-heading-copy">
+            A project starts with a choice of product, not a choice of manufacturer. Three routes, and what
+            separates them is time and minimum order rather than quality — every one runs on the same lines, under
+            the same quality system, with the same batch documentation.
+          </p>
+
+          <div className="pmx-table-wrap pmx-reveal">
+            <table className="pmx-table">
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>What you can change</th>
+                  <th>Development needed</th>
+                  <th>Minimum order</th>
+                  <th>Exclusive</th>
+                </tr>
+              </thead>
+              <tbody>
+                {productRoutes.map(([route, change, dev, moq, exclusive]) => (
+                  <tr key={route}>
+                    <td>{route}</td>
+                    <td>{change}</td>
+                    <td>{dev}</td>
+                    <td>{moq}</td>
+                    <td>{exclusive}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Most first ranges come from the existing route, because it is the only one that gets you a despatch in
+            weeks. Adjusting a formulation needs a trial batch approved before bulk runs, and the minimum steps up
+            because the batch is now yours alone rather than shared across brands. Developing from the brief up —
+            actives, strengths, release profile, excipients, pack format — gives you a product that exists for you
+            and nobody else, and a formula that is portable.
+          </p>
+
+          <p>
+            <Link href="/products" className="pmx-text-link">
+              Browse the product categories we supply →
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- ARTWORK ---------- */}
+      <section className="pmx-section pmx-quality-section" id="artwork">
+        <div className="pmx-container">
+          <div className="pmx-heading-row pmx-reveal">
+            <span className="pmx-section-code">03</span>
+            <h2>Artwork, pack design and brand identity</h2>
+          </div>
+
+          <p className="pmx-heading-copy">
+            The pack is the only part of this product your customer ever sees. This is the section competitors
+            leave as a bullet point, and it is where most first-time brand owners actually get stuck.
+          </p>
+
+          <h3>Who designs the artwork</h3>
+          <p>
+            Either you supply print-ready files or artwork is designed to your brief — tell us which at enquiry
+            stage, because it changes the brief rather than the answer. What a brand owner needs most is not a
+            logo; it is somebody who knows which declarations are mandatory before the file goes to plate.
+          </p>
+
+          <h3>What you supply, and in what format</h3>
+          <p>
+            Vector source files are the safe answer, with brand colours specified rather than approximated, and
+            physical space left in the layout for batch coding from the start. If you have a logo and nothing else,
+            say so at enquiry stage. Designers who have not worked on pharmaceutical packs before consistently miss
+            the storage-condition line, the Rx symbol and the space batch coding needs.
+          </p>
+
+          <h3>Label, foil and carton artwork</h3>
+          <p>
+            Every printed component is covered: the label, the blister foil, the mono carton, the shipper and the
+            leaflet. All are handled against one artwork set so the range stays visually consistent across pack
+            formats. It gets more complicated with each extra format, which is why pack format is settled before
+            design starts rather than after.
+          </p>
+
+          <h3>The approval and artwork-freeze stage</h3>
+          <p>
+            You receive a proof, and nothing goes to plate without your written approval. After that point the
+            artwork is frozen: coding checks and packing verification run against the frozen file, and changes mean
+            a new plate and a new cost. That discipline exists because an unfrozen file and a running line are how
+            the wrong MRP reaches the market.
+          </p>
+
+          <h3>Who owns the artwork and the brand</h3>
+          <p>
+            You do, and it should be written into the agreement rather than implied by it. Your brand name, your
+            trademark, your artwork files and your pack design stay yours throughout and after, and your pack
+            design is not put on another client&apos;s product. If you leave, the artwork files leave with you —
+            which is the fear every first-time brand owner arrives with, and the reason it belongs in writing
+            rather than on a call.
+          </p>
+
+          <p>
+            <Link href="/services/third-party-manufacturing" className="pmx-text-link">
+              Which declarations are legally mandatory, and who answers for each line →
+            </Link>{" "}
+            Design lives here. Statutory compliance lives there.
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- COMPONENTS ---------- */}
+      <section className="pmx-section pmx-why-section" id="components">
+        <div className="pmx-container">
+          <div className="pmx-heading-row pmx-reveal">
+            <span className="pmx-section-code">04</span>
+            <h2>Packaging components: who supplies what</h2>
+          </div>
+
+          <p className="pmx-heading-copy">
+            Bottles, blisters, closures, desiccants, printed labels and cartons are either bought on your behalf or
+            supplied by you. Who buys them, and in what quantity, changes both your unit cost and your minimum
+            order — and printed components are usually what sets the real floor, not the manufacturing batch size.
+          </p>
+
+          <div className="pmx-table-wrap pmx-reveal">
+            <table className="pmx-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>We can supply</th>
+                  <th>You may supply</th>
+                  <th>Effect on your minimum</th>
+                  <th>Effect on unit cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                {components.map(([component, we, you, moq, cost]) => (
+                  <tr key={component}>
+                    <td>{component}</td>
+                    <td>{we}</td>
+                    <td>{you}</td>
+                    <td>{moq}</td>
+                    <td>{cost}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            This is why a bare low-minimum claim means nothing without a pack format attached. A tablet in a
+            blister with a printed carton has three separate print minimums behind it; the same tablet in a plain
+            HDPE bottle with a wrap label has one. If your target launch quantity is tight, tell us at enquiry
+            stage and we will quote the pack format that gets you closest rather than the one that looks best.
+          </p>
+
+          <h3>Pack formats by dosage form</h3>
+          <div className="pmx-table-wrap pmx-reveal">
+            <table className="pmx-table">
+              <thead>
+                <tr>
+                  <th>Dosage form</th>
+                  <th>Pack formats available</th>
+                </tr>
+              </thead>
+              <tbody>
+                {packFormats.map(([form, formats]) => (
+                  <tr key={form}>
+                    <td>{form}</td>
+                    <td>{formats}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Blister orders and bottle orders carry different component minimums, and tube packaging has its own —
+            lami tube printing is the longest-lead component in the list. Settle the format before artwork starts,
+            because changing it afterwards means a new design round and new tooling.
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- MOQ AND TIMELINE ---------- */}
+      <section className="pmx-section pmx-ledger-section" id="moq">
+        <div className="pmx-container">
+          <div className="pmx-heading-row pmx-reveal">
+            <span className="pmx-section-code">05</span>
+            <h2>Minimums, timeline and your launch step by step</h2>
+          </div>
+
+          <p className="pmx-heading-copy">
+            The three models carry genuinely different numbers, and that difference is what makes the comparison at
+            the top of this page real rather than theoretical. Exact figures for your product and pack are
+            confirmed with your quotation.
+          </p>
+
+          <h3>Why the minimum differs by model</h3>
+          <p>
+            These are batch economics rather than sales policy. White label shares a scheduled batch, so the
+            minimum is lowest. An adjusted formulation needs a batch of its own, so it steps up. A developed
+            formulation needs trial batches before the commercial one, so it steps up again. A genuinely low
+            minimum is possible, but only on the white label route and only in the pack formats whose printed
+            components allow it.
+          </p>
+
+          <h3>What delays a launch</h3>
+          <p>
+            Four things, in order of how often they do it: artwork revisions after proofing, a trial batch that
+            needs a second attempt, printed component lead times, and a trademark not yet filed. Any lead time
+            quoted by anyone, including us, assumes none of those four.
+          </p>
+
+          <h3>Cost</h3>
+          <p>
+            We publish no rate list, because the figure turns on five things that change per order: the active
+            ingredient, batch size, pack format, who supplies the printed components, and which of the three models
+            you choose. Cost rises as you move along the three routes — unchanged is cheapest, developed-for-you is
+            dearest — and that ranking holds regardless of product.
+          </p>
+
+          <h3>Your launch, step by step</h3>
+          <p>
+            Eight stages. The process is the same whichever model you pick; what changes is how long stages two and
+            six take. A repeat order against frozen artwork and an approved formulation skips stages two to six
+            entirely.
+          </p>
+
+          <div className="pmx-service-ledger pmx-reveal">
+            {launchStages.map(([code, title, body]) => (
+              <div className="pmx-service-ledger-row" key={code}>
+                <span className="pmx-kicker">{code}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p>
+            <Link href="/services/contract-manufacturing" className="pmx-text-link">
+              Batch economics across dosage forms, and the full cost structure →
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- RANGE ---------- */}
+      <section className="pmx-section pmx-glance-section" id="range">
+        <div className="pmx-container">
+          <div className="pmx-heading-row pmx-reveal">
+            <span className="pmx-section-code">06</span>
+            <h2>Building a range under one brand</h2>
+          </div>
+
+          <p className="pmx-heading-copy">
+            A new brand launching several products with one partner is the normal case, not the exception. Planning
+            for it from the first order costs nothing; retro-fitting it costs an artwork round per SKU.
+          </p>
+
+          <div className="pmx-quality-list">
+            <div>
+              <strong>Starting with two or three SKUs</strong>
+              <p>
+                Most brands launch with two or three products rather than one, because a distributor stocking a
+                single SKU has little reason to keep the line. Pick products that sell to the same prescriber and
+                your sales effort compounds instead of splitting.
+              </p>
+            </div>
+            <div>
+              <strong>Building across dosage forms</strong>
+              <p>
+                A tablet, a syrup and a topical under one brand reads as a real range rather than a trial. You can
+                widen the range without adding a second manufacturer and a second set of paperwork.
+              </p>
+            </div>
+            <div>
+              <strong>Keeping pack design consistent</strong>
+              <p>
+                One artwork system, applied across formats — shared colour palette, shared logo placement, shared
+                typography, with the format-specific declarations changing underneath. Decide this at the first
+                pack, not the fourth. A range designed one SKU at a time looks like three brands on a shelf.
+              </p>
+            </div>
+            <div>
+              <strong>Adding SKUs later</strong>
+              <p>
+                New products join an existing agreement rather than needing a new one, and artwork for an added SKU
+                inherits the established system. Tell us the intended shape of the range at the start even if you
+                only order the first two.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- BUYERS ---------- */}
+      <section className="pmx-section pmx-audience-section">
+        <div className="pmx-container">
+          <div className="pmx-heading-row pmx-reveal">
+            <span className="pmx-section-code">07</span>
+            <h2>Who we arrange these for</h2>
+          </div>
+
+          <p className="pmx-heading-copy">
+            What changes between these five is not the manufacturing. It is how much of the brand already exists,
+            and therefore which of the three models fits.
+          </p>
+
+          <div className="pmx-table-wrap pmx-reveal">
+            <table className="pmx-table">
+              <thead>
+                <tr>
+                  <th>Buyer</th>
+                  <th>Typical starting range</th>
+                  <th>Best-fit model</th>
+                  <th>Usually needs help with</th>
+                </tr>
+              </thead>
+              <tbody>
+                {buyers.map(([buyer, range, model, help]) => (
+                  <tr key={buyer}>
+                    <td>{buyer}</td>
+                    <td>{range}</td>
+                    <td>{model}</td>
+                    <td>{help}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            A first product almost always starts on the unchanged route, because the point is to find out whether
+            the product moves before paying for exclusivity. A first full range is the group that benefits most
+            from settling pack formats before design starts. Replacing a supplier means you already have the brand,
+            the market and the artwork — bring your current specification and artwork files and we quote against
+            them directly. For a pharmacy chain or distributor, moving to own label is usually the highest-margin
+            change the business makes, because the shelf and the customer already exist.
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section className="pmx-section pmx-faq-section" id="faqs">
+        <div className="pmx-container">
+          <div className="pmx-heading-row pmx-reveal">
+            <span className="pmx-section-code">08</span>
+            <h2>Frequently asked questions</h2>
+          </div>
+
+          <div className="pmx-quality-copy pmx-reveal">
+            {faqs.map(([question, answer]) => (
+              <div key={question}>
+                <h3>{question}</h3>
+                <p>{answer}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 14 — RELATED SERVICES */}
+      {/* ---------- ENQUIRY ---------- */}
+      <section className="pmx-section pmx-enquiry-section" id="enquiry">
+        <div className="pmx-container">
+          <div className="pmx-heading-row pmx-reveal">
+            <span className="pmx-section-code">09</span>
+            <h2>Start your private label or OEM project</h2>
+          </div>
+
+          <p className="pmx-heading-copy">
+            Send your products and we reply with the model that fits, a minimum order, rates and a launch timeline.
+            If you are not sure which of the three models you want, say so in the message — it is the most useful
+            thing you can tell us.
+          </p>
+
+          <ContactForm />
+        </div>
+      </section>
+
+      {/* ---------- TERMINOLOGY ---------- */}
+      <section className="pmx-section pmx-intro">
+        <div className="pmx-container">
+          <h2>What buyers call this arrangement</h2>
+          <p>
+            Four words, loosely used, often for the same thing. White label and private label both mean somebody
+            else makes it and you sell it under your brand; the difference is whether the formulation was adjusted
+            for you. OEM in pharmaceutical use means a formulation developed exclusively for you. ODM means you
+            adopt a design the manufacturer created. Suppliers mix all four freely, which is why the definitions at
+            the top of this page are the ones used in the agreement.
+          </p>
+          <p>
+            Contract manufacturing and third-party manufacturing describe the same arrangement from the commercial
+            and regulatory side rather than the brand side — those have their own pages.
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- RELATED ---------- */}
       <section className="pmx-section pmx-related-section">
         <div className="pmx-container">
           <div className="pmx-heading-row pmx-reveal">
-            <div>
-              <span className="pmx-kicker"><b>14</b> Related pharmaceutical services</span>
-              <h2>Explore Our Other Pharmaceutical Services</h2>
-            </div>
-            <p className="pmx-heading-copy">OEM and private label production can be combined with other Medico Pharma pharmaceutical services depending on your manufacturing and supply requirements.</p>
+            <h2>Related services</h2>
           </div>
 
           <div className="pmx-related-list">
-            {relatedServices.map(([number, title, text, cta, href], index) => (
-              <Link className="pmx-related-row pmx-reveal" href={href} key={title} style={delay(index * 70)}>
-                <span>{number}</span>
-                <div><h3>{title}</h3><p>{text}</p><p><strong>{cta}</strong></p></div>
-                <i aria-hidden="true">↗</i>
-              </Link>
+            {relatedServices.map(([title, body, href]) => (
+              <article className="pmx-related-row pmx-reveal" key={href}>
+                <h3>
+                  <Link href={href}>{title}</Link>
+                </h3>
+                <p>{body}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
-
-      {/* 15 — FINAL CTA — animated visual, no image */}
-      <section className="pmx-final-cta">
-        <div className="pmx-container pmx-final-grid pmx-final-grid-rich">
-          <div className="pmx-final-copy pmx-reveal" style={delay(100)}>
-            <span className="pmx-kicker pmx-kicker-light"><b>15</b> Own-brand pharmaceutical manufacturing</span>
-            <h2>Ready to Launch Pharmaceutical Products Under Your Own Brand?</h2>
-            <p>Turn suitable pharmaceutical products into a professional own-brand portfolio with Medico Pharma.</p><p>Our OEM & Private Label Pharmaceutical Manufacturing in India solutions combine product selection, pharmaceutical manufacturing, custom packaging, OEM labeling and brand presentation through one coordinated process.</p><p>Whether you require Private Label Pharma Manufacturing, OEM Pharmaceutical Manufacturing, custom pharmaceutical manufacturing or complete own-brand product support, we can help you explore a solution aligned with your product and production requirements.</p>
-
-            <div className="pmx-final-actions">
-              <Link href="/contact" className="pmx-button pmx-button-light">
-                Discuss Your Private Label Requirements <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/contact" className="pmx-text-link">
-                Request a Private Label Quote <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="pmx-final-system pmx-reveal" style={delay(220)} aria-label="OEM and private label manufacturing workflow overview">
-            <div className="pmx-final-system-glow" aria-hidden="true" />
-            <div className="pmx-system-topline">
-              <span><i aria-hidden="true" /> Own-brand manufacturing route</span>
-              <small>Structured workflow</small>
-            </div>
-
-            <div className="pmx-system-route">
-              <div className="pmx-system-rail" aria-hidden="true"><i /></div>
-
-              <div className="pmx-system-stage">
-                <span>01</span>
-                <div><strong>Product selection</strong><small>Dosage form · Portfolio · Quantity</small></div>
-                <b aria-hidden="true">↘</b>
-              </div>
-              <div className="pmx-system-stage">
-                <span>02</span>
-                <div><strong>Formulation &amp; specifications</strong><small>Strength · Requirements · Feasibility</small></div>
-                <b aria-hidden="true">↘</b>
-              </div>
-              <div className="pmx-system-stage">
-                <span>03</span>
-                <div><strong>Brand &amp; packaging</strong><small>Label · Carton · Pack configuration</small></div>
-                <b aria-hidden="true">↘</b>
-              </div>
-              <div className="pmx-system-stage">
-                <span>04</span>
-                <div><strong>Manufacturing</strong><small>Production · Quality coordination</small></div>
-                <b aria-hidden="true">↘</b>
-              </div>
-              <div className="pmx-system-stage">
-                <span>05</span>
-                <div><strong>Brand-ready supply</strong><small>Documentation · Final commercial format</small></div>
-                <b aria-hidden="true">✓</b>
-              </div>
-            </div>
-
-            <div className="pmx-system-metrics" aria-label="OEM and private label capability highlights">
-              <div><strong>07</strong><span>Product routes</span></div>
-              <div><strong>05</strong><span>Brand steps</span></div>
-              <div><strong>OEM</strong><span>Own-brand model</span></div>
-            </div>
-
-            <div className="pmx-system-status">
-              <span><i aria-hidden="true" /> Private label workflow active</span>
-              <strong>Brand-ready support</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 16 — FAQ */}
-      <section className="pmx-section pmx-faq-section" id="faq">
-        <div className="pmx-container pmx-faq-grid">
-          <div className="pmx-faq-intro pmx-reveal">
-            <span className="pmx-kicker"><b>16</b> Frequently asked questions</span>
-            <h2>Frequently Asked Questions About OEM & Private Label Pharmaceutical Manufacturing</h2>
-            <p>Answers to common questions about OEM, private label pharmaceutical manufacturing, packaging, labelling and own-brand production requirements.</p>
-          </div>
-
-          <div className="pmx-faq-list">
-            {faqs.map(([question, answer], index) => (
-              <details className="pmx-faq-item pmx-reveal" key={question} open={index === 0} style={delay(index * 60)}>
-                <summary><span>{question}</span><i aria-hidden="true" /></summary>
-                <div className="pmx-faq-answer"><p>{answer}</p></div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-      <style>{`
-        .pmx-final-grid-rich {
-          grid-template-columns: minmax(0, 1.04fr) minmax(390px, .96fr);
-          gap: clamp(40px, 6vw, 92px);
-          align-items: center;
-        }
-
-        .pmx-final-grid-rich .pmx-final-copy {
-          max-width: 720px;
-        }
-
-        .pmx-final-system {
-          position: relative;
-          overflow: hidden;
-          isolation: isolate;
-          min-height: 520px;
-          padding: clamp(22px, 3vw, 34px);
-          border: 1px solid rgba(255, 255, 255, .22);
-          border-radius: 30px;
-          background:
-            linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
-            linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
-          background-size: 38px 38px, 38px 38px, auto;
-          box-shadow: 0 30px 80px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .12);
-          backdrop-filter: blur(8px);
-        }
-
-        .pmx-final-system::before,
-        .pmx-final-system::after {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          border-radius: 999px;
-          pointer-events: none;
-        }
-
-        .pmx-final-system::before {
-          width: 260px;
-          height: 260px;
-          right: -110px;
-          top: -90px;
-          border: 1px solid rgba(184, 255, 75, .20);
-          box-shadow: 0 0 0 34px rgba(184, 255, 75, .035), 0 0 0 68px rgba(184, 255, 75, .018);
-          animation: pmxOrbit 11s linear infinite;
-        }
-
-        .pmx-final-system::after {
-          width: 170px;
-          height: 170px;
-          left: -70px;
-          bottom: -80px;
-          background: radial-gradient(circle, rgba(184, 255, 75, .14), rgba(184, 255, 75, 0) 68%);
-          animation: pmxBreathe 5s ease-in-out infinite;
-        }
-
-        .pmx-final-system-glow {
-          position: absolute;
-          inset: 0;
-          z-index: -1;
-          background: radial-gradient(circle at 78% 30%, rgba(184,255,75,.10), transparent 34%);
-          animation: pmxGlowShift 8s ease-in-out infinite alternate;
-          pointer-events: none;
-        }
-
-        .pmx-system-topline,
-        .pmx-system-status {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 18px;
-        }
-
-        .pmx-system-topline {
-          padding-bottom: 20px;
-          border-bottom: 1px solid rgba(255,255,255,.14);
-          color: rgba(255,255,255,.82);
-          font-size: 12px;
-          letter-spacing: .08em;
-          text-transform: uppercase;
-        }
-
-        .pmx-system-topline span,
-        .pmx-system-status span {
-          display: inline-flex;
-          align-items: center;
-          gap: 9px;
-        }
-
-        .pmx-system-topline i,
-        .pmx-system-status i {
-          width: 8px;
-          height: 8px;
-          border-radius: 999px;
-          background: #b8ff4b;
-          box-shadow: 0 0 0 6px rgba(184,255,75,.10);
-          animation: pmxPulse 2.2s ease-in-out infinite;
-        }
-
-        .pmx-system-topline small {
-          color: rgba(255,255,255,.48);
-          font-size: 10px;
-          letter-spacing: .09em;
-        }
-
-        .pmx-system-route {
-          position: relative;
-          display: grid;
-          gap: 10px;
-          padding: 24px 0 22px;
-        }
-
-        .pmx-system-rail {
-          position: absolute;
-          left: 19px;
-          top: 39px;
-          bottom: 37px;
-          width: 1px;
-          background: linear-gradient(to bottom, rgba(184,255,75,.12), rgba(184,255,75,.60), rgba(184,255,75,.12));
-          overflow: hidden;
-        }
-
-        .pmx-system-rail i {
-          position: absolute;
-          left: -2px;
-          top: -18px;
-          width: 5px;
-          height: 22px;
-          border-radius: 999px;
-          background: #d7ff94;
-          box-shadow: 0 0 14px rgba(184,255,75,.9);
-          animation: pmxSignal 3.8s ease-in-out infinite;
-        }
-
-        .pmx-system-stage {
-          position: relative;
-          display: grid;
-          grid-template-columns: 40px minmax(0, 1fr) 20px;
-          align-items: center;
-          gap: 13px;
-          min-height: 62px;
-          padding: 11px 14px 11px 0;
-          border: 1px solid rgba(255,255,255,.10);
-          border-radius: 16px;
-          background: rgba(2, 45, 24, .34);
-          color: white;
-          transition: transform .35s ease, border-color .35s ease, background .35s ease;
-          animation: pmxStageFloat 7s ease-in-out infinite;
-        }
-
-        .pmx-system-stage:nth-of-type(3) { animation-delay: -1.2s; }
-        .pmx-system-stage:nth-of-type(4) { animation-delay: -2.4s; }
-        .pmx-system-stage:nth-of-type(5) { animation-delay: -3.6s; }
-        .pmx-system-stage:nth-of-type(6) { animation-delay: -4.8s; }
-
-        .pmx-system-stage:hover {
-          transform: translateX(6px);
-          border-color: rgba(184,255,75,.42);
-          background: rgba(255,255,255,.085);
-        }
-
-        .pmx-system-stage > span {
-          display: grid;
-          place-items: center;
-          width: 38px;
-          height: 38px;
-          margin-left: 0;
-          border-radius: 999px;
-          border: 1px solid rgba(184,255,75,.34);
-          background: rgba(3, 58, 30, .78);
-          color: #d7ff94;
-          font-size: 10px;
-          letter-spacing: .08em;
-        }
-
-        .pmx-system-stage strong {
-          display: block;
-          margin-bottom: 4px;
-          font-size: 14px;
-          line-height: 1.25;
-        }
-
-        .pmx-system-stage small {
-          display: block;
-          color: rgba(255,255,255,.50);
-          font-size: 10px;
-          line-height: 1.35;
-        }
-
-        .pmx-system-stage > b {
-          color: #b8ff4b;
-          font-size: 13px;
-          font-weight: 600;
-        }
-
-        .pmx-system-metrics {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 10px;
-          margin-bottom: 18px;
-        }
-
-        .pmx-system-metrics > div {
-          padding: 14px 12px;
-          border: 1px solid rgba(255,255,255,.11);
-          border-radius: 14px;
-          background: rgba(255,255,255,.045);
-        }
-
-        .pmx-system-metrics strong {
-          display: block;
-          margin-bottom: 3px;
-          color: #fff;
-          font-size: 20px;
-          line-height: 1;
-        }
-
-        .pmx-system-metrics span {
-          color: rgba(255,255,255,.47);
-          font-size: 9px;
-          letter-spacing: .04em;
-          text-transform: uppercase;
-        }
-
-        .pmx-system-status {
-          padding-top: 16px;
-          border-top: 1px solid rgba(255,255,255,.14);
-          color: rgba(255,255,255,.66);
-          font-size: 11px;
-        }
-
-        .pmx-system-status strong {
-          color: #d7ff94;
-          font-size: 11px;
-          font-weight: 600;
-        }
-
-        @keyframes pmxSignal {
-          0% { top: -18px; opacity: 0; }
-          12% { opacity: 1; }
-          82% { opacity: 1; }
-          100% { top: calc(100% - 4px); opacity: 0; }
-        }
-
-        @keyframes pmxPulse {
-          0%, 100% { transform: scale(.82); opacity: .65; }
-          50% { transform: scale(1.08); opacity: 1; }
-        }
-
-        @keyframes pmxOrbit {
-          to { transform: rotate(360deg); }
-        }
-
-        @keyframes pmxBreathe {
-          0%, 100% { transform: scale(.86); opacity: .55; }
-          50% { transform: scale(1.14); opacity: .95; }
-        }
-
-        @keyframes pmxGlowShift {
-          from { transform: translate3d(-2%, -2%, 0) scale(.96); }
-          to { transform: translate3d(5%, 4%, 0) scale(1.08); }
-        }
-
-        @keyframes pmxStageFloat {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-2px); }
-        }
-
-
-        /* Balance the Quality section without adding another image. */
-        .pmx-quality-grid-balanced {
-          grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr);
-          align-items: start;
-          gap: clamp(48px, 7vw, 110px);
-        }
-
-        .pmx-quality-grid-balanced .pmx-quality-copy {
-          max-width: 560px;
-        }
-
-        .pmx-quality-side {
-          min-width: 0;
-          padding-top: 4px;
-        }
-
-        .pmx-quality-list-balanced {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 12px;
-          margin: 0 0 24px;
-        }
-
-        .pmx-quality-list-balanced > span {
-          min-height: 50px;
-          margin: 0;
-        }
-
-        .pmx-quality-cert-note {
-          padding-top: 20px;
-          border-top: 1px solid rgba(10, 100, 45, .16);
-        }
-
-        .pmx-quality-cert-note p {
-          max-width: 680px;
-          margin: 0 0 12px;
-        }
-
-        @media (max-width: 980px) {
-          .pmx-quality-grid-balanced {
-            grid-template-columns: 1fr;
-            gap: 30px;
-          }
-
-          .pmx-quality-grid-balanced .pmx-quality-copy {
-            max-width: 760px;
-          }
-        }
-
-        @media (max-width: 620px) {
-          .pmx-quality-list-balanced {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        @media (max-width: 980px) {
-          .pmx-final-grid-rich {
-            grid-template-columns: 1fr;
-            gap: 34px;
-          }
-
-          .pmx-final-grid-rich .pmx-final-copy {
-            max-width: 760px;
-          }
-
-          .pmx-final-system {
-            min-height: auto;
-          }
-        }
-
-        @media (max-width: 560px) {
-          .pmx-final-system {
-            padding: 18px;
-            border-radius: 22px;
-          }
-
-          .pmx-system-topline small { display: none; }
-          .pmx-system-metrics { grid-template-columns: 1fr; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .pmx-final-system::before,
-          .pmx-final-system::after,
-          .pmx-final-system-glow,
-          .pmx-system-topline i,
-          .pmx-system-status i,
-          .pmx-system-rail i,
-          .pmx-system-stage {
-            animation: none !important;
-          }
-        }
-      `}</style>
-
-      <Script id="pmx-reveal" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: revealScript }} />
     </main>
   );
 }

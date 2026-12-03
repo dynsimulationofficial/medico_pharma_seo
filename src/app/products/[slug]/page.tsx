@@ -125,6 +125,32 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
                   `Explore ${category.name} information for qualified business, institutional and export enquiries.`}
               </p>
 
+              {/* Contextual links into the service cluster. These sit in body
+                  copy rather than navigation on purpose: Google discounts
+                  repeated site-wide nav when judging what a page is about, and
+                  before this the service pages were linked only from the
+                  header, the footer and one homepage section. */}
+              <p>
+                {category.name} can be supplied under{" "}
+                <Link href="/services/third-party-manufacturing">
+                  third-party manufacturing
+                </Link>{" "}
+                and{" "}
+                <Link href="/services/contract-manufacturing">
+                  contract manufacturing
+                </Link>{" "}
+                arrangements, with{" "}
+                <Link href="/services/oem-private-label">
+                  private label and OEM packaging
+                </Link>{" "}
+                under your own brand. Overseas orders are handled through our{" "}
+                <Link href="/services/export-services">
+                  pharmaceutical export services
+                </Link>
+                , including the certificates a destination regulator asks for
+                before a consignment clears.
+              </p>
+
               <div className="dynamic-category-compliance-note" role="note">
                 <strong className="dynamic-category-compliance-notice-title">
                   Business & regulatory notice
