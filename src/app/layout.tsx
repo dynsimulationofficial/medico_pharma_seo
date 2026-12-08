@@ -15,7 +15,14 @@ export const metadata: Metadata = {
   description:
     "B2B pharmaceutical product, manufacturing and export information from Medico Pharma. Availability is subject to applicable regulatory and commercial requirements.",
   icons: {
+    // /favicon.ico is declared here explicitly and served from public/.
+    // It must NOT be reintroduced as src/app/favicon.ico: the App Router
+    // file convention appends a per-build content hash to the URL
+    // ("/favicon.ico?9ffbf14d8e5169b3"), and Googlebot crawled each of those
+    // as a separate page. The file convention also wins over this entry, so
+    // re-adding that file silently undoes the fix.
     icon: [
+      { url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
       { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],

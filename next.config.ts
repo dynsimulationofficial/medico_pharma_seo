@@ -58,6 +58,26 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        // A stable, long-lived /favicon.ico. The icon used to be served by
+        // the App Router file convention (src/app/favicon.ico), which Next
+        // fingerprints into "/favicon.ico?<hash>" and serves with
+        // "max-age=0, must-revalidate" -- so every build minted a brand new
+        // crawlable URL and none of them could be cached. The icon now lives
+        // in public/ and is served from one URL with no query string.
+        // 30 days, and deliberately NOT `immutable`: the filename carries no
+        // content hash, so `immutable` would stop revalidation for a year
+        // even on a hard reload and would force a rename to change the
+        // artwork. 30 days gives the same crawl-budget benefit -- the point
+        // is one stable URL, not a long TTL -- and keeps an escape hatch.
+        source: "/favicon.ico",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=2592000",
+          },
+        ],
+      },
+      {
         source: "/api/:path*",
         headers: [
           {
@@ -159,6 +179,18 @@ const nextConfig: NextConfig = {
       // Both URLs are crawled and 404. No internal link points at them --
       // the homepage only has an on-page section with id="resources" -- so
       // these rules absorb external and historical links only.
+      // Verified 404 on the live server, and no link to it exists anywhere
+      // on the site (checked the rendered HTML of /, /about, /products,
+      // /contact, /services, /services/export-services, /privacy-policy,
+      // /terms-and-conditions and a category page). Google's continued
+      // re-crawling is memory of a dead URL, not a live reference. /about
+      // already *is* the company profile, so it is a closer match than
+      // /resources, which only redirects on to /products.
+      {
+        source: "/resources/company-profile",
+        destination: "/about",
+        permanent: true,
+      },
       {
         source: "/resources/product-catalog",
         destination: "/products",

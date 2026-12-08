@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
     "Terms and conditions governing use of the Medico Pharma website, product information, enquiries, manufacturing, private-label and export discussions.",
+  // Self-referencing canonical, pointing at the hyphenated URL on purpose.
+  // src/app/terms-and-conditions/page.tsx re-exports this same `metadata`
+  // object, so both routes emit this value -- which is what we want: the raw
+  // "&" URL is a 308 to the hyphenated one and must never canonicalise to
+  // itself. If this file is ever deleted, move the canonical with it.
+  alternates: { canonical: "/terms-and-conditions" },
 };
 
 const LAST_UPDATED = "11 September 2026";

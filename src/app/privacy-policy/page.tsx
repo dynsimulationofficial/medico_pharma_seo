@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Privacy policy explaining how Medico Pharma may collect, use, store and share personal information when you visit the website or contact us.",
+  // Self-referencing canonical. This page and /terms-and-conditions were the
+  // only two routes rendering no <link rel="canonical"> at all, so any
+  // parameterised variant Google reached (?utm_*, ?fbclid) had nothing
+  // pointing it back at the clean URL.
+  alternates: { canonical: "/privacy-policy" },
 };
 
 const LAST_UPDATED = "27 August 2026";
