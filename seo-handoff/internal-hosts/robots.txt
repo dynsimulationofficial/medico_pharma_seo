@@ -1,0 +1,10 @@
+# Internal host. Not for public indexing.
+#
+# DO NOT DEPLOY THIS FILE UNTIL the X-Robots-Tag: noindex header is live
+# and the already-indexed URLs have dropped out of Google's index.
+# Disallow blocks crawling, which stops Googlebot from ever reading the
+# noindex header -- so deployed first, it freezes the current URLs in the
+# index instead of removing them. See RUNBOOK.md.
+
+User-agent: *
+Disallow: /

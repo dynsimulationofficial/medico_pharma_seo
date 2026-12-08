@@ -1,0 +1,25 @@
+# X-Robots-Tag for an internal Amplify host that must not be indexed.
+#
+# WHERE THIS GOES: the ROOT of the repository for the internal app
+# (crm-production-x7k9 / medico-production-x7k9-backend).
+# NOT the root of the public marketing site repo -- Amplify reads
+# customHttp.yml from the repository root, so a copy left there would
+# noindex medicos-pharma.com itself.
+#
+# Two patterns on purpose: '**' covers nested paths, '/' covers the bare
+# root, which some Amplify glob versions do not match with '**' alone.
+# After deploying, confirm with:
+#   curl -sSI https://<host>/        | grep -i x-robots-tag
+#   curl -sSI https://<host>/anything | grep -i x-robots-tag
+# If either comes back empty, see step 4 of RUNBOOK.md -- a server-rendered
+# app may need the header set in application code instead.
+
+customHeaders:
+  - pattern: '/'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow, noarchive'
+  - pattern: '**'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow, noarchive'
