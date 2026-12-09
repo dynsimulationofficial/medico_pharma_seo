@@ -1,0 +1,96 @@
+# Response headers for medicos-pharma.com (the public marketing site).
+#
+# SCOPE: CACHE HEADERS ONLY.
+# Never add X-Robots-Tag, noindex, or any other indexing directive to this
+# file. This app IS the live site. A noindex header here would de-index
+# medicos-pharma.com. The de-indexing config for the internal hosts lives in
+# seo-handoff/internal-hosts/customHttp.yml.template and is never deployed
+# from this repository.
+#
+# WHY THIS FILE EXISTS
+# next.config.ts headers() does not reach files in public/ on Amplify: those
+# are served by the static layer and bypass the Next server. Verified on the
+# live site -- /favicon.ico, /favicon-48x48.png and /logo.png all returned
+# "max-age=5, stale-while-revalidate" and none of the security headers, while
+# page routes such as /about returned the full headers() set. So public/
+# assets can only be given cache headers here.
+#
+# PATTERN SCOPING -- deliberate, do not broaden to '**'
+# Patterns are limited to asset file extensions at the site root, plus the
+# /images tree. They must never match:
+#   - HTML page routes (/about, /products/...). Those are served
+#     "s-maxage=31536000", a shared-cache directive that Amplify invalidates
+#     on deploy. Adding a browser-level max-age would keep stale pages in
+#     visitors' browsers for 30 days after a content change.
+#   - /_next/static/*, which Next already serves
+#     "public, max-age=31536000, immutable" using content-hashed filenames.
+# Page routes have no file extension, so extension-scoped patterns cannot
+# reach them.
+#
+# '/favicon.ico' is listed first as an exact path because Amplify's glob
+# behaviour for '/*.ico' is not something we could confirm before deploying,
+# and the favicon is the one file with hard evidence behind it. An exact path
+# cannot miss. '/*.ico' is kept for any future root-level .ico.
+#
+# NOTE: today /favicon.ico is the only root .ico, so both of those patterns
+# match the same single file. If Amplify emits a header once per matching
+# pattern rather than once per response, that file will carry Cache-Control
+# twice. The verification below checks for this. If it is duplicated, delete
+# the '/*.ico' entry -- the exact path alone is sufficient.
+#
+# Only '/images/**' is used for the image tree. There are no files directly
+# inside public/images (only categories/, products/ and services/), so a
+# '/images/*' entry would add nothing and would create the same double-match
+# risk described above.
+#
+# VALUE: public, max-age=2592000  (30 days, no `immutable`)
+# These filenames carry no content hash, so `immutable` would prevent
+# revalidation even on a hard reload and would force a rename to change an
+# asset. 30 days gives the crawl-budget benefit while leaving an escape hatch.
+#
+# AFTER DEPLOY, VERIFY:
+#   # 1. cache headers land on public/ assets
+#   curl -sSI https://www.medicos-pharma.com/favicon.ico | grep -i cache-control
+#   curl -sSI https://www.medicos-pharma.com/logo.png    | grep -i cache-control
+#   curl -sSI https://www.medicos-pharma.com/images/categories/pharmaceutical-tablets.webp | grep -i cache-control
+#   #    expect exactly ONE "cache-control: public, max-age=2592000" line each
+#
+#   # 2. no indexing directive anywhere
+#   curl -sSI https://www.medicos-pharma.com/ | grep -i x-robots
+#   #    expect NO output
+#
+#   # 3. page routes keep their headers() output -- CSP and HSTS must survive
+#   curl -sSI https://www.medicos-pharma.com/about | grep -i -E \
+#     "content-security-policy|strict-transport-security|x-content-type-options|x-frame-options"
+#   #    expect all four still present
+#
+#   # 4. page caching unchanged
+#   curl -sSI https://www.medicos-pharma.com/about | grep -i cache-control
+#   #    expect "s-maxage=31536000", NOT max-age=2592000
+
+customHeaders:
+  # --- favicon: exact path, cannot be missed by glob behaviour ---
+  - pattern: '/favicon.ico'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=2592000'
+
+  # --- other root-level assets in public/ ---
+  - pattern: '/*.ico'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=2592000'
+  - pattern: '/*.png'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=2592000'
+  - pattern: '/*.svg'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=2592000'
+
+  # --- public/images: .webp under categories/ and services/, .jpg under products/ ---
+  - pattern: '/images/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=2592000'

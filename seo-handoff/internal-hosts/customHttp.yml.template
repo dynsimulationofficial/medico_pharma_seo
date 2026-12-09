@@ -1,0 +1,39 @@
+# ============================================================================
+# TEMPLATE -- NOT ACTIVE. RENAME TO customHttp.yml ON ARRIVAL.
+#
+# This file is deliberately named .template so that it is INERT inside the
+# medicos-pharma.com marketing-site repository. Amplify only reads a file
+# named exactly "customHttp.yml" at a repository root. If this file were
+# named customHttp.yml here, and it ever reached the root of the marketing
+# site, it would apply noindex to medicos-pharma.com and de-index the live
+# site.
+#
+# The receiving team does the rename:
+#   1. Copy this file into the ROOT of the internal app's own repository
+#      (crm-production-x7k9 or medico-production-x7k9-backend).
+#   2. Rename it to customHttp.yml.
+#   3. Commit and deploy there.
+#
+# There is exactly one real customHttp.yml in the marketing-site repository,
+# at its root, and it contains cache headers only -- never this file.
+# ============================================================================
+#
+# X-Robots-Tag for an internal Amplify host that must not be indexed.
+#
+# Two patterns on purpose: '**' covers nested paths, '/' covers the bare
+# root, which some Amplify glob versions do not match with '**' alone.
+# After deploying, confirm with:
+#   curl -sSI https://<host>/         | grep -i x-robots-tag
+#   curl -sSI https://<host>/anything | grep -i x-robots-tag
+# If either comes back empty, see step 4 of RUNBOOK.md -- a server-rendered
+# app may need the header set in application code instead.
+
+customHeaders:
+  - pattern: '/'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow, noarchive'
+  - pattern: '**'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex, nofollow, noarchive'

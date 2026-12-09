@@ -48,12 +48,22 @@ leaves the URLs listed in the meantime.
 
 ## 2. Add the noindex header
 
-In **each internal app's own repository**, place `customHttp.yml` (supplied
-alongside this runbook) at the **repository root**. Commit and deploy.
+The file supplied alongside this runbook is named
+**`customHttp.yml.template`**, not `customHttp.yml`. That is deliberate: a
+file named `customHttp.yml` is read by Amplify at a repository root, and the
+marketing-site repository already has one of its own containing cache headers
+only. Keeping this one as `.template` means it cannot be picked up there by
+accident.
 
-Do not put that file in the public marketing-site repo. Amplify reads
-`customHttp.yml` from the repo root, so a stray copy there would apply
-`noindex` to `medicos-pharma.com` and de-index the live site.
+**You rename it on arrival:**
+
+1. Copy `customHttp.yml.template` into the **root** of the internal app's own
+   repository (`crm-production-x7k9` or `medico-production-x7k9-backend`).
+2. Rename it to `customHttp.yml`.
+3. Commit and deploy that repository.
+
+Never place it in the public marketing-site repo under any name. Applying
+`noindex` there would de-index `medicos-pharma.com`.
 
 ## 3. Verify the header is actually being served
 
