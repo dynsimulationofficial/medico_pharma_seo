@@ -4,8 +4,8 @@
     "location": "Mumbai, Maharashtra, India",
     "sourceUrl": "https://www.indiamart.com/medicospharma/products.html"
   },
-  "totalCategories": 36,
-  "totalProducts": 193,
+  "totalCategories": 25,
+  "totalProducts": 189,
   "categories": [
     {
       "id": "pharmaceutical-tablets",
@@ -15,7 +15,7 @@
       "image": "/images/categories/pharmaceutical-tablets.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338332508/KH/PB/NJ/15001533/methimez-5-methimazole-tablet-500x500.jpg",
       "productCount": 52,
-      "description": "Explore high-quality range of Pharmaceutical Tablets supplied by Medico Pharma.",
+      "description": "Oral tablet formulations manufactured to B2B order, with contract and third-party manufacturing, private-label packaging and export documentation available.",
       "products": [
         {
           "id": "23144520573",
@@ -703,7 +703,7 @@
       "image": "/images/categories/pharmaceutical-capsules.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/337927038/JX/ST/DG/15001533/glutathione-injection-500x500.jpeg",
       "productCount": 13,
-      "description": "Explore high-quality range of Pharmaceutical Capsules supplied by Medico Pharma.",
+      "description": "Hard and soft capsule formulations for wholesale and institutional supply, under contract manufacturing, OEM and private-label arrangements with batch records.",
       "products": [
         {
           "id": "2852143785230",
@@ -884,7 +884,7 @@
       "image": "/images/categories/pharmaceutical-injection.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501404744/LB/ZE/LF/15001533/100mg-vitamin-c-ascorbic-acid-injection-500x500.jpg",
       "productCount": 15,
-      "description": "Explore high-quality range of Pharmaceutical Injection supplied by Medico Pharma.",
+      "description": "Injectable formulations in vial and ampoule presentations, supplied to distributors and institutions with cold-chain handling and export paperwork on request.",
       "products": [
         {
           "id": "2853355347933",
@@ -1090,8 +1090,8 @@
       "internalUrl": "/products/anti-depressants-medicines",
       "image": "/images/categories/anti-depressants-medicines.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431285/BZ/PR/JQ/15001533/product-jpeg-500x500.png",
-      "productCount": 14,
-      "description": "Explore high-quality range of Anti Depressants Medicines supplied by Medico Pharma.",
+      "productCount": 16,
+      "description": "Tablet and capsule formulations in the antidepressant class, for B2B supply and contract manufacturing subject to prescription licensing in your market.",
       "products": [
         {
           "id": "2852516603788",
@@ -1146,7 +1146,7 @@
           "productUrl": "https://www.indiamart.com/medicospharma/anti-depressants-medicines.html#2852517770548"
         },
         {
-          "id": "2852517841348",
+          "id": "2861005202611",
           "name": "300Mg Licab Lithium Carbonate Tablet",
           "slug": "300mg-licab-lithium-carbonate-tablet",
           "category": "Anti Depressants Medicines",
@@ -1274,6 +1274,32 @@
           "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381458839/UI/VQ/OG/15001533/product-jpeg-500x500.jpg",
           "internalUrl": "/products/anti-depressants-medicines/imipramine-hydrochloride-tablets-75-mg",
           "productUrl": "https://www.indiamart.com/medicospharma/anti-psychotic-medicines.html#2853329227391"
+        },
+        {
+          "id": "2859108413238",
+          "name": "Atomoxet 40mg Tablets",
+          "slug": "atomoxet-40mg-tablets",
+          "category": "Anti Depressants Medicines",
+          "categorySlug": "anti-depressants-medicines",
+          "price": "Price on Request",
+          "currency": "INR",
+          "image": "/images/products/other-products/atomoxet-40mg-tablets.jpg",
+          "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381458996/YE/HR/NI/15001533/product-jpeg-500x500.jpg",
+          "internalUrl": "/products/anti-depressants-medicines/atomoxet-40mg-tablets",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413238"
+        },
+        {
+          "id": "2852106725633",
+          "name": "400mg Qutipin SR Quetiapine Prolonged Release Tablets",
+          "slug": "400mg-qutipin-sr-quetiapine-prolonged-release-tablets",
+          "category": "Anti Depressants Medicines",
+          "categorySlug": "anti-depressants-medicines",
+          "price": "₹ 180/Strip",
+          "currency": "INR",
+          "image": "/images/products/anti-psychotic-medicines/400mg-qutipin-sr-quetiapine-prolonged-release-tablets.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431537/BL/FV/NX/15001533/oxymetholone-tablets-500x500.jpeg",
+          "internalUrl": "/products/anti-depressants-medicines/400mg-qutipin-sr-quetiapine-prolonged-release-tablets",
+          "productUrl": "https://www.indiamart.com/medicospharma/anti-psychotic-medicines.html#2852106725633"
         }
       ]
     },
@@ -1284,8 +1310,8 @@
       "internalUrl": "/products/skin-care-products",
       "image": "/images/categories/skin-care-products.webp",
       "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381491453/VH/AS/SA/15001533/product-jpeg-500x500.jpg",
-      "productCount": 12,
-      "description": "Explore high-quality range of Skin Care Products supplied by Medico Pharma.",
+      "productCount": 16,
+      "description": "Dermatology range covering creams, gels, ointments and injectables, offered for private-label and OEM production with packaging developed around your own brand.",
       "products": [
         {
           "id": "2853329260797",
@@ -1442,6 +1468,58 @@
           "remoteImage": "",
           "internalUrl": "/products/skin-care-products/150mg-skyrizi-risankizumab-injection",
           "productUrl": ""
+        },
+        {
+          "id": "23110737488",
+          "name": "30mg Sotret Isotretinoin Capsules",
+          "slug": "30mg-sotret-isotretinoin-capsules",
+          "category": "Skin Care Products",
+          "categorySlug": "skin-care-products",
+          "price": "₹ 320/Box",
+          "currency": "INR",
+          "image": "/images/products/anti-acne-medicines/30mg-sotret-isotretinoin-capsules.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431714/ND/UW/DH/15001533/img-4314-500x500.jpeg",
+          "internalUrl": "/products/skin-care-products/30mg-sotret-isotretinoin-capsules",
+          "productUrl": "https://www.indiamart.com/medicospharma/anti-acne-medicines.html#23110737488"
+        },
+        {
+          "id": "2852106725133",
+          "name": "60ml Saslic Foaming Face Wash",
+          "slug": "60ml-saslic-foaming-face-wash",
+          "category": "Skin Care Products",
+          "categorySlug": "skin-care-products",
+          "price": "₹ 290/Bottle",
+          "currency": "INR",
+          "image": "/images/products/foam-face-wash/60ml-saslic-foaming-face-wash.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338241429/YA/SC/BN/15001533/trenbolone-injection-500x500.jpeg",
+          "internalUrl": "/products/skin-care-products/60ml-saslic-foaming-face-wash",
+          "productUrl": "https://www.indiamart.com/medicospharma/foam-face-wash.html#2852106725133"
+        },
+        {
+          "id": "2852143784812",
+          "name": "Keto Ketoconazole Cream 30g",
+          "slug": "keto-ketoconazole-cream-30g",
+          "category": "Skin Care Products",
+          "categorySlug": "skin-care-products",
+          "price": "₹ 120/Piece",
+          "currency": "INR",
+          "image": "/images/products/anti-fungal-medicine/keto-ketoconazole-cream-30g.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338330629/RW/XQ/CF/15001533/keto-ketoconazole-cream-500x500.jpeg",
+          "internalUrl": "/products/skin-care-products/keto-ketoconazole-cream-30g",
+          "productUrl": "https://www.indiamart.com/medicospharma/anti-fungal-medicine.html#2852143784812"
+        },
+        {
+          "id": "2853329260597",
+          "name": "Luliconazole Cream 1% w/w 30g",
+          "slug": "luliconazole-cream-1-ww-30g",
+          "category": "Skin Care Products",
+          "categorySlug": "skin-care-products",
+          "price": "₹ 210/Piece",
+          "currency": "INR",
+          "image": "/images/products/anti-fungal-medicine/luliconazole-cream-1-ww-30g.jpg",
+          "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381491423/TC/NW/JB/15001533/product-jpeg-500x500.jpg",
+          "internalUrl": "/products/skin-care-products/luliconazole-cream-1-ww-30g",
+          "productUrl": "https://www.indiamart.com/medicospharma/anti-fungal-medicine.html#2853329260597"
         }
       ]
     },
@@ -1452,8 +1530,8 @@
       "internalUrl": "/products/pharmaceutical-medicines",
       "image": "/images/categories/pharmaceutical-medicines.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/1/379462558/UR/QI/VL/15001533/img-20240121-180533-500x500.jpg",
-      "productCount": 6,
-      "description": "Explore high-quality range of Pharmaceutical Medicines supplied by Medico Pharma.",
+      "productCount": 9,
+      "description": "General pharmaceutical range in tablet and injectable form, supplied to wholesalers, hospitals and export partners with documentation per destination.",
       "products": [
         {
           "id": "2853288044088",
@@ -1532,6 +1610,45 @@
           "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454467879/HP/EB/AO/15001533/product-jpeg-500x500.jpeg",
           "internalUrl": "/products/pharmaceutical-medicines/tenormin-50mg",
           "productUrl": "https://www.indiamart.com/medicospharma/pharmaceutical-medicines.html#2853288040762"
+        },
+        {
+          "id": "2859108413230",
+          "name": "Acetasmart 250mg Tablets",
+          "slug": "acetasmart-250mg-tablets",
+          "category": "Pharmaceutical Medicines",
+          "categorySlug": "pharmaceutical-medicines",
+          "price": "₹ 85/Strip",
+          "currency": "INR",
+          "image": "/images/products/other-products/acetasmart-250mg-tablets.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2026/4/600123494/WV/AD/SY/15001533/acetasmart-250mg-tablets-500x500.jpg",
+          "internalUrl": "/products/pharmaceutical-medicines/acetasmart-250mg-tablets",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413230"
+        },
+        {
+          "id": "2859108413233",
+          "name": "Arreno Capsules",
+          "slug": "arreno-capsules",
+          "category": "Pharmaceutical Medicines",
+          "categorySlug": "pharmaceutical-medicines",
+          "price": "Price on Request",
+          "currency": "INR",
+          "image": "/images/products/other-products/arreno-capsules-rep.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501393489/DI/IG/GD/15001533/img-20240120-195558-500x500.jpeg",
+          "internalUrl": "/products/pharmaceutical-medicines/arreno-capsules",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413233"
+        },
+        {
+          "id": "2859108413239",
+          "name": "Cbenzprime ER 15mg Capsules",
+          "slug": "cbenzprime-er-15mg-capsules",
+          "category": "Pharmaceutical Medicines",
+          "categorySlug": "pharmaceutical-medicines",
+          "price": "Price on Request",
+          "currency": "INR",
+          "image": "/images/products/other-products/cbenzprime-er-15mg-capsules.jpg",
+          "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381458996/YE/HR/NI/15001533/product-jpeg-500x500.jpg",
+          "internalUrl": "/products/pharmaceutical-medicines/cbenzprime-er-15mg-capsules",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413239"
         }
       ]
     },
@@ -1543,7 +1660,7 @@
       "image": "/images/categories/pharmaceutical-ointment.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338240720/WC/AX/MN/15001533/steroid-500x500.jpeg",
       "productCount": 5,
-      "description": "Explore high-quality range of Pharmaceutical Ointment supplied by Medico Pharma.",
+      "description": "Semi-solid topical ointments and gels in tube and jar packs, available for third-party manufacturing and private-label supply with your artwork and pack sizes.",
       "products": [
         {
           "id": "2852106724962",
@@ -1619,8 +1736,8 @@
       "internalUrl": "/products/antibiotic-medicines",
       "image": "/images/categories/antibiotic-medicines.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501405923/KJ/LB/HZ/15001533/img-20240120-202209-500x500.jpeg",
-      "productCount": 6,
-      "description": "Explore high-quality range of Antibiotic Medicines supplied by Medico Pharma.",
+      "productCount": 9,
+      "description": "Anti-infective tablets and capsules for B2B and institutional supply, with contract manufacturing, bulk packing and destination-market certificates.",
       "products": [
         {
           "id": "2853355425073",
@@ -1699,6 +1816,45 @@
           "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501136768/TF/JX/ZK/15001533/cefixime-500x500.jpeg",
           "internalUrl": "/products/antibiotic-medicines/200mg-invado-cefixime-dispersible-tablets",
           "productUrl": "https://www.indiamart.com/medicospharma/antiparasitic-medicine.html#2853361502391"
+        },
+        {
+          "id": "2859108413231",
+          "name": "Azee 250mg Tablets",
+          "slug": "azee-250mg-tablets",
+          "category": "Antibiotic Medicines",
+          "categorySlug": "antibiotic-medicines",
+          "price": "Price on Request",
+          "currency": "INR",
+          "image": "/images/products/antibiotic-medicines/250-mg-azee-azithromycin-tablets.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431323/OY/MT/DO/15001533/img-20240121-180938-500x500.jpeg",
+          "internalUrl": "/products/antibiotic-medicines/azee-250mg-tablets",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413231"
+        },
+        {
+          "id": "2859108413240",
+          "name": "Cephadex 250mg Capsules",
+          "slug": "cephadex-250mg-capsules",
+          "category": "Antibiotic Medicines",
+          "categorySlug": "antibiotic-medicines",
+          "price": "Price on Request",
+          "currency": "INR",
+          "image": "/images/products/other-products/cephadex-250mg-capsules.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/1/379461309/QW/HA/BT/15001533/img-20240121-175402-500x500.jpg",
+          "internalUrl": "/products/antibiotic-medicines/cephadex-250mg-capsules",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413240"
+        },
+        {
+          "id": "2859108413242",
+          "name": "Amoxicillin Trihydrate 500mg Capsules",
+          "slug": "amoxicillin-trihydrate-500mg-capsules",
+          "category": "Antibiotic Medicines",
+          "categorySlug": "antibiotic-medicines",
+          "price": "Price on Request",
+          "currency": "INR",
+          "image": "/images/products/antibiotic-medicines/500mg-amoxicillin-trihydrate-capsules-ip.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501134646/RM/SB/AT/15001533/img-20240121-163701-500x500.jpeg",
+          "internalUrl": "/products/antibiotic-medicines/amoxicillin-trihydrate-500mg-capsules",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413242"
         }
       ]
     },
@@ -1709,8 +1865,8 @@
       "internalUrl": "/products/steroids-injections",
       "image": "/images/categories/steroids-injections.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454467402/YK/RQ/PC/15001533/product-500x500.jpeg",
-      "productCount": 5,
-      "description": "Explore high-quality range of Steroids Injections supplied by Medico Pharma.",
+      "productCount": 8,
+      "description": "Injectable steroid preparations supplied to licensed distributors and institutions only, with batch documentation and export clearance handled case by case.",
       "products": [
         {
           "id": "2852143785100",
@@ -1776,6 +1932,45 @@
           "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338240720/WC/AX/MN/15001533/steroid-500x500.jpeg",
           "internalUrl": "/products/steroids-injections/steroid-injections",
           "productUrl": "https://www.indiamart.com/medicospharma/steroids-injections.html#2852143785104"
+        },
+        {
+          "id": "2855091585788",
+          "name": "5mg Predniheal Prednisolone Tablet",
+          "slug": "5mg-predniheal-prednisolone-tablet",
+          "category": "Steroids Injections",
+          "categorySlug": "steroids-injections",
+          "price": "₹ 250/Box",
+          "currency": "INR",
+          "image": "/images/products/steroids-tablets/5mg-predniheal-prednisolone-tablet.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501122662/QO/UZ/MH/15001533/prod-20241008-1203018282813961586341864-jpg-500x500.jpeg",
+          "internalUrl": "/products/steroids-injections/5mg-predniheal-prednisolone-tablet",
+          "productUrl": "https://www.indiamart.com/medicospharma/steroids-tablets.html#2855091585788"
+        },
+        {
+          "id": "2855091585355",
+          "name": "40mg Frasix Prednisone Tablets",
+          "slug": "40mg-frasix-prednisone-tablets",
+          "category": "Steroids Injections",
+          "categorySlug": "steroids-injections",
+          "price": "₹ 15/Box",
+          "currency": "INR",
+          "image": "/images/products/steroids-tablets/40mg-frasix-prednisone-tablets.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501097571/ZA/UD/RT/15001533/prod-20241008-1203019179541915250491239-jpg-500x500.jpeg",
+          "internalUrl": "/products/steroids-injections/40mg-frasix-prednisone-tablets",
+          "productUrl": "https://www.indiamart.com/medicospharma/steroids-tablets.html#2855091585355"
+        },
+        {
+          "id": "21990633288",
+          "name": "5g Cernos Testosterone Gel",
+          "slug": "5g-cernos-testosterone-gel",
+          "category": "Steroids Injections",
+          "categorySlug": "steroids-injections",
+          "price": "₹ 450/Sachet",
+          "currency": "INR",
+          "image": "/images/products/testosterone-gel/5g-cernos-testosterone-gel.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501527135/PW/RS/WY/15001533/5g-cernos-testosterone-gel-500x500.png",
+          "internalUrl": "/products/steroids-injections/5g-cernos-testosterone-gel",
+          "productUrl": "https://www.indiamart.com/medicospharma/testosterone-gel.html#21990633288"
         }
       ]
     },
@@ -1787,7 +1982,7 @@
       "image": "/images/categories/antimalarial-medicine.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501115664/DO/GC/DV/15001533/300mg-lariteg-quinine-sulphate-tablets-500x500.jpeg",
       "productCount": 3,
-      "description": "Explore high-quality range of Antimalarial Medicine supplied by Medico Pharma.",
+      "description": "Antimalarial tablet formulations for wholesale, tender and export supply, with contract manufacturing and documentation prepared per destination market.",
       "products": [
         {
           "id": "2852143785200",
@@ -1838,7 +2033,7 @@
       "image": "/images/categories/hiv-antiretroviral-medicine.webp",
       "remoteImage": "",
       "productCount": 3,
-      "description": "Explore high-quality range of HIV Antiretroviral Medicine supplied by Medico Pharma.",
+      "description": "Antiretroviral tablet formulations for licensed institutional and export buyers, subject to product registration and destination-country clearance.",
       "products": [
         {
           "id": "2859108413235",
@@ -1889,7 +2084,7 @@
       "image": "/images/categories/anti-cancer-medicine.webp",
       "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2023/9/344665356/PK/YP/RF/15001533/product-jpeg-500x500.jpeg",
       "productCount": 4,
-      "description": "Explore high-quality range of Anti Cancer Medicine supplied by Medico Pharma.",
+      "description": "Oncology range spanning injectables, tablets and topical preparations, for licensed institutions with full batch documentation and market-specific approvals.",
       "products": [
         {
           "id": "2852143785300",
@@ -1953,7 +2148,7 @@
       "image": "/images/categories/antidiabetic-medicine.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/2/382846419/CY/IO/RX/15001533/img-20240120-202645-500x500.jpg",
       "productCount": 6,
-      "description": "Explore high-quality range of Antidiabetic Medicine supplied by Medico Pharma.",
+      "description": "Antidiabetic tablets and injectables for wholesale and institutional supply, under contract manufacturing with private-label packaging and export paperwork.",
       "products": [
         {
           "id": "2852143785400",
@@ -2043,7 +2238,7 @@
       "image": "/images/categories/weight-loss-medicine.webp",
       "remoteImage": "",
       "productCount": 3,
-      "description": "Explore high-quality range of Weight Loss Medicine supplied by Medico Pharma.",
+      "description": "Injectable weight-management formulations supplied strictly to licensed B2B and institutional buyers, subject to product registration in the destination market.",
       "products": [
         {
           "id": "2861005202602",
@@ -2094,7 +2289,7 @@
       "image": "/images/categories/erectile-dysfunction-medicine.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501526952/SB/FO/SO/15001533/erectile-dysfunction-tablets-500x500.png",
       "productCount": 3,
-      "description": "Explore high-quality range of Erectile Dysfunction Medicine supplied by Medico Pharma.",
+      "description": "Tablet formulations in this prescription category, for licensed distributors and export partners, with contract manufacturing and private-label options.",
       "products": [
         {
           "id": "21990633462",
@@ -2144,8 +2339,8 @@
       "internalUrl": "/products/pain-relief-medicines",
       "image": "/images/categories/pain-relief-medicines.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501404345/UH/BW/XJ/15001533/440mg-zerodol-sp-aceclofenac-paracetamol-serratiopeptidase-tablets-500x500.jpeg",
-      "productCount": 2,
-      "description": "Explore high-quality range of Pain Relief Medicines supplied by Medico Pharma.",
+      "productCount": 5,
+      "description": "Analgesic tablets and topical gels for wholesale and institutional orders, with third-party manufacturing, OEM packaging and bulk supply arrangements available.",
       "products": [
         {
           "id": "2853355347597",
@@ -2172,69 +2367,45 @@
           "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381491378/HO/WH/HF/15001533/product-jpeg-500x500.jpg",
           "internalUrl": "/products/pain-relief-medicines/30g-diclosam-diclofenac-gel",
           "productUrl": "https://www.indiamart.com/medicospharma/pain-relief-medicines.html#2853329260430"
-        }
-      ]
-    },
-    {
-      "id": "herbal-capsules",
-      "name": "Herbal Capsules",
-      "slug": "herbal-capsules",
-      "internalUrl": "/products/herbal-capsules",
-      "image": "/images/categories/herbal-capsul.webp",
-      "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/1/379459225/UK/XW/BQ/15001533/img-20240121-174528-500x500.jpg",
-      "productCount": 2,
-      "description": "Explore high-quality range of Herbal Capsules supplied by Medico Pharma.",
-      "products": [
-        {
-          "id": "2853288042155",
-          "name": "Centrum For Men",
-          "slug": "centrum-for-men",
-          "category": "Herbal Capsules",
-          "categorySlug": "herbal-capsules",
-          "price": "₹ 450/Bottle",
-          "currency": "INR",
-          "image": "/images/products/herbal-capsul/centrum-for-men.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/1/379459225/UK/XW/BQ/15001533/img-20240121-174528-500x500.jpg",
-          "internalUrl": "/products/herbal-capsules/centrum-for-men",
-          "productUrl": "https://www.indiamart.com/medicospharma/herbal-capsul.html#2853288042155"
         },
         {
-          "id": "2853355458333",
-          "name": "Ashwagandha Extract Capsule",
-          "slug": "ashwagandha-extract-capsule",
-          "category": "Herbal Capsules",
-          "categorySlug": "herbal-capsules",
-          "price": "₹ 200/Bottle",
+          "id": "2859108413232",
+          "name": "Celeheal 200mg Capsules",
+          "slug": "celeheal-200mg-capsules",
+          "category": "Pain Relief Medicines",
+          "categorySlug": "pain-relief-medicines",
+          "price": "Price on Request",
           "currency": "INR",
-          "image": "/images/products/herbal-capsul/ashwagandha-extract-capsule.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454466101/ON/QY/AI/15001533/img-20240120-202233-500x500.jpeg",
-          "internalUrl": "/products/herbal-capsules/ashwagandha-extract-capsule",
-          "productUrl": "https://www.indiamart.com/medicospharma/herbal-capsul.html#2853355458333"
-        }
-      ]
-    },
-    {
-      "id": "anti-psychotic-medicines",
-      "name": "Anti Psychotic Medicines",
-      "slug": "anti-psychotic-medicines",
-      "internalUrl": "/products/anti-psychotic-medicines",
-      "image": "/images/categories/anti-psychotic-medicines.webp",
-      "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381458839/UI/VQ/OG/15001533/product-jpeg-500x500.jpg",
-      "productCount": 1,
-      "description": "Explore high-quality range of Anti Psychotic Medicines supplied by Medico Pharma.",
-      "products": [
+          "image": "/images/products/other-products/celeheal-200mg-capsules-rep.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/1/379462558/UR/QI/VL/15001533/img-20240121-180533-500x500.jpg",
+          "internalUrl": "/products/pain-relief-medicines/celeheal-200mg-capsules",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413232"
+        },
         {
-          "id": "2852106725633",
-          "name": "400mg Qutipin SR Quetiapine Prolonged Release Tablets",
-          "slug": "400mg-qutipin-sr-quetiapine-prolonged-release-tablets",
-          "category": "Anti Psychotic Medicines",
-          "categorySlug": "anti-psychotic-medicines",
-          "price": "₹ 180/Strip",
+          "id": "2853355347197",
+          "name": "75mg ST Sprin Aspirin Tablets",
+          "slug": "75mg-st-sprin-aspirin-tablets",
+          "category": "Pain Relief Medicines",
+          "categorySlug": "pain-relief-medicines",
+          "price": "₹ 30/Strip",
           "currency": "INR",
-          "image": "/images/products/anti-psychotic-medicines/400mg-qutipin-sr-quetiapine-prolonged-release-tablets.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431537/BL/FV/NX/15001533/oxymetholone-tablets-500x500.jpeg",
-          "internalUrl": "/products/anti-psychotic-medicines/400mg-qutipin-sr-quetiapine-prolonged-release-tablets",
-          "productUrl": "https://www.indiamart.com/medicospharma/anti-psychotic-medicines.html#2852106725633"
+          "image": "/images/products/analgesic-and-anti-inflammatory-drugs/75mg-st-sprin-aspirin-tablets.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/2/382839828/EB/UN/XT/15001533/img-20240120-195403-500x500.jpg",
+          "internalUrl": "/products/pain-relief-medicines/75mg-st-sprin-aspirin-tablets",
+          "productUrl": "https://www.indiamart.com/medicospharma/analgesic-and-anti-inflammatory-drugs.html#2853355347197"
+        },
+        {
+          "id": "2853329260955",
+          "name": "30g Volini Pain Relief Gel",
+          "slug": "30g-volini-pain-relief-gel",
+          "category": "Pain Relief Medicines",
+          "categorySlug": "pain-relief-medicines",
+          "price": "₹ 135/Tube",
+          "currency": "INR",
+          "image": "/images/products/pain-relief-gel/30g-volini-pain-relief-gel.jpg",
+          "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381491606/ZO/TQ/LN/15001533/product-jpeg-500x500.jpg",
+          "internalUrl": "/products/pain-relief-medicines/30g-volini-pain-relief-gel",
+          "productUrl": "https://www.indiamart.com/medicospharma/pain-relief-gel.html#2853329260955"
         }
       ]
     },
@@ -2245,8 +2416,8 @@
       "internalUrl": "/products/antiparasitic-medicine",
       "image": "/images/categories/antiparasitic-medicine.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431251/WB/OG/VD/15001533/product-jpeg-500x500.png",
-      "productCount": 1,
-      "description": "Explore high-quality range of Antiparasitic Medicine supplied by Medico Pharma.",
+      "productCount": 2,
+      "description": "Antiparasitic tablet formulations for wholesale, tender and export supply, with contract manufacturing and documentation matched to the destination market.",
       "products": [
         {
           "id": "2852516953797",
@@ -2260,6 +2431,19 @@
           "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431251/WB/OG/VD/15001533/product-jpeg-500x500.png",
           "internalUrl": "/products/antiparasitic-medicine/3-mg-iverjohn-ivermectin-tablets",
           "productUrl": "https://www.indiamart.com/medicospharma/antiparasitic-medicine.html#2852516953797"
+        },
+        {
+          "id": "2859108413236",
+          "name": "Antiparasitic Drug",
+          "slug": "antiparasitic-drug",
+          "category": "Antiparasitic Medicine",
+          "categorySlug": "antiparasitic-medicine",
+          "price": "Price on Request",
+          "currency": "INR",
+          "image": "/images/products/other-products/antiparasitic-drug.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431251/WB/OG/VD/15001533/product-jpeg-500x500.png",
+          "internalUrl": "/products/antiparasitic-medicine/antiparasitic-drug",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413236"
         }
       ]
     },
@@ -2271,7 +2455,7 @@
       "image": "/images/categories/pharmaceutical-syrup.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454467879/HP/EB/AO/15001533/product-jpeg-500x500.jpeg",
       "productCount": 2,
-      "description": "Explore high-quality range of Pharmaceutical Syrup supplied by Medico Pharma.",
+      "description": "Oral liquid syrups in bottle presentations, manufactured to order with flavour, fill volume and label artwork developed for private-label and OEM partners.",
       "products": [
         {
           "id": "2853288044397",
@@ -2302,115 +2486,14 @@
       ]
     },
     {
-      "id": "anti-fungal-medicine",
-      "name": "Anti Fungal Medicine",
-      "slug": "anti-fungal-medicine",
-      "internalUrl": "/products/anti-fungal-medicine",
-      "image": "/images/categories/anti-fungal-medicine.webp",
-      "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381459223/SD/UG/AY/15001533/product-jpeg-500x500.jpg",
-      "productCount": 2,
-      "description": "Explore high-quality range of Anti Fungal Medicine supplied by Medico Pharma.",
-      "products": [
-        {
-          "id": "2852143784812",
-          "name": "Keto Ketoconazole Cream 30g",
-          "slug": "keto-ketoconazole-cream-30g",
-          "category": "Anti Fungal Medicine",
-          "categorySlug": "anti-fungal-medicine",
-          "price": "₹ 120/Piece",
-          "currency": "INR",
-          "image": "/images/products/anti-fungal-medicine/keto-ketoconazole-cream-30g.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338330629/RW/XQ/CF/15001533/keto-ketoconazole-cream-500x500.jpeg",
-          "internalUrl": "/products/anti-fungal-medicine/keto-ketoconazole-cream-30g",
-          "productUrl": "https://www.indiamart.com/medicospharma/anti-fungal-medicine.html#2852143784812"
-        },
-        {
-          "id": "2853329260597",
-          "name": "Luliconazole Cream 1% w/w 30g",
-          "slug": "luliconazole-cream-1-ww-30g",
-          "category": "Anti Fungal Medicine",
-          "categorySlug": "anti-fungal-medicine",
-          "price": "₹ 210/Piece",
-          "currency": "INR",
-          "image": "/images/products/anti-fungal-medicine/luliconazole-cream-1-ww-30g.jpg",
-          "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381491423/TC/NW/JB/15001533/product-jpeg-500x500.jpg",
-          "internalUrl": "/products/anti-fungal-medicine/luliconazole-cream-1-ww-30g",
-          "productUrl": "https://www.indiamart.com/medicospharma/anti-fungal-medicine.html#2853329260597"
-        }
-      ]
-    },
-    {
-      "id": "steroids-tablets",
-      "name": "Steroids Tablets",
-      "slug": "steroids-tablets",
-      "internalUrl": "/products/steroids-tablets",
-      "image": "/images/categories/steroids-tablets.webp",
-      "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501122662/QO/UZ/MH/15001533/prod-20241008-1203018282813961586341864-jpg-500x500.jpeg",
-      "productCount": 2,
-      "description": "Explore high-quality range of Steroids Tablets supplied by Medico Pharma.",
-      "products": [
-        {
-          "id": "2855091585788",
-          "name": "5mg Predniheal Prednisolone Tablet",
-          "slug": "5mg-predniheal-prednisolone-tablet",
-          "category": "Steroids Tablets",
-          "categorySlug": "steroids-tablets",
-          "price": "₹ 250/Box",
-          "currency": "INR",
-          "image": "/images/products/steroids-tablets/5mg-predniheal-prednisolone-tablet.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501122662/QO/UZ/MH/15001533/prod-20241008-1203018282813961586341864-jpg-500x500.jpeg",
-          "internalUrl": "/products/steroids-tablets/5mg-predniheal-prednisolone-tablet",
-          "productUrl": "https://www.indiamart.com/medicospharma/steroids-tablets.html#2855091585788"
-        },
-        {
-          "id": "2855091585355",
-          "name": "40mg Frasix Prednisone Tablets",
-          "slug": "40mg-frasix-prednisone-tablets",
-          "category": "Steroids Tablets",
-          "categorySlug": "steroids-tablets",
-          "price": "₹ 15/Box",
-          "currency": "INR",
-          "image": "/images/products/steroids-tablets/40mg-frasix-prednisone-tablets.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501097571/ZA/UD/RT/15001533/prod-20241008-1203019179541915250491239-jpg-500x500.jpeg",
-          "internalUrl": "/products/steroids-tablets/40mg-frasix-prednisone-tablets",
-          "productUrl": "https://www.indiamart.com/medicospharma/steroids-tablets.html#2855091585355"
-        }
-      ]
-    },
-    {
-      "id": "anti-acne-medicines",
-      "name": "Anti Acne Medicines",
-      "slug": "anti-acne-medicines",
-      "internalUrl": "/products/anti-acne-medicines",
-      "image": "/images/categories/anti-acne-medicines.webp",
-      "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431714/ND/UW/DH/15001533/img-4314-500x500.jpeg",
-      "productCount": 1,
-      "description": "Explore high-quality range of Anti Acne Medicines supplied by Medico Pharma.",
-      "products": [
-        {
-          "id": "23110737488",
-          "name": "30mg Sotret Isotretinoin Capsules",
-          "slug": "30mg-sotret-isotretinoin-capsules",
-          "category": "Anti Acne Medicines",
-          "categorySlug": "anti-acne-medicines",
-          "price": "₹ 320/Box",
-          "currency": "INR",
-          "image": "/images/products/anti-acne-medicines/30mg-sotret-isotretinoin-capsules.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431714/ND/UW/DH/15001533/img-4314-500x500.jpeg",
-          "internalUrl": "/products/anti-acne-medicines/30mg-sotret-isotretinoin-capsules",
-          "productUrl": "https://www.indiamart.com/medicospharma/anti-acne-medicines.html#23110737488"
-        }
-      ]
-    },
-    {
       "id": "cardiovascular-medicine",
       "name": "Cardiovascular Medicine",
       "slug": "cardiovascular-medicine",
       "internalUrl": "/products/cardiovascular-medicine",
       "image": "/images/categories/hypertension-medicine.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501393489/DI/IG/GD/15001533/img-20240120-195558-500x500.jpeg",
-      "productCount": 3,
-      "description": "Explore high-quality range of Cardiovascular Medicine supplied by Medico Pharma.",
+      "productCount": 4,
+      "description": "Cardiovascular tablet formulations for wholesale, hospital and export supply, with contract and third-party manufacturing and private-label packaging available.",
       "products": [
         {
           "id": "2853355347212",
@@ -2450,31 +2533,19 @@
           "remoteImage": "",
           "internalUrl": "/products/cardiovascular-medicine/5mg-eliquis-apixaban-tablets",
           "productUrl": ""
-        }
-      ]
-    },
-    {
-      "id": "analgesic-and-anti-inflammatory-drugs",
-      "name": "Analgesic And Anti Inflammatory Drugs",
-      "slug": "analgesic-and-anti-inflammatory-drugs",
-      "internalUrl": "/products/analgesic-and-anti-inflammatory-drugs",
-      "image": "/images/categories/analgesic-and-anti-inflammatory-drugs.webp",
-      "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/2/382839828/EB/UN/XT/15001533/img-20240120-195403-500x500.jpg",
-      "productCount": 1,
-      "description": "Explore high-quality range of Analgesic And Anti Inflammatory Drugs supplied by Medico Pharma.",
-      "products": [
+        },
         {
-          "id": "2853355347197",
-          "name": "75mg ST Sprin Aspirin Tablets",
-          "slug": "75mg-st-sprin-aspirin-tablets",
-          "category": "Analgesic And Anti Inflammatory Drugs",
-          "categorySlug": "analgesic-and-anti-inflammatory-drugs",
-          "price": "₹ 30/Strip",
+          "id": "2859108413241",
+          "name": "Amloheal 5mg Tablets",
+          "slug": "amloheal-5mg-tablets",
+          "category": "Cardiovascular Medicine",
+          "categorySlug": "cardiovascular-medicine",
+          "price": "Price on Request",
           "currency": "INR",
-          "image": "/images/products/analgesic-and-anti-inflammatory-drugs/75mg-st-sprin-aspirin-tablets.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/2/382839828/EB/UN/XT/15001533/img-20240120-195403-500x500.jpg",
-          "internalUrl": "/products/analgesic-and-anti-inflammatory-drugs/75mg-st-sprin-aspirin-tablets",
-          "productUrl": "https://www.indiamart.com/medicospharma/analgesic-and-anti-inflammatory-drugs.html#2853355347197"
+          "image": "/images/products/other-products/amloheal-5mg-tablets.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454467879/HP/EB/AO/15001533/product-jpeg-500x500.jpeg",
+          "internalUrl": "/products/cardiovascular-medicine/amloheal-5mg-tablets",
+          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413241"
         }
       ]
     },
@@ -2486,10 +2557,10 @@
       "image": "/images/categories/pharmaceutical-cream.webp",
       "remoteImage": "https://5.imimg.com/data5/IOS/Default/2023/9/346110888/TC/KD/MM/15001533/product-jpeg-500x500.png",
       "productCount": 2,
-      "description": "Explore high-quality range of Pharmaceutical Cream supplied by Medico Pharma.",
+      "description": "Topical cream formulations produced in tube and jar packs, offered for private-label and OEM manufacturing with artwork, pack size and batch size to your brief.",
       "products": [
         {
-          "id": "2852517750588",
+          "id": "2852143784812",
           "name": "30g Keto Ketoconazole Cream",
           "slug": "30g-keto-ketoconazole-cream",
           "category": "Pharmaceutical Cream",
@@ -2517,69 +2588,6 @@
       ]
     },
     {
-      "id": "foam-face-wash",
-      "name": "Foam Face Wash",
-      "slug": "foam-face-wash",
-      "internalUrl": "/products/foam-face-wash",
-      "image": "/images/categories/foam-face-wash.webp",
-      "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338241429/YA/SC/BN/15001533/trenbolone-injection-500x500.jpeg",
-      "productCount": 1,
-      "description": "Explore high-quality range of Foam Face Wash supplied by Medico Pharma.",
-      "products": [
-        {
-          "id": "2852106725133",
-          "name": "60ml Saslic Foaming Face Wash",
-          "slug": "60ml-saslic-foaming-face-wash",
-          "category": "Foam Face Wash",
-          "categorySlug": "foam-face-wash",
-          "price": "₹ 290/Bottle",
-          "currency": "INR",
-          "image": "/images/products/foam-face-wash/60ml-saslic-foaming-face-wash.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338241429/YA/SC/BN/15001533/trenbolone-injection-500x500.jpeg",
-          "internalUrl": "/products/foam-face-wash/60ml-saslic-foaming-face-wash",
-          "productUrl": "https://www.indiamart.com/medicospharma/foam-face-wash.html#2852106725133"
-        }
-      ]
-    },
-    {
-      "id": "minoxidil-topical-solution",
-      "name": "Minoxidil Topical Solution",
-      "slug": "minoxidil-topical-solution",
-      "internalUrl": "/products/minoxidil-topical-solution",
-      "image": "/images/categories/minoxidil-topical-solution.webp",
-      "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338236898/LS/SG/GB/15001533/testosterone-enanthate-injection-500x500.jpeg",
-      "productCount": 2,
-      "description": "Explore high-quality range of Minoxidil Topical Solution supplied by Medico Pharma.",
-      "products": [
-        {
-          "id": "2852143785048",
-          "name": "10% Minoxytop Minoxidil Topical Solution",
-          "slug": "10-minoxytop-minoxidil-topical-solution",
-          "category": "Minoxidil Topical Solution",
-          "categorySlug": "minoxidil-topical-solution",
-          "price": "₹ 650/Bottle",
-          "currency": "INR",
-          "image": "/images/products/minoxidil-topical-solution/10-minoxytop-minoxidil-topical-solution.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338236898/LS/SG/GB/15001533/testosterone-enanthate-injection-500x500.jpeg",
-          "internalUrl": "/products/minoxidil-topical-solution/10-minoxytop-minoxidil-topical-solution",
-          "productUrl": "https://www.indiamart.com/medicospharma/minoxidil-topical-solution.html#2852143785048"
-        },
-        {
-          "id": "2852143785049",
-          "name": "Tugain 5% Solution",
-          "slug": "tugain-5-solution",
-          "category": "Minoxidil Topical Solution",
-          "categorySlug": "minoxidil-topical-solution",
-          "price": "₹ 1,000/Unit",
-          "currency": "INR",
-          "image": "/images/products/minoxidil-topical-solution/tugain-5-solution-rep.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338236898/LS/SG/GB/15001533/testosterone-enanthate-injection-500x500.jpeg",
-          "internalUrl": "/products/minoxidil-topical-solution/tugain-5-solution",
-          "productUrl": "https://www.indiamart.com/medicospharma/pharmaceutical-injection.html#2852143785049"
-        }
-      ]
-    },
-    {
       "id": "womens-health",
       "name": "Womens Health",
       "slug": "womens-health",
@@ -2587,7 +2595,7 @@
       "image": "/images/categories/womens-health.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/1/379466560/FP/ZP/HZ/15001533/img-20240121-182238-500x500.jpg",
       "productCount": 1,
-      "description": "Explore high-quality range of Womens Health supplied by Medico Pharma.",
+      "description": "Women's health tablet formulations for wholesale and institutional supply, under contract manufacturing subject to product registration in your market.",
       "products": [
         {
           "id": "2853288044530",
@@ -2611,8 +2619,8 @@
       "internalUrl": "/products/hair-loss-medicine",
       "image": "/images/categories/hair-loss-medicine.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501124762/YZ/MO/FN/15001533/minoxidil-finasteride-solution-500x500.jpeg",
-      "productCount": 1,
-      "description": "Explore high-quality range of Hair Loss Medicine supplied by Medico Pharma.",
+      "productCount": 3,
+      "description": "Topical hair and scalp solutions for distributors and private-label partners, with formulation, applicator and pack artwork developed to your specification.",
       "products": [
         {
           "id": "2855091584812",
@@ -2626,6 +2634,32 @@
           "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501124762/YZ/MO/FN/15001533/minoxidil-finasteride-solution-500x500.jpeg",
           "internalUrl": "/products/hair-loss-medicine/5-wv-minoxihair-f-minoxidil-finasteride-solution",
           "productUrl": "https://www.indiamart.com/medicospharma/hair-loss-medicine.html#2855091584812"
+        },
+        {
+          "id": "2852143785048",
+          "name": "10% Minoxytop Minoxidil Topical Solution",
+          "slug": "10-minoxytop-minoxidil-topical-solution",
+          "category": "Hair Loss Medicine",
+          "categorySlug": "hair-loss-medicine",
+          "price": "₹ 650/Bottle",
+          "currency": "INR",
+          "image": "/images/products/minoxidil-topical-solution/10-minoxytop-minoxidil-topical-solution.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338236898/LS/SG/GB/15001533/testosterone-enanthate-injection-500x500.jpeg",
+          "internalUrl": "/products/hair-loss-medicine/10-minoxytop-minoxidil-topical-solution",
+          "productUrl": "https://www.indiamart.com/medicospharma/minoxidil-topical-solution.html#2852143785048"
+        },
+        {
+          "id": "2852143785049",
+          "name": "Tugain 5% Solution",
+          "slug": "tugain-5-solution",
+          "category": "Hair Loss Medicine",
+          "categorySlug": "hair-loss-medicine",
+          "price": "₹ 1,000/Unit",
+          "currency": "INR",
+          "image": "/images/products/minoxidil-topical-solution/tugain-5-solution-rep.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338236898/LS/SG/GB/15001533/testosterone-enanthate-injection-500x500.jpeg",
+          "internalUrl": "/products/hair-loss-medicine/tugain-5-solution",
+          "productUrl": "https://www.indiamart.com/medicospharma/pharmaceutical-injection.html#2852143785049"
         }
       ]
     },
@@ -2637,7 +2671,7 @@
       "image": "/images/categories/eye-care-medicine.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501406957/ST/RR/UJ/15001533/5ml-bimat-bimatoprost-eye-drops-500x500.jpeg",
       "productCount": 1,
-      "description": "Explore high-quality range of Eye Care Medicine supplied by Medico Pharma.",
+      "description": "Ophthalmic drop formulations in sterile dropper presentations, supplied to licensed distributors and institutions with batch documentation and export clearance.",
       "products": [
         {
           "id": "2853355458462",
@@ -2655,31 +2689,6 @@
       ]
     },
     {
-      "id": "testosterone-gel",
-      "name": "Testosterone Gel",
-      "slug": "testosterone-gel",
-      "internalUrl": "/products/testosterone-gel",
-      "image": "/images/categories/testosterone-gel.webp",
-      "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501527135/PW/RS/WY/15001533/5g-cernos-testosterone-gel-500x500.png",
-      "productCount": 1,
-      "description": "Explore high-quality range of Testosterone Gel supplied by Medico Pharma.",
-      "products": [
-        {
-          "id": "21990633288",
-          "name": "5g Cernos Testosterone Gel",
-          "slug": "5g-cernos-testosterone-gel",
-          "category": "Testosterone Gel",
-          "categorySlug": "testosterone-gel",
-          "price": "₹ 450/Sachet",
-          "currency": "INR",
-          "image": "/images/products/testosterone-gel/5g-cernos-testosterone-gel.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501527135/PW/RS/WY/15001533/5g-cernos-testosterone-gel-500x500.png",
-          "internalUrl": "/products/testosterone-gel/5g-cernos-testosterone-gel",
-          "productUrl": "https://www.indiamart.com/medicospharma/testosterone-gel.html#21990633288"
-        }
-      ]
-    },
-    {
       "id": "anti-alcohol-drugs",
       "name": "Anti Alcohol Drugs",
       "slug": "anti-alcohol-drugs",
@@ -2687,7 +2696,7 @@
       "image": "/images/categories/anti-alcohol-drugs.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501527293/IB/NB/UV/15001533/acamprol-tablet-500x500.png",
       "productCount": 1,
-      "description": "Explore high-quality range of Anti Alcohol Drugs supplied by Medico Pharma.",
+      "description": "Prescription tablet formulations in this category, for licensed institutional and distributor accounts, with documentation prepared per destination market.",
       "products": [
         {
           "id": "2853269033791",
@@ -2705,246 +2714,53 @@
       ]
     },
     {
-      "id": "pain-relief-gel",
-      "name": "Pain Relief Gel",
-      "slug": "pain-relief-gel",
-      "internalUrl": "/products/pain-relief-gel",
-      "image": "/images/categories/pain-relief-gel.webp",
-      "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381491606/ZO/TQ/LN/15001533/product-jpeg-500x500.jpg",
-      "productCount": 1,
-      "description": "Explore high-quality range of Pain Relief Gel supplied by Medico Pharma.",
-      "products": [
-        {
-          "id": "2853329260955",
-          "name": "30g Volini Pain Relief Gel",
-          "slug": "30g-volini-pain-relief-gel",
-          "category": "Pain Relief Gel",
-          "categorySlug": "pain-relief-gel",
-          "price": "₹ 135/Tube",
-          "currency": "INR",
-          "image": "/images/products/pain-relief-gel/30g-volini-pain-relief-gel.jpg",
-          "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381491606/ZO/TQ/LN/15001533/product-jpeg-500x500.jpg",
-          "internalUrl": "/products/pain-relief-gel/30g-volini-pain-relief-gel",
-          "productUrl": "https://www.indiamart.com/medicospharma/pain-relief-gel.html#2853329260955"
-        }
-      ]
-    },
-    {
-      "id": "other-products",
-      "name": "Other Products",
-      "slug": "other-products",
-      "internalUrl": "/products/other-products",
-      "image": "/images/categories/other-products.webp",
-      "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2026/4/600123494/WV/AD/SY/15001533/acetasmart-250mg-tablets-500x500.jpg",
-      "productCount": 14,
-      "description": "Explore high-quality range of Other Products supplied by Medico Pharma.",
-      "products": [
-        {
-          "id": "2859108413230",
-          "name": "Acetasmart 250mg Tablets",
-          "slug": "acetasmart-250mg-tablets",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "₹ 85/Strip",
-          "currency": "INR",
-          "image": "/images/products/other-products/acetasmart-250mg-tablets.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2026/4/600123494/WV/AD/SY/15001533/acetasmart-250mg-tablets-500x500.jpg",
-          "internalUrl": "/products/other-products/acetasmart-250mg-tablets",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413230"
-        },
-        {
-          "id": "2859108413231",
-          "name": "Azee 250mg Tablets",
-          "slug": "azee-250mg-tablets",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/antibiotic-medicines/250-mg-azee-azithromycin-tablets.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431323/OY/MT/DO/15001533/img-20240121-180938-500x500.jpeg",
-          "internalUrl": "/products/other-products/azee-250mg-tablets",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413231"
-        },
-        {
-          "id": "2859108413232",
-          "name": "Celeheal 200mg Capsules",
-          "slug": "celeheal-200mg-capsules",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/celeheal-200mg-capsules-rep.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/1/379462558/UR/QI/VL/15001533/img-20240121-180533-500x500.jpg",
-          "internalUrl": "/products/other-products/celeheal-200mg-capsules",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413232"
-        },
-        {
-          "id": "2859108413233",
-          "name": "Arreno Capsules",
-          "slug": "arreno-capsules",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/arreno-capsules-rep.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501393489/DI/IG/GD/15001533/img-20240120-195558-500x500.jpeg",
-          "internalUrl": "/products/other-products/arreno-capsules",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413233"
-        },
-        {
-          "id": "2859108413234",
-          "name": "Anti Anxiety Medicine",
-          "slug": "anti-anxiety-medicine",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/anti-anxiety-medicine.jpg",
-          "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381458996/YE/HR/NI/15001533/product-jpeg-500x500.jpg",
-          "internalUrl": "/products/other-products/anti-anxiety-medicine",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413234"
-        },
-        {
-          "id": "2859108413236",
-          "name": "Antiparasitic Drug",
-          "slug": "antiparasitic-drug",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/antiparasitic-drug.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454431251/WB/OG/VD/15001533/product-jpeg-500x500.png",
-          "internalUrl": "/products/other-products/antiparasitic-drug",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413236"
-        },
-        {
-          "id": "2859108413238",
-          "name": "Atomoxet 40mg Tablets",
-          "slug": "atomoxet-40mg-tablets",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/atomoxet-40mg-tablets.jpg",
-          "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381458996/YE/HR/NI/15001533/product-jpeg-500x500.jpg",
-          "internalUrl": "/products/other-products/atomoxet-40mg-tablets",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413238"
-        },
-        {
-          "id": "2859108413239",
-          "name": "Cbenzprime ER 15mg Capsules",
-          "slug": "cbenzprime-er-15mg-capsules",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/cbenzprime-er-15mg-capsules.jpg",
-          "remoteImage": "https://5.imimg.com/data5/ANDROID/Default/2024/1/381458996/YE/HR/NI/15001533/product-jpeg-500x500.jpg",
-          "internalUrl": "/products/other-products/cbenzprime-er-15mg-capsules",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413239"
-        },
-        {
-          "id": "2859108413240",
-          "name": "Cephadex 250mg Capsules",
-          "slug": "cephadex-250mg-capsules",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/cephadex-250mg-capsules.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/1/379461309/QW/HA/BT/15001533/img-20240121-175402-500x500.jpg",
-          "internalUrl": "/products/other-products/cephadex-250mg-capsules",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413240"
-        },
-        {
-          "id": "2859108413241",
-          "name": "Amloheal 5mg Tablets",
-          "slug": "amloheal-5mg-tablets",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/amloheal-5mg-tablets.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454467879/HP/EB/AO/15001533/product-jpeg-500x500.jpeg",
-          "internalUrl": "/products/other-products/amloheal-5mg-tablets",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413241"
-        },
-        {
-          "id": "2859108413242",
-          "name": "Amoxicillin Trihydrate 500mg Capsules",
-          "slug": "amoxicillin-trihydrate-500mg-capsules",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/antibiotic-medicines/500mg-amoxicillin-trihydrate-capsules-ip.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2025/4/501134646/RM/SB/AT/15001533/img-20240121-163701-500x500.jpeg",
-          "internalUrl": "/products/other-products/amoxicillin-trihydrate-500mg-capsules",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413242"
-        },
-        {
-          "id": "2859108413243",
-          "name": "Other Products Formulation",
-          "slug": "other-products-formulation",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/other-products-formulation.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2026/4/600123494/WV/AD/SY/15001533/acetasmart-250mg-tablets-500x500.jpg",
-          "internalUrl": "/products/other-products/other-products-formulation",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413243"
-        },
-        {
-          "id": "2859108413244",
-          "name": "Pharmaceutical Specialty Item",
-          "slug": "pharmaceutical-specialty-item",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "Price on Request",
-          "currency": "INR",
-          "image": "/images/products/other-products/pharmaceutical-specialty-item.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2026/4/600123494/WV/AD/SY/15001533/acetasmart-250mg-tablets-500x500.jpg",
-          "internalUrl": "/products/other-products/pharmaceutical-specialty-item",
-          "productUrl": "https://www.indiamart.com/medicospharma/other-products.html#2859108413244"
-        },
-        {
-          "id": "2852106732088",
-          "name": "Eca 3g Digital Grounding System",
-          "slug": "eca-3g-digital-grounding-system",
-          "category": "Other Products",
-          "categorySlug": "other-products",
-          "price": "₹ 12,000/Piece",
-          "currency": "INR",
-          "image": "/images/products/variable-auto-transformer/eca-3g-digital-grounding-system.jpg",
-          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454467700/DE/XG/IJ/15001533/product-jpeg-500x500.jpeg",
-          "internalUrl": "/products/other-products/eca-3g-digital-grounding-system",
-          "productUrl": "https://www.indiamart.com/medicospharma/variable-auto-transformer.html#2852106732088"
-        }
-      ]
-    },
-    {
-      "id": "protein-powders",
-      "name": "Protein Powders",
-      "slug": "protein-powders",
-      "internalUrl": "/products/protein-powders",
+      "id": "nutraceuticals",
+      "name": "Nutraceuticals",
+      "slug": "nutraceuticals",
+      "internalUrl": "/products/nutraceuticals",
       "image": "/images/categories/protein-powder.webp",
       "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338241085/SG/FM/FM/15001533/adenosine-monophosphate-injection-500x500.jpeg",
-      "productCount": 1,
-      "description": "Explore high-quality range of Protein Powders supplied by Medico Pharma.",
+      "productCount": 3,
+      "description": "Protein powders, herbal capsules and supplement formulations blended and packed for private-label and OEM partners, with export documentation available.",
       "products": [
         {
           "id": "2852143784948",
           "name": "Protimed Protein Powder",
           "slug": "protimed-protein-powder",
-          "category": "Protein Powders",
-          "categorySlug": "protein-powders",
+          "category": "Nutraceuticals",
+          "categorySlug": "nutraceuticals",
           "price": "₹ 145/Jar",
           "currency": "INR",
           "image": "/images/products/protein-powders/protimed-protein-powder.jpg",
           "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2023/8/338241085/SG/FM/FM/15001533/adenosine-monophosphate-injection-500x500.jpeg",
-          "internalUrl": "/products/protein-powders/protimed-protein-powder",
+          "internalUrl": "/products/nutraceuticals/protimed-protein-powder",
           "productUrl": "https://www.indiamart.com/medicospharma/protein-powders.html#2852143784948"
+        },
+        {
+          "id": "2853288042155",
+          "name": "Centrum For Men",
+          "slug": "centrum-for-men",
+          "category": "Nutraceuticals",
+          "categorySlug": "nutraceuticals",
+          "price": "₹ 450/Bottle",
+          "currency": "INR",
+          "image": "/images/products/herbal-capsul/centrum-for-men.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/1/379459225/UK/XW/BQ/15001533/img-20240121-174528-500x500.jpg",
+          "internalUrl": "/products/nutraceuticals/centrum-for-men",
+          "productUrl": "https://www.indiamart.com/medicospharma/herbal-capsul.html#2853288042155"
+        },
+        {
+          "id": "2853355458333",
+          "name": "Ashwagandha Extract Capsule",
+          "slug": "ashwagandha-extract-capsule",
+          "category": "Nutraceuticals",
+          "categorySlug": "nutraceuticals",
+          "price": "₹ 200/Bottle",
+          "currency": "INR",
+          "image": "/images/products/herbal-capsul/ashwagandha-extract-capsule.jpg",
+          "remoteImage": "https://5.imimg.com/data5/SELLER/Default/2024/9/454466101/ON/QY/AI/15001533/img-20240120-202233-500x500.jpeg",
+          "internalUrl": "/products/nutraceuticals/ashwagandha-extract-capsule",
+          "productUrl": "https://www.indiamart.com/medicospharma/herbal-capsul.html#2853355458333"
         }
       ]
     }

@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             window.gtag('js', new Date());
           `}
         </Script>
-        <Script
+        <Script 
           id="google-tag-manager"
           src="https://www.googletagmanager.com/gtm.js?id=GTM-NDJ2L8NK"
           strategy="afterInteractive"

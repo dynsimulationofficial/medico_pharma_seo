@@ -120,15 +120,80 @@ const nextConfig: NextConfig = {
         destination: "/terms-and-conditions",
         permanent: true,
       },
+      // --- Categories merged away, Dec 2026 ------------------------------
+      // Each source below was a live category whose products were moved into
+      // the destination. The slug is gone from both src/data/categories.json
+      // and src/data/products.json, so without these rules it would 404.
+      {
+        source: "/products/analgesic-and-anti-inflammatory-drugs",
+        destination: "/products/pain-relief-medicines",
+        permanent: true,
+      },
+      {
+        source: "/products/pain-relief-gel",
+        destination: "/products/pain-relief-medicines",
+        permanent: true,
+      },
+      {
+        source: "/products/anti-acne-medicines",
+        destination: "/products/skin-care-products",
+        permanent: true,
+      },
+      {
+        source: "/products/foam-face-wash",
+        destination: "/products/skin-care-products",
+        permanent: true,
+      },
+      {
+        source: "/products/anti-fungal-medicine",
+        destination: "/products/skin-care-products",
+        permanent: true,
+      },
+      {
+        source: "/products/anti-psychotic-medicines",
+        destination: "/products/anti-depressants-medicines",
+        permanent: true,
+      },
+      {
+        source: "/products/steroids-tablets",
+        destination: "/products/steroids-injections",
+        permanent: true,
+      },
+      {
+        source: "/products/testosterone-gel",
+        destination: "/products/steroids-injections",
+        permanent: true,
+      },
+      {
+        source: "/products/minoxidil-topical-solution",
+        destination: "/products/hair-loss-medicine",
+        permanent: true,
+      },
+      {
+        source: "/products/protein-powders",
+        destination: "/products/nutraceuticals",
+        permanent: true,
+      },
+      {
+        source: "/products/herbal-capsules",
+        destination: "/products/nutraceuticals",
+        permanent: true,
+      },
+      {
+        source: "/products/other-products",
+        destination: "/products",
+        permanent: true,
+      },
+
       // Category pages that were renamed or merged — old links keep working
       {
         source: "/products/herbal-capsul",
-        destination: "/products/herbal-capsules",
+        destination: "/products/nutraceuticals",
         permanent: true,
       },
       {
         source: "/products/protein-powder",
-        destination: "/products/protein-powders",
+        destination: "/products/nutraceuticals",
         permanent: true,
       },
       {
@@ -142,8 +207,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // other-products was dissolved; its one entry here, the Eca digital
+        // grounding system, was not a pharmaceutical product and was deleted.
+        // The products index is the only honest destination left.
         source: "/products/variable-auto-transformer",
-        destination: "/products/other-products",
+        destination: "/products",
         permanent: true,
       },
 
@@ -153,25 +221,22 @@ const nextConfig: NextConfig = {
       // src/data/categories.json and each destination verified present.
       {
         source: "/products/herbal-products",
-        destination: "/products/herbal-capsules",
+        destination: "/products/nutraceuticals",
         permanent: true,
       },
       {
         source: "/products/sports-nutrition",
-        destination: "/products/protein-powders",
+        destination: "/products/nutraceuticals",
         permanent: true,
       },
-      // NOTE: the two below have no direct replacement. protein-powders is
-      // the closest live nutrition category. Change these destinations if a
-      // better-matching category is added later.
-      {
-        source: "/products/nutraceuticals",
-        destination: "/products/protein-powders",
-        permanent: true,
-      },
+      // The /products/nutraceuticals rule that used to sit here HAS BEEN
+      // DELETED ON PURPOSE. Nutraceuticals is now a real category holding the
+      // former protein-powders and herbal-capsules products. redirects() runs
+      // before filesystem routing, so leaving that rule in place would make
+      // the new page permanently unreachable. Never reinstate it.
       {
         source: "/products/vitamins-minerals",
-        destination: "/products/protein-powders",
+        destination: "/products/nutraceuticals",
         permanent: true,
       },
 

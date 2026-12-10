@@ -79,28 +79,17 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
     },
   ];
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
-  const faqSchemaJson = JSON.stringify(faqSchema).replace(/</g, "\\u003c");
+  // FAQPage JSON-LD deliberately removed.
+  // Google deprecated the FAQ rich result: it stopped appearing in Search on
+  // 7 May 2026 and the documentation, Search Console report and Rich Results
+  // Test support were withdrawn in June 2026. There is no rich result left to
+  // earn. Meanwhile all 36 category pages built this block from category.name,
+  // so they emitted byte-identical structured data -- a duplication signal on
+  // pages already struggling to get crawled, for no upside. Do not reinstate.
+  // The visible FAQ below stays until the per-category body copy replaces it.
 
   return (
     <main className="dynamic-category-page dynamic-category-split-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: faqSchemaJson }}
-      />
-
       <section className="dynamic-category-split-shell">
         <div className="dynamic-category-split-grid">
           <aside className="dynamic-category-split-hero">
@@ -115,10 +104,7 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
             />
 
             <div className="dynamic-category-split-hero-inner">
-              <h1>
-                {category.name}
-                <em>B2B product information.</em>
-              </h1>
+              <h1>{category.name}</h1>
 
               <p>
                 {category.description ||
