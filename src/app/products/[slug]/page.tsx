@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, getCategoryBySlug } from "@/data/products";
 import CategoryProductList from "@/components/CategoryProductList";
+import { categoryBodies } from "@/data/categoryBodies";
 
 interface PageProps {
   params: Promise<{
@@ -111,31 +112,14 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
                   `Explore ${category.name} information for qualified business, institutional and export enquiries.`}
               </p>
 
-              {/* Contextual links into the service cluster. These sit in body
-                  copy rather than navigation on purpose: Google discounts
-                  repeated site-wide nav when judging what a page is about, and
-                  before this the service pages were linked only from the
-                  header, the footer and one homepage section. */}
-              <p>
-                {category.name} can be supplied under{" "}
-                <Link href="/services/third-party-manufacturing">
-                  third-party manufacturing
-                </Link>{" "}
-                and{" "}
-                <Link href="/services/contract-manufacturing">
-                  contract manufacturing
-                </Link>{" "}
-                arrangements, with{" "}
-                <Link href="/services/oem-private-label">
-                  private label and OEM packaging
-                </Link>{" "}
-                under your own brand. Overseas orders are handled through our{" "}
-                <Link href="/services/export-services">
-                  pharmaceutical export services
-                </Link>
-                , including the certificates a destination regulator asks for
-                before a consignment clears.
-              </p>
+              {/* Per-category body copy, from src/data/categoryBodies.ts.
+                  This replaced a single shared paragraph that was identical on
+                  every category page apart from the category name. Each body is
+                  reviewed and approved copy -- see the header of that file for
+                  the constraints it is written under before editing any of it. */}
+              {(categoryBodies[category.slug] ?? []).map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
 
               <div className="dynamic-category-compliance-note" role="note">
                 <strong className="dynamic-category-compliance-notice-title">
