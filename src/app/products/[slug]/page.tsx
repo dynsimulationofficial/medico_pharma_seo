@@ -104,7 +104,11 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
   // Keep it that way -- if a block no longer fits, the page gets longer.
 
   return (
-    <main className="category-page">
+    // data-hero picks the hero treatment. Three are defined in globals.css:
+    // "aurora" (drifting gradient mesh), "sweep" (layered planes with a
+    // light sweep) and "depth" (stacked translucent panes, parallax).
+    // Change the one word to switch; the other two cost nothing until used.
+    <main className="category-page" data-hero="sweep">
       {/* 1. Hero band. A header, not a column: name, the one-line description
              and the three status chips, then the page moves on. */}
       <section className="category-hero">

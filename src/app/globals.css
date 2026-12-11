@@ -23799,17 +23799,21 @@ button.dynamic-product-premium-enquire {
 @media (prefers-reduced-motion: no-preference) {
   /* Hero and band: a wash that takes over a minute to cross and back,
      and a dot field drifting one tile every 40s. */
+  /* Retuned to be seen. The first pass ran the wash at 36s over 11% of its
+     own width and the dots at one 26px tile per 40s -- 0.65px a second. Both
+     were below the threshold where a person can tell anything is moving, so
+     the page read as static. These are the visible versions. */
   .category-hero-glow {
-    animation: category-wash 36s var(--ease-soft) infinite alternate;
+    animation: category-wash 13s var(--ease-soft) infinite alternate;
   }
 
   .category-notice::before {
-    animation: category-wash 44s var(--ease-soft) -12s infinite alternate;
+    animation: category-wash 17s var(--ease-soft) -6s infinite alternate;
   }
 
   .category-hero-dots,
   .category-notice-dots {
-    animation: category-drift 40s linear infinite;
+    animation: category-drift 13s linear infinite;
   }
 
   /* Chips stagger in once, on load. Their resting state is visible;
@@ -23834,16 +23838,16 @@ button.dynamic-product-premium-enquire {
   /* Product cards. */
   .category-product-card:hover,
   .category-product-card:focus-within {
-    transform: translateY(-4px);
+    transform: translateY(-9px);
   }
 
   .category-product-media img {
-    transition: transform .5s var(--ease-out);
+    transition: transform .55s var(--ease-out);
   }
 
   .category-product-card:hover .category-product-media img,
   .category-product-card:focus-within .category-product-media img {
-    transform: scale(1.03);
+    transform: scale(1.09);
   }
 
   .category-product-enquire span {
@@ -23852,7 +23856,7 @@ button.dynamic-product-premium-enquire {
 
   .category-product-enquire:hover span,
   .category-product-enquire:focus-visible span {
-    transform: translateX(4px);
+    transform: translateX(7px);
   }
 
   /* WhatsApp float: one slow ring, on category pages only. The float
@@ -23874,16 +23878,16 @@ button.dynamic-product-premium-enquire {
     .category-product-card {
       animation: category-card-in linear both;
       animation-timeline: view();
-      animation-range: entry 2% cover 14%;
+      animation-range: entry 0% cover 26%;
     }
 
     /* A little variation across the row so they do not land as a block. */
     .category-product-card:nth-child(3n + 2) {
-      animation-range: entry 2% cover 17%;
+      animation-range: entry 0% cover 32%;
     }
 
     .category-product-card:nth-child(3n) {
-      animation-range: entry 2% cover 20%;
+      animation-range: entry 0% cover 38%;
     }
 
     /* The note's own box drives both its rule and its index, so a 1px
@@ -23895,20 +23899,20 @@ button.dynamic-product-premium-enquire {
     .category-note::before {
       animation: category-rule-draw linear both;
       animation-timeline: --category-note;
-      animation-range: entry 0% entry 58%;
+      animation-range: entry 0% entry 42%;
     }
 
     .category-note-index {
       animation: category-index-in linear both;
       animation-timeline: --category-note;
-      animation-range: entry 6% entry 68%;
+      animation-range: entry 4% entry 48%;
     }
   }
 }
 
 @keyframes category-wash {
-  from { transform: translate3d(-6%, -3%, 0) scale(1); }
-  to   { transform: translate3d(5%, 4%, 0) scale(1.14); }
+  from { transform: translate3d(-24%, -10%, 0) scale(.92); }
+  to   { transform: translate3d(22%, 12%, 0) scale(1.34); }
 }
 
 /* One tile of --blister is 26px, so the loop is seamless. */
@@ -23918,7 +23922,7 @@ button.dynamic-product-premium-enquire {
 }
 
 @keyframes category-card-in {
-  from { translate: 0 22px; scale: .986; }
+  from { translate: 0 54px; scale: .94; }
   to   { translate: 0 0; scale: 1; }
 }
 
@@ -23936,4 +23940,264 @@ button.dynamic-product-premium-enquire {
   0%   { opacity: .55; transform: scale(1); }
   65%  { opacity: 0;   transform: scale(1.5); }
   100% { opacity: 0;   transform: scale(1.5); }
+}
+
+
+/* ============================================================
+   CATEGORY HERO — THREE DIRECTIONS
+   ------------------------------------------------------------
+   Pick one with data-hero on main.category-page in
+   src/app/products/[slug]/page.tsx. All three keep the drifting
+   dot field and the hatched texture; they differ in how the band
+   gets its depth and its movement.
+
+     aurora  a mesh of soft colour blobs drifting across each
+             other. Depth from colour, movement everywhere at
+             once, no single thing to track.
+     sweep   two tonal planes with a soft fold, and a specular
+             band that crosses the band every 9s. The most
+             obviously moving of the three.
+     depth   stacked translucent panes at different angles with a
+             lit centre, the near pane drifting faster than the
+             far one. Physical rather than atmospheric.
+
+   Delete the two you don't keep. Everything stays transform and
+   opacity only, inside the reduced-motion guard, and none of it
+   touches the H1 or any text.
+   ============================================================ */
+
+/* ---------- A. aurora ---------- */
+
+.category-page[data-hero="aurora"] .category-hero {
+  background:
+    radial-gradient(900px 520px at 78% -18%, rgba(128, 207, 23, .28), transparent 60%),
+    radial-gradient(700px 440px at 8% 120%, rgba(26, 122, 54, .5), transparent 66%),
+    linear-gradient(104deg, #05381a 0%, #075b22 50%, #0a6b1f 100%);
+}
+
+.category-page[data-hero="aurora"] .category-hero-glow {
+  top: -60%;
+  right: -28%;
+  width: 92%;
+  height: 220%;
+  background:
+    radial-gradient(closest-side, rgba(200, 238, 75, .26), rgba(200, 238, 75, 0) 70%),
+    radial-gradient(closest-side at 30% 74%, rgba(86, 203, 124, .2), rgba(86, 203, 124, 0) 68%);
+}
+
+.category-page[data-hero="aurora"] .category-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -24% -14%;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 62% at 22% 34%, rgba(23, 139, 23, .52), transparent 70%),
+    radial-gradient(38% 56% at 70% 78%, rgba(200, 238, 75, .16), transparent 72%);
+}
+
+/* ---------- B. sweep ---------- */
+
+.category-page[data-hero="sweep"] .category-hero {
+  background:
+    linear-gradient(167deg, rgba(255, 255, 255, .055) 0 36%, rgba(255, 255, 255, 0) 37.5%),
+    linear-gradient(167deg, rgba(0, 0, 0, 0) 0 62%, rgba(0, 0, 0, .13) 63.5% 100%),
+    linear-gradient(104deg, #05381a 0%, #06501f 46%, #0a6b1f 100%);
+}
+
+.category-page[data-hero="sweep"] .category-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(70% 120% at 26% 46%, rgba(200, 238, 75, .13), transparent 68%);
+}
+
+/* The sweep itself: a soft specular band, skewed, crossing the whole width.
+   It sits after the dot layer in paint order so it passes over the dots. */
+.category-page[data-hero="sweep"] .category-hero-glow {
+  top: -45%;
+  right: auto;
+  left: 0;
+  width: 26%;
+  height: 190%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(214, 245, 140, .16) 38%,
+    rgba(255, 255, 255, .3) 52%,
+    rgba(214, 245, 140, .14) 66%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-140%, 0, 0) skewX(-13deg);
+}
+
+/* ---------- C. depth ---------- */
+
+.category-page[data-hero="depth"] .category-hero {
+  background: linear-gradient(104deg, #04301a 0%, #06501f 54%, #0a6b1f 100%);
+  box-shadow: inset 0 0 180px 40px rgba(2, 30, 13, .45);
+}
+
+.category-page[data-hero="depth"] .category-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -34% -22%;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, .055) 0 24%, transparent 24.6%),
+    linear-gradient(118deg, transparent 0 50%, rgba(0, 0, 0, .16) 50.6% 72%, transparent 72.6%),
+    radial-gradient(58% 86% at 48% 40%, rgba(200, 238, 75, .13), transparent 70%);
+}
+
+.category-page[data-hero="depth"] .category-hero-glow {
+  top: -50%;
+  right: -22%;
+  width: 78%;
+  height: 200%;
+  background: radial-gradient(closest-side, rgba(200, 238, 75, .22), rgba(200, 238, 75, 0) 72%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .category-page[data-hero="aurora"] .category-hero::before {
+    animation: category-mesh 17s var(--ease-soft) infinite alternate;
+  }
+
+  .category-page[data-hero="sweep"] .category-hero-glow {
+    animation: category-sweep 9s var(--ease-soft) infinite;
+  }
+
+  .category-page[data-hero="depth"] .category-hero::before {
+    animation: category-parallax 12s var(--ease-soft) infinite alternate;
+  }
+}
+
+@keyframes category-mesh {
+  from { transform: translate3d(9%, 7%, 0) scale(1.06); }
+  to   { transform: translate3d(-11%, -8%, 0) scale(1.32); }
+}
+
+@keyframes category-sweep {
+  0%   { transform: translate3d(-140%, 0, 0) skewX(-13deg); opacity: 0; }
+  10%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: translate3d(520%, 0, 0) skewX(-13deg); opacity: 0; }
+}
+
+@keyframes category-parallax {
+  from { transform: translate3d(-7%, -2%, 0); }
+  to   { transform: translate3d(8%, 2%, 0); }
+}
+
+/* ============================================================
+   PRODUCT CARDS — EDGE, SHADOW, HOVER
+   ============================================================ */
+
+.category-product-card {
+  box-shadow:
+    0 1px 2px rgba(6, 69, 31, .05),
+    0 16px 34px -24px rgba(6, 69, 31, .38);
+}
+
+/* A hairline of light along the top edge, so the card reads as a raised
+   surface rather than a flat rectangle with a border drawn on it. */
+.category-product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .85),
+    inset 0 0 0 1px rgba(255, 255, 255, .35);
+}
+
+.category-product-card:hover,
+.category-product-card:focus-within {
+  border-color: rgba(70, 173, 18, .55);
+  box-shadow:
+    0 2px 4px rgba(6, 69, 31, .06),
+    0 34px 64px -30px rgba(6, 69, 31, .58),
+    0 0 0 1px rgba(70, 173, 18, .16);
+}
+
+.category-product-media {
+  box-shadow: inset 0 -24px 40px -28px rgba(6, 69, 31, .4);
+  transition: background var(--t-base) var(--ease-soft);
+}
+
+.category-product-card:hover .category-product-media,
+.category-product-card:focus-within .category-product-media {
+  background:
+    radial-gradient(180px 130px at 52% 50%, rgba(200, 238, 75, .34), transparent 72%),
+    linear-gradient(145deg, #f6fbef 0%, #e7f4d8 100%);
+}
+
+.category-product-index {
+  transition:
+    background-color var(--t-base) var(--ease-soft),
+    border-color var(--t-base) var(--ease-soft),
+    color var(--t-base) var(--ease-soft);
+}
+
+.category-product-card:hover .category-product-index {
+  border-color: rgba(70, 173, 18, .4);
+  color: var(--brand-700);
+}
+
+.category-product-enquire {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg, #063d1c 0%, var(--brand-700) 62%, #1a9622 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 18px 32px -22px rgba(6, 69, 31, .8);
+}
+
+.category-product-enquire > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sheen. Parked off-canvas and only moved on hover, so it costs nothing at
+   rest and never runs on its own. */
+.category-product-enquire::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -40% -60%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(255, 255, 255, .22) 50%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  transform: translate3d(-70%, 0, 0);
+}
+
+.category-product-enquire:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    var(--sh-brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .category-product-card {
+    transition:
+      border-color .32s var(--ease-soft),
+      box-shadow .32s var(--ease-soft),
+      transform .42s var(--ease-out);
+  }
+
+  .category-product-enquire::after {
+    transition: transform .72s var(--ease-out);
+  }
+
+  .category-product-enquire:hover::after,
+  .category-product-enquire:focus-visible::after {
+    transform: translate3d(70%, 0, 0);
+  }
 }
