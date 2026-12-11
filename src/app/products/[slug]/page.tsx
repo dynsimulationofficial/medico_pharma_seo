@@ -59,6 +59,10 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
   }
 
   const productsList = category.products || [];
+  const body = categoryBodies[category.slug];
+  const description =
+    category.description ||
+    `Explore ${category.name} information for qualified business, institutional and export enquiries.`;
 
   const faqs = [
     {
@@ -87,122 +91,144 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
   // earn. Meanwhile all 36 category pages built this block from category.name,
   // so they emitted byte-identical structured data -- a duplication signal on
   // pages already struggling to get crawled, for no upside. Do not reinstate.
-  // The visible FAQ below stays until the per-category body copy replaces it.
+
+  // LAYOUT. This template used to be a split screen: a fixed-height sticky
+  // green column (height: calc(100svh - 78px), overflow-y: auto, scrollbar
+  // suppressed) carrying eight stacked blocks, beside a product pane that
+  // scrolled inside itself. A column asked to hold that much in one viewport
+  // height could only cope by hiding 225-371px of copy behind an invisible
+  // scroll region and letting flex-shrink crush the trust row to 2px on all
+  // 25 pages. It is now an ordinary vertical page: hero band, products,
+  // supply notes, regulatory band, FAQ. Nothing is in a fixed-height box,
+  // nothing is hidden behind a suppressed scrollbar, nothing shrinks to fit.
+  // Keep it that way -- if a block no longer fits, the page gets longer.
 
   return (
-    <main className="dynamic-category-page dynamic-category-split-page">
-      <section className="dynamic-category-split-shell">
-        <div className="dynamic-category-split-grid">
-          <aside className="dynamic-category-split-hero">
-            <div className="dynamic-category-hero-dots" aria-hidden="true" />
-            <div
-              className="dynamic-category-hero-glow dynamic-category-hero-glow-a"
-              aria-hidden="true"
-            />
-            <div
-              className="dynamic-category-hero-glow dynamic-category-hero-glow-b"
-              aria-hidden="true"
-            />
+    <main className="category-page">
+      {/* 1. Hero band. A header, not a column: name, the one-line description
+             and the three status chips, then the page moves on. */}
+      <section className="category-hero">
+        <span className="category-hero-dots" aria-hidden="true" />
+        <span className="category-hero-glow" aria-hidden="true" />
 
-            <div className="dynamic-category-split-hero-inner">
-              <h1>{category.name}</h1>
+        <div className="container category-hero-inner">
+          <h1>{category.name}</h1>
 
-              <p>
-                {category.description ||
-                  `Explore ${category.name} information for qualified business, institutional and export enquiries.`}
-              </p>
+          <p className="category-hero-lede">{description}</p>
 
-              {/* Per-category body copy, from src/data/categoryBodies.ts.
-                  This replaced a single shared paragraph that was identical on
-                  every category page apart from the category name. Each body is
-                  reviewed and approved copy -- see the header of that file for
-                  the constraints it is written under before editing any of it. */}
-              {(categoryBodies[category.slug] ?? []).map((paragraph) => (
-                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-              ))}
-
-              <div className="dynamic-category-compliance-note" role="note">
-                <strong className="dynamic-category-compliance-notice-title">
-                  Business & regulatory notice
-                </strong>
-                <p>
-                  Product listings are informational and do not constitute a
-                  consumer offer, prescription, medical advice or guaranteed
-                  availability. Regulated supply is subject to applicable licences,
-                  approvals, documentation and market requirements.
-                </p>
-              </div>
-
-              <div
-                className="dynamic-category-split-trust"
-                aria-label="Category benefits"
-              >
-                <div>
-                  <span className="dynamic-category-split-trust-icon">✓</span>
-                  <p>
-                    <strong>Quality Focused</strong>
-                    <small>Documented B2B supply</small>
-                  </p>
-                </div>
-                <div>
-                  <span className="dynamic-category-split-trust-icon">◎</span>
-                  <p>
-                    <strong>B2B Only</strong>
-                    <small>Commercial enquiries</small>
-                  </p>
-                </div>
-                <div>
-                  <span className="dynamic-category-split-trust-icon">↗</span>
-                  <p>
-                    <strong>Export Review</strong>
-                    <small>Market-specific checks</small>
-                  </p>
-                </div>
-              </div>
-
-              <div
-                className="dynamic-category-split-stats dynamic-category-split-stats-v9"
-                aria-label="Category service highlights"
-              >
-                <div>
-                  <i aria-hidden="true" />
-                  <strong>{String(productsList.length).padStart(2, "0")}</strong>
-                  <span>Listed items</span>
-                </div>
-                <div>
-                  <i aria-hidden="true" />
-                  <strong>B2B</strong>
-                  <span>Enquiry focus</span>
-                </div>
-                <div>
-                  <i aria-hidden="true" />
-                  <strong>REG</strong>
-                  <span>Subject to review</span>
-                </div>
-              </div>
-
-              <div className="dynamic-category-split-contact dynamic-category-split-contact-v9">
-                <div className="dynamic-category-split-contact-copy">
-                  <span>BUSINESS REQUIREMENT?</span>
-                  <strong>Contact our commercial team.</strong>
-                </div>
-
-                <div className="dynamic-category-split-contact-actions">
-                  <Link href="/contact" className="dynamic-category-enquiry-btn">
-                    Get in touch <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </aside>
-
-          <CategoryProductList
-            productsList={productsList}
-            categoryName={category.name}
-          />
+          <ul className="category-hero-chips">
+            <li>
+              <strong>{String(productsList.length).padStart(2, "0")}</strong>
+              <span>Listed items</span>
+            </li>
+            <li>
+              <strong>B2B</strong>
+              <span>Enquiry focus</span>
+            </li>
+            <li>
+              <strong>REG</strong>
+              <span>Subject to review</span>
+            </li>
+          </ul>
         </div>
       </section>
 
+      {/* 2. Product grid, full width. */}
+      <CategoryProductList
+        productsList={productsList}
+        categoryName={category.name}
+      />
+
+      {/* 3. Supply notes. Ordinary page flow, measure held to ~70ch.
+             No accordion, no toggle: nothing here is hidden from a crawler.
+             Headings and grouping come from src/data/categoryBodies.ts. */}
+      {body && body.notes.length > 0 && (
+        <section
+          className="category-notes"
+          aria-labelledby="category-notes-heading"
+        >
+          <div className="container category-notes-grid">
+            <div className="category-notes-intro">
+              <span className="eyebrow">Supply notes</span>
+              <h2 id="category-notes-heading">
+                {category.name} <em>in practice</em>
+              </h2>
+            </div>
+
+            <div className="category-notes-body">
+              {/* The opening paragraph of this category's copy, as a
+                  standfirst above the first note. It sits in the text column
+                  rather than beside the heading so it gets the same measure
+                  as everything under it. */}
+              {body.lead.map((paragraph) => (
+                <p className="category-notes-lede" key={paragraph.slice(0, 48)}>
+                  {paragraph}
+                </p>
+              ))}
+
+              {body.notes.map((note, index) => (
+                <article className="category-note" key={note.heading}>
+                  <span className="category-note-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{note.heading}</h3>
+                  {note.paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                  ))}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. Regulatory band. Carries the notice, the three assurance items and
+             the commercial contact -- all of which used to be stacked in the
+             bottom half of the old green column, where they were the first
+             things to be cut off. */}
+      <section className="category-notice" aria-labelledby="category-notice-heading">
+        <span className="category-notice-dots" aria-hidden="true" />
+
+        <div className="container category-notice-inner">
+          <div className="category-notice-main">
+            <span className="eyebrow light">Business &amp; regulatory notice</span>
+            <p id="category-notice-heading">
+              Product listings are informational and do not constitute a
+              consumer offer, prescription, medical advice or guaranteed
+              availability. Regulated supply is subject to applicable licences,
+              approvals, documentation and market requirements.
+            </p>
+
+            <ul className="category-notice-points">
+              <li>
+                <span aria-hidden="true">✓</span>
+                <strong>Quality Focused</strong>
+                <small>Documented B2B supply</small>
+              </li>
+              <li>
+                <span aria-hidden="true">◎</span>
+                <strong>B2B Only</strong>
+                <small>Commercial enquiries</small>
+              </li>
+              <li>
+                <span aria-hidden="true">↗</span>
+                <strong>Export Review</strong>
+                <small>Market-specific checks</small>
+              </li>
+            </ul>
+          </div>
+
+          <aside className="category-notice-cta">
+            <span>Business requirement?</span>
+            <strong>Contact our commercial team.</strong>
+            <Link href="/contact">
+              Get in touch <span aria-hidden="true">→</span>
+            </Link>
+          </aside>
+        </div>
+      </section>
+
+      {/* 5. FAQ, unchanged. */}
       <section
         className="section faq-section home-faq-section dynamic-category-faq"
         id="faq"

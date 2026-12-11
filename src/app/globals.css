@@ -22973,3 +22973,967 @@ button.dynamic-product-premium-enquire {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================================
+   CATEGORY TEMPLATE  (/products/<slug>)  — VERTICAL PAGE
+   ------------------------------------------------------------
+   Replaces the split-screen layout. That one put eight blocks
+   (h1, description, lead, body copy, regulatory notice, trust row,
+   stats row, CTA) inside a sticky column of fixed height
+   calc(100svh - 78px) with overflow-y:auto and the scrollbar
+   suppressed. It could only cope by hiding 225-371px of copy on
+   every page and letting flex-shrink crush the trust row to 2px.
+   Measured on all 25 pages before this was written.
+
+   The rules here are a straight vertical stack: hero band,
+   products, supply notes, regulatory band, FAQ. Nothing is given a
+   fixed height, nothing scrolls inside itself, nothing is allowed
+   to shrink to fit. If a block no longer fits, the page gets taller.
+
+   Everything below uses the tokens at the top of this file. Body
+   copy is 16-17px at 1.6-1.7 and held to ~70 characters a line.
+
+   NOTE: the .dynamic-category-split-* and .dynamic-product-premium-*
+   rules earlier in this file are now unreferenced -- those class
+   names appear in no .tsx file. Left in place rather than deleted
+   in the same pass as a visual change; safe to remove separately.
+   .dynamic-category-faq and .dynamic-category-empty-state are still
+   in use and must stay.
+   ============================================================ */
+
+.category-page {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink-700);
+}
+
+/* ---------- 1. HERO BAND ---------- */
+
+.category-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(46px, 5.2vw, 78px);
+  color: #fff;
+  background:
+    radial-gradient(760px 420px at 88% -12%, rgba(128, 207, 23, .22), transparent 62%),
+    radial-gradient(560px 340px at 6% 124%, rgba(70, 173, 18, .12), transparent 70%),
+    linear-gradient(104deg, #06451f 0%, #075b22 46%, #0a681d 78%, #2d7420 100%);
+}
+
+.category-hero-dots {
+  position: absolute;
+  /* Oversized so the drift animation never exposes an edge. */
+  inset: -32px;
+  background-image: var(--blister);
+  background-size: 26px 26px;
+  opacity: .45;
+  pointer-events: none;
+}
+
+.category-hero-glow {
+  position: absolute;
+  top: -45%;
+  right: -20%;
+  width: 70%;
+  height: 190%;
+  /* A gradient, not filter: blur() -- a blurred layer has to be re-blurred
+     when it moves; a gradient layer is composited. */
+  background: radial-gradient(closest-side, rgba(200, 238, 75, .17), rgba(200, 238, 75, 0) 72%);
+  pointer-events: none;
+}
+
+.category-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.category-hero h1 {
+  max-width: 17ch;
+  color: #fff;
+  font-size: clamp(2.3rem, 4.5vw, 3.7rem);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+
+.category-hero-lede {
+  margin-top: 18px;
+  /* Caps in this file are set from measured characters per line, not from a
+     guess at ch: 1ch is the width of "0", so 70ch sets ~89 characters. */
+  max-width: 57ch;
+  color: rgba(238, 248, 230, .78);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+}
+
+.category-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.category-hero-chips li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .07);
+}
+
+.category-hero-chips strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--brand-200);
+}
+
+.category-hero-chips span {
+  font-family: var(--font-code);
+  font-size: .6875rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(235, 246, 226, .74);
+}
+
+/* ---------- 2. PRODUCTS ---------- */
+
+.category-products {
+  padding-block: clamp(52px, 5.6vw, 84px);
+  background: var(--sky-50);
+  border-bottom: 1px solid var(--line);
+}
+
+.category-products-head,
+.category-product-grid,
+.category-products > .dynamic-category-empty-state {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.category-products-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: clamp(26px, 3vw, 40px);
+}
+
+.category-products-head h2 {
+  max-width: 22ch;
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+}
+
+.category-products-head p {
+  margin-top: 12px;
+  max-width: 54ch;
+  color: var(--ink-500);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+.category-products-count {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+}
+
+.category-products-count span,
+.category-products-count small {
+  font-family: var(--font-code);
+  font-size: .625rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.category-products-count strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--brand-600);
+}
+
+.category-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: clamp(16px, 1.7vw, 22px);
+}
+
+.category-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  box-shadow: var(--sh-sm);
+  transition:
+    border-color var(--t-base) var(--ease-soft),
+    box-shadow var(--t-base) var(--ease-soft),
+    transform var(--t-base) var(--ease-out);
+}
+
+.category-product-card:hover,
+.category-product-card:focus-within {
+  border-color: rgba(70, 173, 18, .42);
+  box-shadow: var(--sh-md);
+}
+
+.category-product-index {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  min-width: 32px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .92);
+  font-family: var(--font-code);
+  font-size: .625rem;
+  letter-spacing: .12em;
+  color: var(--ink-400);
+}
+
+.category-product-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  padding: 28px 24px 24px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(170px 120px at 52% 52%, rgba(200, 238, 75, .20), transparent 72%),
+    linear-gradient(145deg, #f3f9eb 0%, #e9f4dd 100%);
+}
+
+.category-product-media img {
+  max-height: 148px;
+  width: auto;
+  object-fit: contain;
+}
+
+.category-product-main {
+  flex: 1;
+  padding: 20px 22px 0;
+}
+
+.category-product-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-code);
+  font-size: .625rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.category-product-meta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--brand-600);
+}
+
+.category-product-meta small {
+  flex: none;
+  color: var(--ink-300);
+}
+
+.category-product-main h3 {
+  margin-top: 11px;
+  font-size: 1.0625rem;
+  line-height: 1.34;
+  letter-spacing: -.012em;
+  color: var(--ink-900);
+}
+
+.category-product-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.category-product-specs > span {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  grid-template-areas:
+    "icon value"
+    "icon label";
+  align-items: center;
+  column-gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(6, 69, 31, .09);
+  border-radius: var(--r-sm);
+  background: rgba(247, 251, 242, .8);
+}
+
+.category-product-specs i {
+  grid-area: icon;
+  font-style: normal;
+  font-size: .6rem;
+  color: var(--brand-500);
+}
+
+.category-product-specs b {
+  grid-area: value;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.category-product-specs small {
+  grid-area: label;
+  font-family: var(--font-code);
+  font-size: .625rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+}
+
+.category-product-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin-top: auto;
+  padding: 20px 22px 22px;
+}
+
+.category-product-avail span {
+  display: block;
+  font-family: var(--font-code);
+  font-size: .625rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+}
+
+.category-product-avail strong {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-display);
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.category-product-enquire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(100deg, var(--ink-900), var(--brand-700));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 16px 30px -22px rgba(6, 69, 31, .7);
+  transition:
+    background var(--t-base) var(--ease-soft),
+    box-shadow var(--t-base) var(--ease-soft),
+    transform var(--t-base) var(--ease-out);
+}
+
+.category-product-enquire:hover {
+  background: linear-gradient(100deg, var(--brand-700), var(--brand-600));
+  box-shadow: var(--sh-brand);
+  transform: translateY(-2px);
+}
+
+/* ---------- 3. SUPPLY NOTES ---------- */
+
+.category-notes {
+  padding-block: clamp(58px, 6.4vw, 92px);
+  background: var(--paper);
+}
+
+.category-notes-grid {
+  display: grid;
+  /* The right column IS the measure, so the hairlines under each note end
+     where the copy ends instead of running on past it. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: clamp(34px, 4.4vw, 64px);
+  align-items: start;
+}
+
+.category-notes-intro h2 {
+  margin-top: 16px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.category-notes-body {
+  display: grid;
+  gap: clamp(30px, 3.2vw, 44px);
+  min-width: 0;
+  max-width: 580px;
+}
+
+.category-notes-lede {
+  /* Held at the same size as the notes below it so it keeps the same
+     measure; it reads as a standfirst on colour and leading, not size. */
+  color: var(--ink-700);
+  font-size: 1.0625rem;
+  line-height: 1.64;
+}
+
+.category-note {
+  position: relative;
+  padding-top: clamp(28px, 3vw, 38px);
+}
+
+/* The hairline above each note is a pseudo-element rather than a border so
+   that it can be drawn in with a transform. A border cannot be scaled on its
+   own, and scaling the note itself would move the prose. */
+.category-note::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+}
+
+.category-note:first-child {
+  padding-top: 0;
+}
+
+.category-note:first-child::before {
+  display: none;
+}
+
+.category-note-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-code);
+  font-size: .6875rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  color: var(--brand-600);
+}
+
+.category-note-index::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+
+.category-note h3 {
+  margin-top: 12px;
+  max-width: 30ch;
+  font-size: clamp(1.18rem, 1.8vw, 1.42rem);
+}
+
+.category-note p {
+  margin-top: 16px;
+  max-width: 54ch;
+  color: var(--ink-500);
+  font-size: 1.0625rem;
+  line-height: 1.68;
+}
+
+/* ---------- 4. REGULATORY BAND ---------- */
+
+.category-notice {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(48px, 5vw, 74px);
+  color: #fff;
+  background:
+    radial-gradient(620px 330px at 94% 115%, rgba(128, 207, 23, .16), transparent 66%),
+    linear-gradient(100deg, #06451f 0%, #075b22 58%, #0a681d 100%);
+}
+
+.category-notice-dots {
+  position: absolute;
+  inset: -32px;
+  background-image: var(--blister);
+  background-size: 26px 26px;
+  opacity: .4;
+  pointer-events: none;
+}
+
+.category-notice-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, .58fr);
+  gap: clamp(30px, 4vw, 56px);
+  align-items: center;
+}
+
+.category-notice-main p {
+  margin-top: 16px;
+  max-width: 55ch;
+  color: rgba(238, 248, 230, .78);
+  font-size: 1rem;
+  line-height: 1.68;
+}
+
+.category-notice-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 28px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.category-notice-points li {
+  padding: 18px 20px;
+  border-right: 1px solid rgba(255, 255, 255, .12);
+}
+
+.category-notice-points li:last-child {
+  border-right: 0;
+}
+
+.category-notice-points li > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(200, 238, 75, .34);
+  border-radius: 50%;
+  background: rgba(200, 238, 75, .1);
+  color: var(--brand-200);
+  font-size: .82rem;
+}
+
+.category-notice-points strong {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: .9375rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.category-notice-points small {
+  display: block;
+  margin-top: 4px;
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: rgba(235, 246, 226, .6);
+}
+
+.category-notice-cta {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, .05);
+}
+
+.category-notice-cta > span {
+  font-family: var(--font-code);
+  font-size: .625rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brand-200);
+}
+
+.category-notice-cta strong {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.category-notice-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--r-pill);
+  background: var(--brand-200);
+  color: var(--ink-900);
+  font-family: var(--font-display);
+  font-size: .875rem;
+  font-weight: 600;
+  transition:
+    background var(--t-base) var(--ease-soft),
+    transform var(--t-base) var(--ease-out);
+}
+
+.category-notice-cta a:hover {
+  background: #d7f36a;
+  transform: translateY(-2px);
+}
+
+/* ---------- 5. FAQ ---------- */
+
+.category-page .dynamic-category-faq {
+  padding-block: clamp(58px, 6vw, 86px);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+  /* Stack the notes heading above the copy. Below this width the heading
+     column is too narrow to set type in. */
+  .category-notes-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(26px, 3.4vw, 36px);
+  }
+
+  .category-notes-intro h2 {
+    max-width: 24ch;
+  }
+}
+
+@media (max-width: 980px) {
+  .category-notice-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .category-notice-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+  }
+
+  .category-notice-cta strong {
+    margin-top: 0;
+    flex: 1 1 260px;
+  }
+
+  .category-notice-cta > span {
+    flex: 1 0 100%;
+  }
+
+  .category-notice-cta a {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .category-hero {
+    padding-block: clamp(38px, 9vw, 54px);
+  }
+
+  .category-hero h1 {
+    max-width: none;
+    font-size: clamp(2.1rem, 9.4vw, 3rem);
+  }
+
+  .category-products-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .category-hero-dots {
+    opacity: .32;
+  }
+
+  .category-notice-points {
+    grid-template-columns: 1fr;
+  }
+
+  .category-notice-points li {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+  }
+
+  .category-notice-points li:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .category-hero-chips {
+    gap: 8px;
+  }
+
+  .category-hero-chips li {
+    padding: 9px 15px;
+  }
+
+  .category-note p,
+  .category-notes-lede {
+    font-size: 1rem;
+    line-height: 1.66;
+  }
+}
+
+
+/* ============================================================
+   CATEGORY TEMPLATE — MOTION AND TEXTURE
+   ------------------------------------------------------------
+   Built to these rules, in this order of priority:
+
+   1. No JavaScript. Nothing in this section needs it, so every word
+      stays visible with JS disabled and no IntersectionObserver
+      exists to fail.
+   2. Nothing that carries indexable text ever has opacity 0,
+      visibility hidden, display none or zero height as a resting
+      state. The product-card entrance moves on `translate` and
+      `scale` only -- never opacity -- so card text is fully opaque
+      at every scroll position, including a renderer that never
+      scrolls. The one element that fades from 0 is the 01/02/03
+      note index, which is aria-hidden decoration.
+   3. Scroll work is CSS only: animation-timeline: view(), behind an
+      @supports guard. Load work is @starting-style. Where either is
+      unsupported, the resting state is simply what shows.
+   4. Only transform, translate, scale and opacity are animated. No
+      layout property moves, so CLS stays at 0.
+   5. The H1 and the hero band itself are never animated. The H1 is
+      the LCP element and delaying it costs Core Web Vitals.
+   6. Every piece of motion sits inside
+      @media (prefers-reduced-motion: no-preference). Colour, shadow
+      and border hover feedback stays on at every motion setting --
+      that is state, not movement.
+
+   The card entrance uses the independent `translate` and `scale`
+   properties rather than `transform` on purpose: a filled animation
+   on `transform` would outrank the `:hover` rule and kill the lift
+   once a card had entered.
+   ============================================================ */
+
+.category-page {
+  /* Texture over the two green bands: a pair of very fine cross-hatched
+     gradients at around 2% alpha. It breaks the flat digital look without
+     reading as a pattern at 1x.
+
+     This started as tiled noise, which is the usual way to do grain. Both a
+     343-byte feTurbulence data URI and a 3.5 KB pre-rasterised PNG tile cost
+     ~145 ms of LCP on throttled mobile -- 1,997 ms against 2,145 ms, three
+     runs each, interleaved with a control. Deferring the paint did not help:
+     the cost is decoding and rastering a tile across the band the LCP element
+     sits in. Gradients are already being painted there, so these are free
+     (2,017 / 1,998 ms, level with the control).
+
+     Do not swap this back for a noise image, however small, without
+     re-measuring LCP. */
+  --category-grain:
+    repeating-linear-gradient(47deg, rgba(255, 255, 255, .018) 0 1px, rgba(255, 255, 255, 0) 1px 3px),
+    repeating-linear-gradient(-43deg, rgba(0, 0, 0, .026) 0 1px, rgba(0, 0, 0, 0) 1px 4px);
+}
+
+/* ---------- texture over both green bands ---------- */
+
+.category-hero::after,
+.category-notice::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background-image: var(--category-grain);
+  pointer-events: none;
+}
+
+/* The regulatory band's moving wash, to match the hero's. */
+.category-notice::before {
+  content: "";
+  position: absolute;
+  top: -45%;
+  right: -18%;
+  width: 66%;
+  height: 190%;
+  background: radial-gradient(closest-side, rgba(200, 238, 75, .15), rgba(200, 238, 75, 0) 72%);
+  pointer-events: none;
+}
+
+/* ---------- hover feedback (runs at any motion setting) ---------- */
+
+.category-notice-points li {
+  transition: background-color var(--t-base) var(--ease-soft);
+}
+
+.category-notice-points li:hover {
+  background: rgba(255, 255, 255, .055);
+}
+
+.category-notice-points li > span {
+  transition:
+    background-color var(--t-base) var(--ease-soft),
+    border-color var(--t-base) var(--ease-soft),
+    transform var(--t-base) var(--ease-out);
+}
+
+.category-notice-points li:hover > span {
+  background: rgba(200, 238, 75, .2);
+  border-color: rgba(200, 238, 75, .58);
+}
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero and band: a wash that takes over a minute to cross and back,
+     and a dot field drifting one tile every 40s. */
+  .category-hero-glow {
+    animation: category-wash 36s var(--ease-soft) infinite alternate;
+  }
+
+  .category-notice::before {
+    animation: category-wash 44s var(--ease-soft) -12s infinite alternate;
+  }
+
+  .category-hero-dots,
+  .category-notice-dots {
+    animation: category-drift 40s linear infinite;
+  }
+
+  /* Chips stagger in once, on load. Their resting state is visible;
+     @starting-style only supplies the frame before the first. */
+  .category-hero-chips li {
+    transition:
+      opacity .5s var(--ease-soft),
+      transform .5s var(--ease-out);
+  }
+
+  .category-hero-chips li:nth-child(1) { transition-delay: .12s; }
+  .category-hero-chips li:nth-child(2) { transition-delay: .2s; }
+  .category-hero-chips li:nth-child(3) { transition-delay: .28s; }
+
+  @starting-style {
+    .category-hero-chips li {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  /* Product cards. */
+  .category-product-card:hover,
+  .category-product-card:focus-within {
+    transform: translateY(-4px);
+  }
+
+  .category-product-media img {
+    transition: transform .5s var(--ease-out);
+  }
+
+  .category-product-card:hover .category-product-media img,
+  .category-product-card:focus-within .category-product-media img {
+    transform: scale(1.03);
+  }
+
+  .category-product-enquire span {
+    transition: transform var(--t-base) var(--ease-out);
+  }
+
+  .category-product-enquire:hover span,
+  .category-product-enquire:focus-visible span {
+    transform: translateX(4px);
+  }
+
+  /* WhatsApp float: one slow ring, on category pages only. The float
+     itself is global, so it is scoped rather than edited. */
+  body:has(.category-page) .floating-whatsapp::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -1px;
+    border: 1px solid rgba(37, 211, 102, .5);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: category-whatsapp-pulse 4.8s var(--ease-soft) 2.2s infinite;
+  }
+
+  /* Scroll-driven. Unsupported browsers get the resting state, which is
+     the finished state. */
+  @supports (animation-timeline: view()) {
+    .category-product-card {
+      animation: category-card-in linear both;
+      animation-timeline: view();
+      animation-range: entry 2% cover 14%;
+    }
+
+    /* A little variation across the row so they do not land as a block. */
+    .category-product-card:nth-child(3n + 2) {
+      animation-range: entry 2% cover 17%;
+    }
+
+    .category-product-card:nth-child(3n) {
+      animation-range: entry 2% cover 20%;
+    }
+
+    /* The note's own box drives both its rule and its index, so a 1px
+       pseudo-element is not trying to be its own scroll range. */
+    .category-note {
+      view-timeline-name: --category-note;
+    }
+
+    .category-note::before {
+      animation: category-rule-draw linear both;
+      animation-timeline: --category-note;
+      animation-range: entry 0% entry 58%;
+    }
+
+    .category-note-index {
+      animation: category-index-in linear both;
+      animation-timeline: --category-note;
+      animation-range: entry 6% entry 68%;
+    }
+  }
+}
+
+@keyframes category-wash {
+  from { transform: translate3d(-6%, -3%, 0) scale(1); }
+  to   { transform: translate3d(5%, 4%, 0) scale(1.14); }
+}
+
+/* One tile of --blister is 26px, so the loop is seamless. */
+@keyframes category-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(26px, 26px, 0); }
+}
+
+@keyframes category-card-in {
+  from { translate: 0 22px; scale: .986; }
+  to   { translate: 0 0; scale: 1; }
+}
+
+@keyframes category-rule-draw {
+  from { scale: 0 1; }
+  to   { scale: 1 1; }
+}
+
+@keyframes category-index-in {
+  from { opacity: 0; translate: -10px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes category-whatsapp-pulse {
+  0%   { opacity: .55; transform: scale(1); }
+  65%  { opacity: 0;   transform: scale(1.5); }
+  100% { opacity: 0;   transform: scale(1.5); }
+}

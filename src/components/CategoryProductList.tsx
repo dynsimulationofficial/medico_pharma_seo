@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import type { Product } from "@/data/products";
 import ProductEnquiryModal, { type EnquiryProduct } from "./ProductEnquiryModal";
 
@@ -55,8 +54,8 @@ export default function CategoryProductList({
 
   return (
     <>
-      <section className="dynamic-category-split-products">
-        <div className="dynamic-category-split-products-head">
+      <section className="category-products">
+        <div className="category-products-head">
           <div>
             <h2>Products under {categoryName}</h2>
             <p>
@@ -65,7 +64,7 @@ export default function CategoryProductList({
             </p>
           </div>
 
-          <div className="dynamic-category-split-count">
+          <div className="category-products-count">
             <span>LISTED</span>
             <strong>{String(productsList.length).padStart(2, "0")}</strong>
             <small>items</small>
@@ -73,36 +72,21 @@ export default function CategoryProductList({
         </div>
 
         {productsList.length > 0 ? (
-          <div className="dynamic-product-premium-list">
+          <div className="category-product-grid">
             {productsList.map((product, index) => {
               const displayImg = product.image || "/Medics_pharma1.png";
               const meta = getProductMeta(product.name);
 
               return (
                 <article
-                  className="dynamic-product-premium-card"
+                  className="category-product-card"
                   key={product.id}
-                  style={
-                    { "--product-delay": `${index * 70}ms` } as CSSProperties
-                  }
                 >
-                  <span
-                    className="dynamic-product-premium-rail"
-                    aria-hidden="true"
-                  />
-                  <span className="dynamic-product-premium-index">
+                  <span className="category-product-index">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
-                  <div className="dynamic-product-premium-media">
-                    <span
-                      className="dynamic-product-premium-orbit"
-                      aria-hidden="true"
-                    />
-                    <span
-                      className="dynamic-product-premium-shine"
-                      aria-hidden="true"
-                    />
+                  <div className="category-product-media">
                     <img
                       src={displayImg}
                       alt={product.name}
@@ -110,15 +94,15 @@ export default function CategoryProductList({
                     />
                   </div>
 
-                  <div className="dynamic-product-premium-main">
-                    <div className="dynamic-product-premium-label-row">
+                  <div className="category-product-main">
+                    <div className="category-product-meta">
                       <span>{product.category}</span>
                       <small>ID / {product.id}</small>
                     </div>
 
                     <h3>{product.name}</h3>
 
-                    <div className="dynamic-product-premium-specs">
+                    <div className="category-product-specs">
                       <span>
                         <i>◉</i>
                         <b>{meta.strength}</b>
@@ -137,17 +121,17 @@ export default function CategoryProductList({
                     </div>
                   </div>
 
-                  <div className="dynamic-product-premium-side">
-                    <div className="dynamic-product-premium-price">
+                  <div className="category-product-foot">
+                    <div className="category-product-avail">
                       <span>Commercial availability</span>
                       <strong>On request</strong>
                     </div>
 
-                    <div className="dynamic-product-premium-actions">
+                    <div className="category-product-actions">
                       <button
                         type="button"
                         onClick={() => handleOpenModal(product)}
-                        className="dynamic-product-premium-enquire"
+                        className="category-product-enquire"
                         aria-haspopup="dialog"
                       >
                         Business Enquiry <span aria-hidden="true">→</span>
